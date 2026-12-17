@@ -2,631 +2,761 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nộp Minh Chứng Nhanh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Trợ lý Nộp Minh Chứng 11A1</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #182230;
+      --bg-outer: #e9eff8;
+      --bg-chat: #f5f7fb;
+      --surface: #ffffff;
+      --text: #101828;
+      --text-soft: #475467;
       --muted: #667085;
-      --border: #d0d5dd;
+      --border: #e4e7ec;
       --primary: #2563eb;
-      --primary-hover: #1d4ed8;
+      --primary-dark: #1d4ed8;
       --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
       --success: #067647;
       --success-bg: #ecfdf3;
       --success-border: #abefc6;
-      --warn: #b54708;
-      --warn-bg: #fffaeb;
-      --warn-border: #fedf89;
       --danger: #b42318;
       --danger-bg: #fef3f2;
       --danger-border: #fecdca;
-      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 8px 30px rgba(16, 24, 40, 0.09);
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      height: 100%;
       margin: 0;
-      padding: 24px 14px 48px;
+      padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 240px);
+      background: var(--bg-outer);
       color: var(--text);
-      line-height: 1.5;
+      overflow: hidden;
     }
 
-    .container {
-      max-width: 600px;
+    .app-shell {
+      height: 100dvh;
+      width: 100%;
+      max-width: 720px;
       margin: 0 auto;
+      background: var(--bg-chat);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-md);
     }
 
-    .header {
-      text-align: center;
-      margin-bottom: 20px;
+    @media (min-width: 760px) {
+      body {
+        padding: 16px;
+      }
+      .app-shell {
+        height: calc(100dvh - 32px);
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+      }
     }
 
-    .header h1 {
-      margin: 0 0 6px;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      background: #e5edff;
-      color: #1e40af;
-    }
-
-    .status-pill.ready {
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .status-pill.error {
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid #e4e7ec;
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04);
-    }
-
-    .step-title {
+    /* Header */
+    .chat-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 0 0 12px;
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .step-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-badge.done {
-      background: var(--success);
-    }
-
-    .dropzone {
-      display: block;
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 22px 16px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.2s, background-color 0.2s;
-      background: #fafcff;
-    }
-
-    .dropzone:hover,
-    .dropzone.dragover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .dropzone input[type="file"] {
-      display: none;
-    }
-
-    .dropzone-main {
-      font-weight: 600;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .dropzone-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .file-preview {
-      display: none;
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #e4e7ec;
-      background: #f9fafb;
-      align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      flex-shrink: 0;
+      z-index: 10;
     }
 
-    .file-preview.visible {
+    .bot-identity {
       display: flex;
-    }
-
-    .preview-thumb {
-      width: 56px;
-      height: 56px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid #d0d5dd;
-      background: #fff;
-      flex-shrink: 0;
-    }
-
-    .preview-fallback {
-      width: 56px;
-      height: 56px;
-      border-radius: 8px;
-      border: 1px solid #d0d5dd;
-      background: #eef2ff;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.72rem;
-      display: none;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      flex-shrink: 0;
-      padding: 4px;
-    }
-
-    .file-meta {
-      flex: 1;
+      gap: 11px;
       min-width: 0;
     }
 
-    .file-meta-name {
-      font-size: 0.9rem;
-      font-weight: 600;
+    .bot-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .online-dot {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #12b76a;
+      border: 2px solid #fff;
+    }
+
+    .online-dot.loading {
+      background: #f79009;
+    }
+
+    .online-dot.error {
+      background: #f04438;
+    }
+
+    .bot-meta {
+      min-width: 0;
+    }
+
+    .bot-name {
+      font-size: 0.98rem;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .file-meta-sub {
-      font-size: 0.8rem;
+    .bot-status {
+      font-size: 0.78rem;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .text-input {
-      width: 100%;
-      padding: 11px 14px;
-      font-size: 0.96rem;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+    .header-btn {
+      border: 1px solid var(--border);
       background: #fff;
-      color: var(--text);
-    }
-
-    .text-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-
-    .hint {
-      margin-top: 6px;
+      color: var(--text-soft);
+      border-radius: 999px;
+      padding: 7px 12px;
       font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .results-list {
-      margin-top: 10px;
-      border: 1px solid #e4e7ec;
-      border-radius: 10px;
-      max-height: 240px;
-      overflow-y: auto;
-      display: none;
-    }
-
-    .results-list.visible {
-      display: block;
-    }
-
-    .result-item {
-      width: 100%;
-      text-align: left;
-      background: #fff;
-      border: none;
-      border-bottom: 1px solid #f2f4f7;
-      padding: 10px 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.94rem;
-      color: var(--text);
-      transition: background-color 0.12s;
-    }
-
-    .result-item:last-child {
-      border-bottom: none;
-    }
-
-    .result-item:hover {
-      background: var(--primary-soft);
-    }
-
-    .stt-tag {
-      display: inline-block;
-      min-width: 34px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #f2f4f7;
-      color: #344054;
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-align: center;
-    }
-
-    .empty-results {
-      padding: 12px;
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .confirm-box {
-      display: none;
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--warn-border);
-      background: var(--warn-bg);
-    }
-
-    .confirm-box.visible {
-      display: block;
-    }
-
-    .confirm-box.confirmed {
-      border-color: var(--success-border);
-      background: var(--success-bg);
-    }
-
-    .confirm-person {
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 4px 0 10px;
-    }
-
-    .confirm-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .week-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .week-number-input {
-      width: 90px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-
-    .week-pills {
-      display: flex;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .week-btn {
-      flex: 1;
-      min-width: 52px;
-      padding: 10px 8px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
       font-weight: 600;
-      font-size: 0.9rem;
       cursor: pointer;
-      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
       transition: all 0.15s;
     }
 
-    .week-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .week-btn.active {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s, opacity 0.15s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: #fff;
-      color: #344054;
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
+    .header-btn:hover {
       background: #f9fafb;
+      border-color: #cbd5e1;
+      color: var(--text);
     }
 
-    .btn-submit {
-      width: 100%;
-      padding: 13px 16px;
-      font-size: 1rem;
-      border-radius: 12px;
+    /* Messages Stream */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
     }
 
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 100%;
+      animation: msgIn 0.22s ease-out;
     }
 
-    .summary-box {
-      padding: 12px 14px;
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .msg-row.bot {
+      justify-content: flex-start;
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-avatar {
+      width: 28px;
+      height: 28px;
       border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: 2px;
+    }
+
+    .msg-col {
+      display: flex;
+      flex-direction: column;
+      max-width: min(85%, 520px);
+      gap: 6px;
+    }
+
+    .msg-row.user .msg-col {
+      align-items: flex-end;
+    }
+
+    .bubble {
+      padding: 11px 14px;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      word-break: break-word;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .msg-row.bot .bubble {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px 18px 18px 6px;
+    }
+
+    .msg-row.user .bubble {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 18px 18px 6px 18px;
+    }
+
+    .bubble strong {
+      font-weight: 700;
+    }
+
+    .msg-time {
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    /* Typing Indicator */
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #98a2b3;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .typing-dots span:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes bounce {
+      0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+      }
+      40% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
+
+    /* User Image Bubble */
+    .photo-bubble {
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .photo-preview-img {
+      display: block;
+      max-width: 240px;
+      max-height: 260px;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .photo-fallback-box {
+      width: 200px;
+      padding: 18px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .photo-caption {
+      padding: 6px 6px 2px;
+      font-size: 0.78rem;
+      opacity: 0.92;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Receipt & Result Cards inside Bot Bubble */
+    .info-card {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
-    .summary-line {
+    .info-card.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .info-card.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .info-row {
       display: flex;
       justify-content: space-between;
       gap: 10px;
       padding: 3px 0;
     }
 
-    .summary-label {
+    .info-label {
       color: var(--muted);
+      flex-shrink: 0;
     }
 
-    .summary-value {
+    .info-val {
       font-weight: 600;
       text-align: right;
-      word-break: break-word;
+      color: var(--text);
     }
 
-    .alert {
-      display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-top: 12px;
-      font-size: 0.9rem;
-    }
-
-    .alert.visible {
-      display: block;
-    }
-
-    .alert-error {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      color: var(--danger);
-    }
-
-    .alert-success {
-      background: var(--success-bg);
+    .drive-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: #ffffff;
       border: 1px solid var(--success-border);
       color: var(--success);
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-decoration: none;
     }
 
-    .alert-success a {
-      color: var(--success);
+    .drive-link:hover {
+      background: #f0fdf4;
+    }
+
+    /* Quick Replies / Interactive Choices */
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .quick-replies.stack {
+      flex-direction: column;
+    }
+
+    .chip-btn {
+      border: 1.5px solid var(--primary-border);
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-radius: 14px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.14s ease;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.06);
+    }
+
+    .chip-btn:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .chip-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .chip-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .chip-btn.primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .chip-btn.success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .chip-btn.success:hover:not(:disabled) {
+      background: #05603a;
+    }
+
+    .chip-btn.neutral {
+      border-color: var(--border);
+      color: var(--text-soft);
+    }
+
+    .chip-btn.neutral:hover:not(:disabled) {
+      background: #f2f4f7;
+      border-color: #cbd5e1;
+    }
+
+    .chip-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .comp-index {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
       font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stt-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Live Name Autocomplete Bar above Composer */
+    .live-suggestions {
+      display: none;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      max-height: 150px;
+      overflow-y: auto;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .live-suggestions.visible {
+      display: flex;
+    }
+
+    .suggest-header {
+      width: 100%;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    /* Bottom Chat Composer */
+    .composer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-soft);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .icon-btn.highlight {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      animation: pulseRing 1.8s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      70% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .chat-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s, opacity 0.15s;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .send-btn:disabled,
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Drag & Drop Overlay */
+    .drag-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(37, 99, 235, 0.14);
+      backdrop-filter: blur(4px);
+      z-index: 30;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .drag-overlay.visible {
+      display: flex;
+    }
+
+    .drag-box {
+      background: #ffffff;
+      border: 2.5px dashed var(--primary);
+      border-radius: 20px;
+      padding: 28px 34px;
+      text-align: center;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    #fileInput {
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Nộp Minh Chứng Nhanh</h1>
-      <p>Chọn ảnh, tìm &amp; xác nhận tên trong danh sách, chọn tuần 1–4</p>
-      <div id="listStatus" class="status-pill">Đang tải danh sách từ Google Sheet...</div>
-    </div>
-
-    <!-- Bước 1: Chọn ảnh -->
-    <div class="card">
-      <h2 class="step-title">
-        <span id="badge1" class="step-badge">1</span>
-        Chọn ảnh minh chứng
-      </h2>
-      <label id="dropzone" class="dropzone" for="fileInput">
-        <input id="fileInput" type="file" accept="image/*,.heic,.heif" />
-        <div class="dropzone-main">Bấm để chọn ảnh hoặc kéo thả vào đây</div>
-        <div class="dropzone-sub">Giữ nguyên định dạng gốc (.jpg, .png, .webp, .heic...) — tối đa 25 MB</div>
-      </label>
-
-      <div id="filePreview" class="file-preview">
-        <img id="previewImg" class="preview-thumb" alt="Xem trước ảnh" />
-        <div id="previewFallback" class="preview-fallback">ẢNH</div>
-        <div class="file-meta">
-          <div id="fileNameText" class="file-meta-name"></div>
-          <div id="fileInfoText" class="file-meta-sub"></div>
+  <div id="appShell" class="app-shell">
+    <!-- Top Header -->
+    <header class="chat-header">
+      <div class="bot-identity">
+        <div class="bot-avatar" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="12" rx="4"></rect>
+            <path d="M12 2v6"></path>
+            <circle cx="9" cy="14" r="1.2" fill="currentColor"></circle>
+            <circle cx="15" cy="14" r="1.2" fill="currentColor"></circle>
+          </svg>
+          <span id="onlineDot" class="online-dot loading"></span>
         </div>
-        <button id="changeFileBtn" type="button" class="btn btn-secondary">Đổi ảnh</button>
-      </div>
-    </div>
-
-    <!-- Bước 2: Tìm & xác nhận tên -->
-    <div class="card">
-      <h2 class="step-title">
-        <span id="badge2" class="step-badge">2</span>
-        Nhập tên của bạn &amp; xác nhận
-      </h2>
-
-      <div id="searchSection">
-        <input
-          id="nameSearch"
-          type="text"
-          class="text-input"
-          placeholder="Nhập vài ký tự tên (vd: minh, tuan anh, hoặc số TT1)..."
-          autocomplete="off"
-        />
-        <div class="hint">Hỗ trợ gõ có dấu hoặc không dấu tiếng Việt.</div>
-        <div id="resultsList" class="results-list"></div>
-      </div>
-
-      <div id="confirmBox" class="confirm-box">
-        <div id="confirmLabel" style="font-size: 0.85rem;">Kiểm tra và xác nhận đúng thông tin của bạn:</div>
-        <div id="confirmPersonText" class="confirm-person"></div>
-        <div class="confirm-actions">
-          <button id="confirmPersonBtn" type="button" class="btn btn-success">Xác nhận đúng tên này</button>
-          <button id="reselectPersonBtn" type="button" class="btn btn-secondary">Tìm lại tên khác</button>
+        <div class="bot-meta">
+          <div class="bot-name">Trợ lý Nộp Minh Chứng 11A1</div>
+          <div id="botStatus" class="bot-status">Đang kết nối Google Drive &amp; Sheet...</div>
         </div>
       </div>
-    </div>
-
-    <!-- Bước 3: Chọn tuần (1-4) -->
-    <div class="card">
-      <h2 class="step-title">
-        <span id="badge3" class="step-badge">3</span>
-        Chọn tuần nộp (1 – 4)
-      </h2>
-      <div class="week-row">
-        <input
-          id="weekInput"
-          type="number"
-          inputmode="numeric"
-          min="1"
-          max="4"
-          class="text-input week-number-input"
-          placeholder="1-4"
-        />
-        <div class="week-pills">
-          <button type="button" class="week-btn" data-week="1">Tuần 1</button>
-          <button type="button" class="week-btn" data-week="2">Tuần 2</button>
-          <button type="button" class="week-btn" data-week="3">Tuần 3</button>
-          <button type="button" class="week-btn" data-week="4">Tuần 4</button>
-        </div>
-      </div>
-      <div class="hint">Nhập số từ 1 đến 4 hoặc bấm chọn nhanh tuần tương ứng.</div>
-    </div>
-
-    <!-- Bước 4: Xem lại & Nộp -->
-    <div class="card">
-      <div class="summary-box">
-        <div class="summary-line">
-          <span class="summary-label">Thư mục Drive tuần:</span>
-          <span id="summaryWeek" class="summary-value">Chưa chọn</span>
-        </div>
-        <div class="summary-line">
-          <span class="summary-label">Tên file sẽ lưu:</span>
-          <span id="summaryFilename" class="summary-value">Chưa đủ thông tin</span>
-        </div>
-        <div class="hint" style="margin-top: 6px;">
-          Nếu tuần này bạn đã nộp trước đó, hệ thống sẽ tự động xóa bản cũ và giữ bản mới nhất.
-        </div>
-      </div>
-
-      <button id="submitBtn" type="button" class="btn btn-primary btn-submit" disabled>
-        Nộp minh chứng
+      <button id="restartBtn" type="button" class="header-btn" title="Bắt đầu cuộc trò chuyện mới">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        Làm lại
       </button>
+    </header>
 
-      <div id="errorAlert" class="alert alert-error"></div>
-      <div id="successAlert" class="alert alert-success"></div>
+    <!-- Chat History -->
+    <main id="chatMessages" class="chat-messages" aria-live="polite"></main>
+
+    <!-- Live Autocomplete Bar (Step: NAME) -->
+    <div id="liveSuggestions" class="live-suggestions"></div>
+
+    <!-- Composer -->
+    <form id="composerForm" class="composer" autocomplete="off">
+      <input id="fileInput" type="file" accept="image/*,.heic,.heif" />
+      <button id="attachBtn" type="button" class="icon-btn" title="Gửi ảnh minh chứng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <path d="M21 15l-5-5L5 21"></path>
+        </svg>
+      </button>
+      <input
+        id="chatInput"
+        type="text"
+        class="chat-input"
+        placeholder="Đang kết nối trợ lý..."
+        disabled
+      />
+      <button id="sendBtn" type="submit" class="send-btn" title="Gửi" disabled>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+
+    <!-- Drag Overlay -->
+    <div id="dragOverlay" class="drag-overlay">
+      <div class="drag-box">📸 Thả ảnh minh chứng vào đây để gửi cho Bot</div>
     </div>
   </div>
 
   <script>
     (function () {
       const API_URL = 'https://script.google.com/macros/s/AKfycbx-MsVR_VPemBEfZUBbjwM8X4xBQzBmjpCe_XjShjiPorFgAb7WglEDdVbTWoLlH-F9/exec';
+      const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
       const ALLOWED_EXTS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'heif', 'bmp', 'tif', 'tiff']);
       const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
+      const STEP = {
+        LOADING: 'LOADING',
+        COMPETITION: 'COMPETITION',
+        IMAGE: 'IMAGE',
+        NAME: 'NAME',
+        CONFIRM_NAME: 'CONFIRM_NAME',
+        WEEK: 'WEEK',
+        CONFIRM_SUBMIT: 'CONFIRM_SUBMIT',
+        UPLOADING: 'UPLOADING',
+        DONE: 'DONE'
+      };
+
       const state = {
+        step: STEP.LOADING,
+        competitions: [],
         people: [],
-        listLoaded: false,
+        competition: null,
         file: null,
         ext: '',
         base64Data: '',
+        dataUrl: '',
         pendingPerson: null,
-        confirmedPerson: null,
-        week: '',
-        isSubmitting: false
+        person: null,
+        subfolder: null,
+        activeQuickReplyContainer: null
       };
 
       const el = {
-        listStatus: document.getElementById('listStatus'),
-        badge1: document.getElementById('badge1'),
-        badge2: document.getElementById('badge2'),
-        badge3: document.getElementById('badge3'),
-        dropzone: document.getElementById('dropzone'),
+        appShell: document.getElementById('appShell'),
+        onlineDot: document.getElementById('onlineDot'),
+        botStatus: document.getElementById('botStatus'),
+        restartBtn: document.getElementById('restartBtn'),
+        chatMessages: document.getElementById('chatMessages'),
+        liveSuggestions: document.getElementById('liveSuggestions'),
+        composerForm: document.getElementById('composerForm'),
         fileInput: document.getElementById('fileInput'),
-        filePreview: document.getElementById('filePreview'),
-        previewImg: document.getElementById('previewImg'),
-        previewFallback: document.getElementById('previewFallback'),
-        fileNameText: document.getElementById('fileNameText'),
-        fileInfoText: document.getElementById('fileInfoText'),
-        changeFileBtn: document.getElementById('changeFileBtn'),
-        searchSection: document.getElementById('searchSection'),
-        nameSearch: document.getElementById('nameSearch'),
-        resultsList: document.getElementById('resultsList'),
-        confirmBox: document.getElementById('confirmBox'),
-        confirmLabel: document.getElementById('confirmLabel'),
-        confirmPersonText: document.getElementById('confirmPersonText'),
-        confirmPersonBtn: document.getElementById('confirmPersonBtn'),
-        reselectPersonBtn: document.getElementById('reselectPersonBtn'),
-        weekInput: document.getElementById('weekInput'),
-        weekBtns: Array.from(document.querySelectorAll('.week-btn')),
-        summaryWeek: document.getElementById('summaryWeek'),
-        summaryFilename: document.getElementById('summaryFilename'),
-        submitBtn: document.getElementById('submitBtn'),
-        errorAlert: document.getElementById('errorAlert'),
-        successAlert: document.getElementById('successAlert')
+        attachBtn: document.getElementById('attachBtn'),
+        chatInput: document.getElementById('chatInput'),
+        sendBtn: document.getElementById('sendBtn'),
+        dragOverlay: document.getElementById('dragOverlay')
       };
+
+      const BOT_MINI_SVG =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="3" y="8" width="18" height="12" rx="4"></rect>' +
+        '<path d="M12 2v6"></path>' +
+        '<circle cx="9" cy="14" r="1.2" fill="currentColor"></circle>' +
+        '<circle cx="15" cy="14" r="1.2" fill="currentColor"></circle>' +
+        '</svg>';
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
       function normalizeVietnamese(str) {
         return String(str || '')
@@ -639,24 +769,16 @@
           .trim();
       }
 
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      function nowTime() {
+        const d = new Date();
+        return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
       }
 
-      function showError(msg) {
-        el.errorAlert.textContent = msg;
-        el.errorAlert.classList.add('visible');
-        el.successAlert.classList.remove('visible');
-      }
-
-      function clearAlerts() {
-        el.errorAlert.classList.remove('visible');
-        el.successAlert.classList.remove('visible');
+      function formatSize(bytes) {
+        if (bytes < 1024 * 1024) {
+          return Math.round(bytes / 1024) + ' KB';
+        }
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
       }
 
       function extractExtension(file) {
@@ -682,103 +804,245 @@
         return mimeMap[String(file.type || '').toLowerCase()] || '';
       }
 
-      function formatSize(bytes) {
-        if (bytes < 1024 * 1024) {
-          return Math.round(bytes / 1024) + ' KB';
-        }
-        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      function scrollToBottom() {
+        requestAnimationFrame(function () {
+          el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+        });
       }
 
-      function updateSummaryAndState() {
-        el.badge1.classList.toggle('done', Boolean(state.file && state.base64Data));
-        el.badge2.classList.toggle('done', Boolean(state.confirmedPerson));
-        el.badge3.classList.toggle('done', Boolean(state.week));
-
-        el.summaryWeek.textContent = state.week ? 'Thư mục "' + state.week + '" (Tuần ' + state.week + ')' : 'Chưa chọn';
-
-        if (state.confirmedPerson && state.ext) {
-          el.summaryFilename.textContent = state.confirmedPerson.stt + '. ' + state.confirmedPerson.name + '.' + state.ext;
-        } else if (state.confirmedPerson) {
-          el.summaryFilename.textContent = state.confirmedPerson.stt + '. ' + state.confirmedPerson.name + '.[định dạng ảnh]';
-        } else {
-          el.summaryFilename.textContent = 'Chưa đủ thông tin';
+      function lockPreviousQuickReplies() {
+        if (state.activeQuickReplyContainer) {
+          const btns = state.activeQuickReplyContainer.querySelectorAll('button');
+          btns.forEach(function (b) {
+            b.disabled = true;
+          });
+          state.activeQuickReplyContainer = null;
         }
-
-        const ready = Boolean(state.file && state.base64Data && state.confirmedPerson && state.week && !state.isSubmitting);
-        el.submitBtn.disabled = !ready;
       }
 
-      function handleSelectedFile(file) {
-        clearAlerts();
-        if (!file) {
-          return;
-        }
-        const ext = extractExtension(file);
-        if (!ext) {
-          showError('File "' + file.name + '" không phải định dạng ảnh được hỗ trợ.');
-          return;
-        }
-        if (file.size > MAX_FILE_BYTES) {
-          showError('Ảnh có dung lượng ' + formatSize(file.size) + ' vượt quá giới hạn 25 MB.');
-          return;
-        }
+      function hideLiveSuggestions() {
+        el.liveSuggestions.classList.remove('visible');
+        el.liveSuggestions.innerHTML = '';
+      }
 
-        state.file = file;
-        state.ext = ext;
-        state.base64Data = '';
+      function updateComposerUI() {
+        const busy = state.step === STEP.LOADING || state.step === STEP.UPLOADING;
+        el.chatInput.disabled = busy;
+        el.sendBtn.disabled = busy;
+        el.attachBtn.disabled = busy;
+        el.attachBtn.classList.toggle('highlight', state.step === STEP.IMAGE);
 
-        el.fileNameText.textContent = file.name;
-        el.fileInfoText.textContent = formatSize(file.size) + ' • Định dạng giữ nguyên: .' + ext;
-        el.filePreview.classList.add('visible');
-
-        const reader = new FileReader();
-        reader.onload = function (evt) {
-          const dataUrl = String(evt.target.result || '');
-          const commaIndex = dataUrl.indexOf(',');
-          if (commaIndex === -1) {
-            showError('Không thể đọc dữ liệu ảnh. Vui lòng thử lại.');
-            return;
-          }
-          state.base64Data = dataUrl.slice(commaIndex + 1);
-
-          el.previewImg.style.display = 'block';
-          el.previewFallback.style.display = 'none';
-          el.previewImg.src = dataUrl;
-          el.previewImg.onerror = function () {
-            el.previewImg.style.display = 'none';
-            el.previewFallback.style.display = 'flex';
-            el.previewFallback.textContent = '.' + ext.toUpperCase();
-          };
-
-          updateSummaryAndState();
-
-          if (!state.confirmedPerson && !state.pendingPerson) {
-            el.nameSearch.focus();
-          }
+        const placeholders = {
+          [STEP.LOADING]: 'Đang kết nối trợ lý...',
+          [STEP.COMPETITION]: 'Nhập 1 hoặc 2, hoặc bấm chọn cuộc thi ở trên...',
+          [STEP.IMAGE]: 'Bấm nút ảnh 📷 bên trái, kéo thả hoặc Ctrl+V dán ảnh...',
+          [STEP.NAME]: 'Gõ vài ký tự tên (vd: minh, thuy an) hoặc số TT1...',
+          [STEP.CONFIRM_NAME]: 'Gõ "ok" để xác nhận hoặc bấm nút ở trên...',
+          [STEP.WEEK]: 'Nhập số tuần (1 - 4) hoặc bấm nút chọn tuần...',
+          [STEP.CONFIRM_SUBMIT]: 'Gõ "nop" để nộp ngay hoặc bấm nút ở trên...',
+          [STEP.UPLOADING]: 'Đang tải minh chứng lên Google Drive...',
+          [STEP.DONE]: 'Gõ "tiep" để nộp thêm hoặc bấm nút ở trên...'
         };
-        reader.onerror = function () {
-          showError('Lỗi khi đọc file ảnh từ thiết bị.');
-        };
-        reader.readAsDataURL(file);
-        updateSummaryAndState();
+        el.chatInput.placeholder = placeholders[state.step] || 'Nhập tin nhắn...';
+        if (state.step !== STEP.NAME) {
+          hideLiveSuggestions();
+        }
       }
 
-      function findMatches(query) {
+      function addUserMessage(text) {
+        lockPreviousQuickReplies();
+        hideLiveSuggestions();
+
+        const row = document.createElement('div');
+        row.className = 'msg-row user';
+        row.innerHTML =
+          '<div class="msg-col">' +
+            '<div class="bubble">' + escapeHtml(text) + '</div>' +
+            '<div class="msg-time">' + nowTime() + '</div>' +
+          '</div>';
+        el.chatMessages.appendChild(row);
+        scrollToBottom();
+      }
+
+      function addUserPhotoMessage(file, ext, dataUrl) {
+        lockPreviousQuickReplies();
+        hideLiveSuggestions();
+
+        const row = document.createElement('div');
+        row.className = 'msg-row user';
+
+        const col = document.createElement('div');
+        col.className = 'msg-col';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble photo-bubble';
+
+        const img = document.createElement('img');
+        img.className = 'photo-preview-img';
+        img.alt = file.name;
+        img.src = dataUrl;
+
+        const fallback = document.createElement('div');
+        fallback.className = 'photo-fallback-box';
+        fallback.style.display = 'none';
+        fallback.textContent = '📎 Ảnh .' + ext.toUpperCase();
+
+        img.onerror = function () {
+          img.style.display = 'none';
+          fallback.style.display = 'block';
+        };
+
+        const caption = document.createElement('div');
+        caption.className = 'photo-caption';
+        caption.innerHTML =
+          '<span>' + escapeHtml(file.name) + '</span>' +
+          '<span>' + escapeHtml(formatSize(file.size)) + ' • .' + escapeHtml(ext) + '</span>';
+
+        bubble.appendChild(img);
+        bubble.appendChild(fallback);
+        bubble.appendChild(caption);
+
+        const time = document.createElement('div');
+        time.className = 'msg-time';
+        time.textContent = nowTime();
+
+        col.appendChild(bubble);
+        col.appendChild(time);
+        row.appendChild(col);
+        el.chatMessages.appendChild(row);
+        scrollToBottom();
+      }
+
+      function showTypingBubble() {
+        const row = document.createElement('div');
+        row.className = 'msg-row bot';
+        row.innerHTML =
+          '<div class="msg-avatar" aria-hidden="true">' + BOT_MINI_SVG + '</div>' +
+          '<div class="msg-col">' +
+            '<div class="bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>' +
+          '</div>';
+        el.chatMessages.appendChild(row);
+        scrollToBottom();
+        return row;
+      }
+
+      function addBotMessage(htmlContent, options, stackButtons) {
+        lockPreviousQuickReplies();
+
+        const row = document.createElement('div');
+        row.className = 'msg-row bot';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'msg-avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.innerHTML = BOT_MINI_SVG;
+
+        const col = document.createElement('div');
+        col.className = 'msg-col';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.innerHTML = htmlContent;
+        col.appendChild(bubble);
+
+        if (options && options.length > 0) {
+          const qr = document.createElement('div');
+          qr.className = 'quick-replies' + (stackButtons ? ' stack' : '');
+          options.forEach(function (opt) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip-btn' + (opt.variant ? ' ' + opt.variant : '');
+            btn.innerHTML = opt.html || escapeHtml(opt.label);
+            btn.addEventListener('click', function () {
+              if (opt.onClick) {
+                opt.onClick();
+              }
+            });
+            qr.appendChild(btn);
+          });
+          col.appendChild(qr);
+          state.activeQuickReplyContainer = qr;
+        }
+
+        const time = document.createElement('div');
+        time.className = 'msg-time';
+        time.textContent = nowTime();
+        col.appendChild(time);
+
+        row.appendChild(avatar);
+        row.appendChild(col);
+        el.chatMessages.appendChild(row);
+        scrollToBottom();
+        return { row: row, bubble: bubble };
+      }
+
+      function botReply(htmlContent, options, stackButtons, delayMs) {
+        const wait = delayMs === undefined ? 240 : delayMs;
+        if (wait <= 0) {
+          return Promise.resolve(addBotMessage(htmlContent, options, stackButtons));
+        }
+        const typing = showTypingBubble();
+        return new Promise(function (resolve) {
+          setTimeout(function () {
+            typing.remove();
+            resolve(addBotMessage(htmlContent, options, stackButtons));
+          }, wait);
+        });
+      }
+
+      // API Calls (Hỗ trợ cả GitHub Pages fetch và Google Apps Script trực tiếp)
+      async function apiInit() {
+        if (IS_GAS) {
+          return new Promise(function (resolve, reject) {
+            google.script.run
+              .withSuccessHandler(function (data) {
+                resolve({ ok: true, competitions: data.competitions, people: data.people });
+              })
+              .withFailureHandler(reject)
+              .getInitData(false);
+          });
+        }
+        const resp = await fetch(API_URL + '?action=init', {
+          method: 'GET',
+          credentials: 'omit'
+        });
+        return resp.json();
+      }
+
+      async function apiSubmit(payload) {
+        if (IS_GAS) {
+          return new Promise(function (resolve, reject) {
+            google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)
+              .submitEvidence(payload);
+          });
+        }
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return resp.json();
+      }
+
+      // Search people helper
+      function findMatchingPeople(query) {
         const normQuery = normalizeVietnamese(query);
         if (!normQuery) {
           return [];
         }
         const tokens = normQuery.split(' ').filter(Boolean);
-
         const scored = [];
+
         for (let i = 0; i < state.people.length; i++) {
           const p = state.people[i];
           const haystack = p.normName + ' ' + p.normStt;
-
-          const allTokensMatch = tokens.every(function (t) {
+          const allMatch = tokens.every(function (t) {
             return haystack.indexOf(t) !== -1;
           });
-          if (!allTokensMatch) {
+          if (!allMatch) {
             continue;
           }
 
@@ -795,7 +1059,6 @@
           } else {
             score += 20;
           }
-
           scored.push({ person: p, score: score });
         }
 
@@ -805,253 +1068,729 @@
           }
           return a.person.name.localeCompare(b.person.name, 'vi');
         });
-
         return scored.map(function (item) {
           return item.person;
         });
       }
 
-      function renderSearchResults() {
-        const query = el.nameSearch.value;
-        if (!query.trim()) {
-          el.resultsList.classList.remove('visible');
-          el.resultsList.innerHTML = '';
+      function renderLiveNameSuggestions() {
+        if (state.step !== STEP.NAME) {
+          hideLiveSuggestions();
           return;
         }
-
-        if (!state.listLoaded) {
-          el.resultsList.innerHTML = '<div class="empty-results">Danh sách đang được tải, vui lòng đợi giây lát...</div>';
-          el.resultsList.classList.add('visible');
+        const q = el.chatInput.value.trim();
+        if (!q) {
+          hideLiveSuggestions();
           return;
         }
+        const matches = findMatchingPeople(q);
+        el.liveSuggestions.innerHTML = '';
 
-        const matches = findMatches(query);
         if (matches.length === 0) {
-          el.resultsList.innerHTML = '<div class="empty-results">Không tìm thấy tên phù hợp. Thử nhập ngắn hơn hoặc không dấu.</div>';
-          el.resultsList.classList.add('visible');
+          el.liveSuggestions.innerHTML =
+            '<div class="suggest-header">Không thấy tên khớp với "' + escapeHtml(q) + '" — thử gõ ngắn hơn hoặc không dấu.</div>';
+          el.liveSuggestions.classList.add('visible');
           return;
         }
 
-        const visible = matches.slice(0, 15);
-        let html = visible
-          .map(function (p, idx) {
-            return (
-              '<button type="button" class="result-item" data-idx="' + idx + '">' +
-              '<span class="stt-tag">' + escapeHtml(p.stt) + '</span>' +
-              '<span>' + escapeHtml(p.name) + '</span>' +
-              '</button>'
-            );
-          })
-          .join('');
+        const header = document.createElement('div');
+        header.className = 'suggest-header';
+        header.textContent = 'Gợi ý nhanh (' + matches.length + ' kết quả — bấm chọn trực tiếp):';
+        el.liveSuggestions.appendChild(header);
 
-        if (matches.length > 15) {
-          html += '<div class="empty-results">Đang hiện 15/' + matches.length + ' kết quả. Gõ thêm ký tự để thu hẹp.</div>';
-        }
-
-        el.resultsList.innerHTML = html;
-        el.resultsList.classList.add('visible');
-
-        const buttons = el.resultsList.querySelectorAll('.result-item');
-        buttons.forEach(function (btn) {
+        matches.slice(0, 8).forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn';
+          btn.innerHTML = '<span class="stt-pill">' + escapeHtml(p.stt) + '</span>' + escapeHtml(p.name);
           btn.addEventListener('click', function () {
-            const idx = Number(btn.getAttribute('data-idx'));
-            selectPendingPerson(visible[idx]);
+            el.chatInput.value = '';
+            hideLiveSuggestions();
+            chooseCandidatePerson(p);
           });
+          el.liveSuggestions.appendChild(btn);
         });
+
+        el.liveSuggestions.classList.add('visible');
       }
 
-      function selectPendingPerson(person) {
-        state.pendingPerson = person;
-        state.confirmedPerson = null;
-
-        el.searchSection.style.display = 'none';
-        el.confirmBox.classList.add('visible');
-        el.confirmBox.classList.remove('confirmed');
-        el.confirmLabel.textContent = 'Vui lòng xác nhận đúng tên của bạn trong danh sách:';
-        el.confirmPersonText.textContent = person.stt + '. ' + person.name;
-        el.confirmPersonBtn.style.display = 'inline-block';
-        el.confirmPersonBtn.focus();
-        updateSummaryAndState();
+      // Conversation Flows
+      function setStep(nextStep) {
+        state.step = nextStep;
+        updateComposerUI();
       }
 
-      function confirmSelectedPerson() {
-        if (!state.pendingPerson) {
-          return;
-        }
-        state.confirmedPerson = state.pendingPerson;
-        el.confirmBox.classList.add('confirmed');
-        el.confirmLabel.textContent = 'Đã xác nhận người nộp:';
-        el.confirmPersonBtn.style.display = 'none';
-        updateSummaryAndState();
-
-        if (!state.week) {
-          el.weekInput.focus();
-        }
-      }
-
-      function resetPersonSelection() {
-        state.pendingPerson = null;
-        state.confirmedPerson = null;
-        el.confirmBox.classList.remove('visible', 'confirmed');
-        el.searchSection.style.display = 'block';
-        el.nameSearch.value = '';
-        el.resultsList.classList.remove('visible');
-        el.resultsList.innerHTML = '';
-        el.nameSearch.focus();
-        updateSummaryAndState();
-      }
-
-      function setWeek(value) {
-        const clean = String(value || '').trim();
-        state.week = ['1', '2', '3', '4'].indexOf(clean) !== -1 ? clean : '';
-        el.weekInput.value = state.week;
-        el.weekBtns.forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-week') === state.week);
-        });
-        updateSummaryAndState();
-      }
-
-      function resetAfterSuccess() {
+      function askCompetition(greeting) {
+        state.competition = null;
         state.file = null;
         state.ext = '';
         state.base64Data = '';
-        el.fileInput.value = '';
-        el.filePreview.classList.remove('visible');
-        resetPersonSelection();
-        setWeek('');
-        updateSummaryAndState();
+        state.dataUrl = '';
+        state.subfolder = null;
+        setStep(STEP.COMPETITION);
+
+        const options = state.competitions.map(function (comp, idx) {
+          return {
+            html: '<span class="comp-index">' + (idx + 1) + '</span><span>' + escapeHtml(comp.name) + '</span>',
+            onClick: function () {
+              selectCompetition(comp);
+            }
+          };
+        });
+
+        const msg = greeting
+          ? 'Chào bạn! 👋 Mình là trợ lý nộp minh chứng lớp <strong>11A1</strong>.<br />Bạn muốn nộp minh chứng cho <strong>cuộc thi nào</strong>?'
+          : 'Bạn chọn <strong>cuộc thi</strong> muốn nộp minh chứng nhé:';
+
+        botReply(msg, options, true, greeting ? 180 : 220);
       }
 
-      el.fileInput.addEventListener('change', function (e) {
-        if (e.target.files && e.target.files[0]) {
-          handleSelectedFile(e.target.files[0]);
+      function selectCompetition(comp, silentUserMsg) {
+        state.competition = comp;
+        if (!silentUserMsg) {
+          addUserMessage(comp.name);
         }
-      });
+        askImage();
+      }
 
-      el.changeFileBtn.addEventListener('click', function () {
-        el.fileInput.click();
-      });
+      function askImage() {
+        state.file = null;
+        state.ext = '';
+        state.base64Data = '';
+        state.dataUrl = '';
+        setStep(STEP.IMAGE);
 
-      ['dragenter', 'dragover'].forEach(function (evtName) {
-        el.dropzone.addEventListener(evtName, function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          el.dropzone.classList.add('dragover');
-        });
-      });
+        const msg =
+          'Ok nha! 📸 Giờ bạn gửi <strong>ảnh minh chứng</strong> cho cuộc thi <em>' +
+          escapeHtml(state.competition.name) +
+          '</em>.<br />Bấm nút bên dưới, kéo thả ảnh vào khung chat, hoặc nhấn <strong>Ctrl+V</strong> để dán ảnh trực tiếp.';
 
-      ['dragleave', 'drop'].forEach(function (evtName) {
-        el.dropzone.addEventListener(evtName, function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          el.dropzone.classList.remove('dragover');
-        });
-      });
+        botReply(
+          msg,
+          [
+            {
+              label: '📷 Chọn ảnh từ thiết bị',
+              variant: 'primary',
+              onClick: function () {
+                el.fileInput.click();
+              }
+            },
+            {
+              label: '↩ Đổi cuộc thi',
+              variant: 'neutral',
+              onClick: function () {
+                addUserMessage('Đổi cuộc thi khác');
+                askCompetition(false);
+              }
+            }
+          ],
+          false
+        );
+      }
 
-      el.dropzone.addEventListener('drop', function (e) {
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleSelectedFile(e.dataTransfer.files[0]);
+      function handleSelectedFile(file) {
+        if (!file) {
+          return;
         }
-      });
-
-      el.nameSearch.addEventListener('input', renderSearchResults);
-      el.nameSearch.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          const matches = findMatches(el.nameSearch.value);
-          if (matches.length === 1) {
-            e.preventDefault();
-            selectPendingPerson(matches[0]);
-          }
+        if (state.step === STEP.LOADING || state.step === STEP.UPLOADING) {
+          return;
         }
-      });
-
-      el.confirmPersonBtn.addEventListener('click', confirmSelectedPerson);
-      el.reselectPersonBtn.addEventListener('click', resetPersonSelection);
-
-      el.weekInput.addEventListener('input', function (e) {
-        const raw = e.target.value.replace(/[^1-4]/g, '');
-        setWeek(raw ? raw.slice(-1) : '');
-      });
-
-      el.weekBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setWeek(btn.getAttribute('data-week'));
-        });
-      });
-
-      el.submitBtn.addEventListener('click', async function () {
-        clearAlerts();
-        if (!state.file || !state.base64Data || !state.confirmedPerson || !state.week) {
-          showError('Vui lòng hoàn thành đủ 3 bước trước khi nộp.');
+        const ext = extractExtension(file);
+        if (!ext) {
+          botReply('⚠️ File <strong>' + escapeHtml(file.name) + '</strong> không phải định dạng ảnh được hỗ trợ (.jpg, .png, .webp, .heic...). Bạn chọn lại giúp mình nhé!', [
+            {
+              label: '📷 Chọn lại ảnh',
+              variant: 'primary',
+              onClick: function () {
+                el.fileInput.click();
+              }
+            }
+          ]);
+          return;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+          botReply('⚠️ Ảnh nặng <strong>' + formatSize(file.size) + '</strong> (vượt mức tối đa 25 MB). Bạn chọn ảnh nhẹ hơn giúp mình nhé!', [
+            {
+              label: '📷 Chọn lại ảnh',
+              variant: 'primary',
+              onClick: function () {
+                el.fileInput.click();
+              }
+            }
+          ]);
           return;
         }
 
-        state.isSubmitting = true;
-        el.submitBtn.textContent = 'Đang tải minh chứng lên Drive...';
-        updateSummaryAndState();
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const dataUrl = String(evt.target.result || '');
+          const commaIdx = dataUrl.indexOf(',');
+          if (commaIdx === -1) {
+            botReply('⚠️ Mình không đọc được dữ liệu ảnh này, bạn thử chọn lại nhé!');
+            return;
+          }
+
+          state.file = file;
+          state.ext = ext;
+          state.dataUrl = dataUrl;
+          state.base64Data = dataUrl.slice(commaIdx + 1);
+
+          addUserPhotoMessage(file, ext, dataUrl);
+
+          // Nếu chưa chọn cuộc thi (người dùng gửi ảnh sớm), hỏi chọn cuộc thi trước
+          if (!state.competition) {
+            const options = state.competitions.map(function (comp, idx) {
+              return {
+                html: '<span class="comp-index">' + (idx + 1) + '</span><span>' + escapeHtml(comp.name) + '</span>',
+                onClick: function () {
+                  state.competition = comp;
+                  addUserMessage(comp.name);
+                  afterImageAndCompetitionReady();
+                }
+              };
+            });
+            setStep(STEP.COMPETITION);
+            botReply('Mình nhận được ảnh rồi 👍! Bạn muốn nộp ảnh này vào <strong>cuộc thi nào</strong>?', options, true);
+            return;
+          }
+
+          afterImageAndCompetitionReady();
+        };
+        reader.onerror = function () {
+          botReply('⚠️ Có lỗi khi đọc file ảnh từ thiết bị. Bạn thử lại giúp mình nhé.');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function afterImageAndCompetitionReady() {
+        // Nếu đã xác nhận tên từ lượt nộp trước (khi người dùng chọn giữ tên) -> hỏi tuần luôn!
+        if (state.person) {
+          askWeek('Mình nhận được ảnh rồi (định dạng <strong>.' + escapeHtml(state.ext) + '</strong>) 👍. Giữ nguyên tên <strong>' + escapeHtml(state.person.stt + '. ' + state.person.name) + '</strong> nhé!');
+          return;
+        }
+        askName();
+      }
+
+      function askName(customPrompt) {
+        state.pendingPerson = null;
+        state.person = null;
+        setStep(STEP.NAME);
+
+        const text =
+          customPrompt ||
+          'Mình nhận được ảnh rồi (giữ nguyên đuôi <strong>.' + escapeHtml(state.ext) + '</strong>) 👍.<br />' +
+          'Bạn <strong>tên là gì</strong>? Nhập vài ký tự tên (có dấu hoặc không dấu đều được) hoặc số <strong>TT1</strong> ở ô chat bên dưới để mình dò trong danh sách nhé!';
+
+        botReply(text, null, false).then(function () {
+          el.chatInput.focus();
+        });
+      }
+
+      function chooseCandidatePerson(person) {
+        state.pendingPerson = person;
+        addUserMessage(person.stt + '. ' + person.name);
+        setStep(STEP.CONFIRM_NAME);
+
+        botReply(
+          'Xác nhận lại cho chắc nha ✅:<br />Bạn là <strong>' + escapeHtml(person.stt + '. ' + person.name) + '</strong> đúng không?',
+          [
+            {
+              label: '✅ Đúng, là mình',
+              variant: 'success',
+              onClick: confirmPerson
+            },
+            {
+              label: '🔍 Không phải, tìm lại',
+              variant: 'neutral',
+              onClick: function () {
+                addUserMessage('Không phải, tìm lại');
+                askName('Ok bạn, nhập lại vài ký tự tên hoặc số TT1 để mình dò lại nhé!');
+              }
+            }
+          ],
+          false
+        );
+      }
+
+      function confirmPerson() {
+        if (!state.pendingPerson) {
+          return;
+        }
+        state.person = state.pendingPerson;
+        state.pendingPerson = null;
+        addUserMessage('Đúng, là mình ✅');
+        askWeek();
+      }
+
+      function askWeek(prefixMsg) {
+        state.subfolder = null;
+        const subs = state.competition.subfolders || [];
+
+        // Nếu thư mục cuộc thi không chia thư mục con -> bỏ qua bước hỏi tuần
+        if (subs.length === 0) {
+          askFinalConfirm();
+          return;
+        }
+
+        setStep(STEP.WEEK);
+        const options = subs.map(function (sub) {
+          return {
+            label: sub.name,
+            onClick: function () {
+              selectSubfolder(sub);
+            }
+          };
+        });
+
+        const msg =
+          (prefixMsg ? prefixMsg + '<br />' : '') +
+          'Bạn muốn nộp vào <strong>tuần mấy</strong>? Nhập số (vd: <strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>4</strong>) hoặc bấm nút bên dưới nha:';
+
+        botReply(msg, options, false).then(function () {
+          el.chatInput.focus();
+        });
+      }
+
+      function selectSubfolder(sub) {
+        state.subfolder = sub;
+        addUserMessage(sub.name);
+        askFinalConfirm();
+      }
+
+      function askFinalConfirm() {
+        setStep(STEP.CONFIRM_SUBMIT);
+        const targetFileName = state.person.stt + '. ' + state.person.name + '.' + state.ext;
+        const folderLabel = state.subfolder ? state.subfolder.name : 'Thư mục chính';
+
+        const cardHtml =
+          'Kiểm tra nhanh trước khi mình gửi lên Drive nhé 📋:' +
+          '<div class="info-card">' +
+            '<div class="info-row"><span class="info-label">Cuộc thi</span><span class="info-val">' + escapeHtml(state.competition.name) + '</span></div>' +
+            '<div class="info-row"><span class="info-label">Thư mục</span><span class="info-val">' + escapeHtml(folderLabel) + '</span></div>' +
+            '<div class="info-row"><span class="info-label">Tên file lưu</span><span class="info-val">' + escapeHtml(targetFileName) + '</span></div>' +
+          '</div>' +
+          '<div style="margin-top:6px;font-size:0.8rem;color:#667085;">Nếu tuần này bạn đã nộp trước đó, bản cũ sẽ tự động được xóa.</div>';
+
+        const options = [
+          {
+            label: '🚀 Nộp minh chứng ngay',
+            variant: 'primary',
+            onClick: performSubmit
+          },
+          {
+            label: '📷 Đổi ảnh',
+            variant: 'neutral',
+            onClick: function () {
+              addUserMessage('Đổi ảnh khác');
+              askImage();
+            }
+          }
+        ];
+
+        if (state.competition.subfolders && state.competition.subfolders.length > 0) {
+          options.push({
+            label: '📅 Đổi tuần',
+            variant: 'neutral',
+            onClick: function () {
+              addUserMessage('Đổi tuần khác');
+              askWeek('Bạn chọn lại tuần cần nộp nhé:');
+            }
+          });
+        }
+
+        options.push({
+          label: '👤 Đổi tên',
+          variant: 'neutral',
+          onClick: function () {
+            addUserMessage('Đổi tên khác');
+            askName('Bạn nhập lại tên cần tìm nhé:');
+          }
+        });
+
+        botReply(cardHtml, options, false);
+      }
+
+      async function performSubmit() {
+        addUserMessage('Nộp minh chứng ngay 🚀');
+        setStep(STEP.UPLOADING);
+
+        const targetFileName = state.person.stt + '. ' + state.person.name + '.' + state.ext;
+        const progressMsg = addBotMessage('⏳ Đang tải <strong>' + escapeHtml(targetFileName) + '</strong> lên Google Drive, bạn đợi chút xíu nhé...');
 
         const payload = {
-          stt: state.confirmedPerson.stt,
-          name: state.confirmedPerson.name,
-          week: state.week,
+          competitionId: state.competition.id,
+          subfolderId: state.subfolder ? state.subfolder.id : '',
+          subfolderName: state.subfolder ? state.subfolder.name : '',
+          stt: state.person.stt,
+          name: state.person.name,
           fileName: state.file.name,
           mimeType: state.file.type,
           base64Data: state.base64Data
         };
 
         try {
-          const response = await fetch(API_URL, {
-            method: 'POST',
-            credentials: 'omit',
-            headers: {
-              'Content-Type': 'text/plain;charset=utf-8'
-            },
-            body: JSON.stringify(payload)
-          });
-
-          const res = await response.json();
+          const res = await apiSubmit(payload);
           if (!res || !res.ok) {
-            throw new Error((res && res.error) || 'Có lỗi xảy ra khi nộp minh chứng.');
+            throw new Error((res && res.error) || 'Không thể tải minh chứng lên Drive.');
           }
+
+          progressMsg.row.remove();
+          setStep(STEP.DONE);
 
           const replacedNote = res.replacedCount > 0
-            ? ' (Đã xóa ' + res.replacedCount + ' bản nộp cũ trước đó).'
+            ? '<div style="margin-top:6px;font-size:0.82rem;color:#067647;">♻️ Đã tự động xóa ' + res.replacedCount + ' bản nộp cũ trước đó.</div>'
             : '';
-          el.successAlert.innerHTML =
-            'Nộp thành công file <strong>' + escapeHtml(res.fileName) + '</strong> vào thư mục <strong>' +
-            escapeHtml(res.week) + '</strong>' + replacedNote + '<br />' +
-            '<a href="' + escapeHtml(res.fileUrl) + '" target="_blank" rel="noopener">Mở xem file trên Google Drive</a>' +
-            ' &nbsp;•&nbsp; <a href="#" id="submitAnotherLink">Nộp minh chứng khác</a>';
-          el.successAlert.classList.add('visible');
 
-          const anotherLink = document.getElementById('submitAnotherLink');
-          if (anotherLink) {
-            anotherLink.addEventListener('click', function (evt) {
-              evt.preventDefault();
-              clearAlerts();
-              resetAfterSuccess();
+          const successHtml =
+            '🎉 <strong>Nộp minh chứng thành công rồi nhé!</strong>' +
+            '<div class="info-card success">' +
+              '<div class="info-row"><span class="info-label">Cuộc thi</span><span class="info-val">' + escapeHtml(res.competitionName || state.competition.name) + '</span></div>' +
+              (res.subfolderName ? '<div class="info-row"><span class="info-label">Thư mục</span><span class="info-val">' + escapeHtml(res.subfolderName) + '</span></div>' : '') +
+              '<div class="info-row"><span class="info-label">File đã lưu</span><span class="info-val">' + escapeHtml(res.fileName) + '</span></div>' +
+              replacedNote +
+              '<a class="drive-link" href="' + escapeHtml(res.fileUrl) + '" target="_blank" rel="noopener">📂 Xem ảnh trên Google Drive</a>' +
+            '</div>';
+
+          const nextActions = [];
+          const otherComp = state.competitions.find(function (c) {
+            return c.id !== state.competition.id;
+          });
+          if (otherComp) {
+            nextActions.push({
+              label: '🏆 Nộp tiếp cuộc thi còn lại (giữ tên)',
+              variant: 'primary',
+              onClick: function () {
+                addUserMessage('Nộp tiếp: ' + otherComp.name);
+                state.competition = otherComp;
+                state.subfolder = null;
+                askImage();
+              }
             });
           }
+
+          nextActions.push({
+            label: '📷 Nộp tuần khác (giữ nguyên tên)',
+            variant: 'neutral',
+            onClick: function () {
+              addUserMessage('Nộp tuần khác (giữ tên)');
+              state.subfolder = null;
+              askImage();
+            }
+          });
+
+          nextActions.push({
+            label: '👤 Nộp cho người khác',
+            variant: 'neutral',
+            onClick: function () {
+              restartChat();
+            }
+          });
+
+          addBotMessage(successHtml, nextActions, true);
         } catch (err) {
-          showError(err && err.message ? err.message : 'Có lỗi xảy ra khi nộp minh chứng.');
-        } finally {
-          state.isSubmitting = false;
-          el.submitBtn.textContent = 'Nộp minh chứng';
-          updateSummaryAndState();
+          progressMsg.row.remove();
+          setStep(STEP.CONFIRM_SUBMIT);
+          const errMsg = err && err.message ? err.message : 'Lỗi kết nối khi tải lên.';
+          addBotMessage(
+            '<div class="info-card error">❌ <strong>Nộp chưa thành công:</strong> ' + escapeHtml(errMsg) + '</div>',
+            [
+              {
+                label: '🔁 Thử nộp lại',
+                variant: 'primary',
+                onClick: performSubmit
+              },
+              {
+                label: '↺ Bắt đầu lại',
+                variant: 'neutral',
+                onClick: restartChat
+              }
+            ],
+            false
+          );
+        }
+      }
+
+      // Handle typed text messages in chat input
+      function handleUserText(rawText) {
+        const text = String(rawText || '').trim();
+        if (!text) {
+          return;
+        }
+        const norm = normalizeVietnamese(text);
+
+        // Lệnh khởi động lại nhanh ở mọi bước
+        if (['lam lai', 'bat dau lai', 'reset', 'huy', '/start'].indexOf(norm) !== -1) {
+          restartChat();
+          return;
+        }
+
+        if (state.step === STEP.COMPETITION) {
+          let matchedComp = null;
+          if (/^\d+$/.test(norm)) {
+            const idx = Number(norm) - 1;
+            if (idx >= 0 && idx < state.competitions.length) {
+              matchedComp = state.competitions[idx];
+            }
+          } else {
+            matchedComp = state.competitions.find(function (c) {
+              return normalizeVietnamese(c.name).indexOf(norm) !== -1;
+            });
+          }
+
+          if (matchedComp) {
+            if (state.file && state.base64Data) {
+              state.competition = matchedComp;
+              addUserMessage(matchedComp.name);
+              afterImageAndCompetitionReady();
+            } else {
+              selectCompetition(matchedComp);
+            }
+          } else {
+            addUserMessage(text);
+            const options = state.competitions.map(function (comp, idx) {
+              return {
+                html: '<span class="comp-index">' + (idx + 1) + '</span><span>' + escapeHtml(comp.name) + '</span>',
+                onClick: function () {
+                  selectCompetition(comp);
+                }
+              };
+            });
+            botReply('Mình chưa rõ cuộc thi bạn chọn 😅. Bạn nhập số <strong>1</strong> hoặc <strong>2</strong>, hoặc bấm trực tiếp bên dưới nha:', options, true);
+          }
+          return;
+        }
+
+        if (state.step === STEP.IMAGE) {
+          addUserMessage(text);
+          botReply('Bước này bạn cần gửi <strong>ảnh minh chứng</strong> trước nhé 📸. Bấm nút chọn ảnh bên dưới hoặc kéo thả ảnh vào đây nha:', [
+            {
+              label: '📷 Chọn ảnh từ thiết bị',
+              variant: 'primary',
+              onClick: function () {
+                el.fileInput.click();
+              }
+            }
+          ]);
+          return;
+        }
+
+        if (state.step === STEP.NAME) {
+          addUserMessage(text);
+          const matches = findMatchingPeople(text);
+          if (matches.length === 0) {
+            botReply('Hmm, mình không tìm thấy ai khớp với <strong>"' + escapeHtml(text) + '"</strong> 😅. Bạn thử gõ ngắn hơn (vd chỉ gõ tên) hoặc số TT1 nhé!');
+            return;
+          }
+          if (matches.length === 1) {
+            const only = matches[0];
+            state.pendingPerson = only;
+            setStep(STEP.CONFIRM_NAME);
+            botReply(
+              'Mình tìm thấy 1 người khớp nhất! ✅<br />Xác nhận giúp mình: Bạn là <strong>' + escapeHtml(only.stt + '. ' + only.name) + '</strong> đúng không?',
+              [
+                { label: '✅ Đúng, là mình', variant: 'success', onClick: confirmPerson },
+                {
+                  label: '🔍 Không phải, tìm lại',
+                  variant: 'neutral',
+                  onClick: function () {
+                    addUserMessage('Không phải, tìm lại');
+                    askName('Ok bạn, gõ lại tên khác để mình tìm nhé!');
+                  }
+                }
+              ]
+            );
+            return;
+          }
+
+          const top = matches.slice(0, 12);
+          const options = top.map(function (p) {
+            return {
+              html: '<span class="stt-pill">' + escapeHtml(p.stt) + '</span><span>' + escapeHtml(p.name) + '</span>',
+              onClick: function () {
+                chooseCandidatePerson(p);
+              }
+            };
+          });
+          const extraNote = matches.length > 12 ? '<br /><span style="font-size:0.8rem;color:#667085;">(Đang hiện 12/' + matches.length + ' người — bạn có thể gõ thêm chữ để lọc kỹ hơn)</span>' : '';
+          botReply('Mình tìm thấy <strong>' + matches.length + ' người</strong> phù hợp, bạn bấm chọn đúng tên mình nha:' + extraNote, options, false);
+          return;
+        }
+
+        if (state.step === STEP.CONFIRM_NAME) {
+          if (['ok', 'dung', 'co', 'y', 'yes', 'chuan', 'xac nhan', '1'].indexOf(norm) !== -1) {
+            confirmPerson();
+          } else if (['khong', 'ko', 'k', 'sai', 'n', 'no', 'tim lai', 'lai'].indexOf(norm) !== -1) {
+            addUserMessage(text);
+            askName('Ok bạn, nhập lại vài ký tự tên hoặc số TT1 để mình dò lại nhé!');
+          } else {
+            // Người dùng gõ luôn tên mới -> tìm lại luôn cho tiện!
+            state.step = STEP.NAME;
+            handleUserText(text);
+          }
+          return;
+        }
+
+        if (state.step === STEP.WEEK) {
+          const subs = state.competition.subfolders || [];
+          const digitMatch = norm.match(/\d+/);
+          let matchedSub = subs.find(function (s) {
+            return normalizeVietnamese(s.name) === norm;
+          });
+          if (!matchedSub && digitMatch) {
+            const num = digitMatch[0];
+            matchedSub = subs.find(function (s) {
+              const sNorm = normalizeVietnamese(s.name);
+              return sNorm === num || sNorm === 'tuan ' + num;
+            });
+          }
+
+          if (matchedSub) {
+            selectSubfolder(matchedSub);
+          } else {
+            addUserMessage(text);
+            const options = subs.map(function (sub) {
+              return {
+                label: sub.name,
+                onClick: function () {
+                  selectSubfolder(sub);
+                }
+              };
+            });
+            botReply('Mình chưa tìm thấy tuần <strong>"' + escapeHtml(text) + '"</strong> 😅. Bạn nhập số từ <strong>1</strong> đến <strong>' + subs.length + '</strong> hoặc bấm nút bên dưới nha:', options);
+          }
+          return;
+        }
+
+        if (state.step === STEP.CONFIRM_SUBMIT) {
+          if (['nop', 'ok', 'gui', 'yes', 'y', 'xac nhan', 'dong y'].indexOf(norm) !== -1) {
+            performSubmit();
+          } else {
+            addUserMessage(text);
+            botReply('Bạn bấm <strong>🚀 Nộp minh chứng ngay</strong> (hoặc gõ <strong>nop</strong>) để mình gửi lên Drive nhé!', [
+              { label: '🚀 Nộp minh chứng ngay', variant: 'primary', onClick: performSubmit },
+              { label: '↺ Làm lại', variant: 'neutral', onClick: restartChat }
+            ]);
+          }
+          return;
+        }
+
+        if (state.step === STEP.DONE) {
+          addUserMessage(text);
+          if (['tiep', 'them', 'moi', 'ok', 'nop tiep'].indexOf(norm) !== -1) {
+            askCompetition(false);
+          } else {
+            botReply('Bạn muốn nộp thêm minh chứng mới không?', [
+              { label: '➕ Nộp minh chứng mới', variant: 'primary', onClick: function () { askCompetition(false); } },
+              { label: '↺ Xóa khung chat & làm lại', variant: 'neutral', onClick: restartChat }
+            ]);
+          }
+        }
+      }
+
+      function restartChat() {
+        el.chatMessages.innerHTML = '';
+        state.competition = null;
+        state.file = null;
+        state.ext = '';
+        state.base64Data = '';
+        state.dataUrl = '';
+        state.pendingPerson = null;
+        state.person = null;
+        state.subfolder = null;
+        state.activeQuickReplyContainer = null;
+        el.fileInput.value = '';
+        el.chatInput.value = '';
+        hideLiveSuggestions();
+        askCompetition(true);
+      }
+
+      // Events
+      el.composerForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = el.chatInput.value;
+        el.chatInput.value = '';
+        hideLiveSuggestions();
+        handleUserText(val);
+      });
+
+      el.chatInput.addEventListener('input', renderLiveNameSuggestions);
+
+      el.attachBtn.addEventListener('click', function () {
+        el.fileInput.click();
+      });
+
+      el.fileInput.addEventListener('change', function (e) {
+        if (e.target.files && e.target.files[0]) {
+          handleSelectedFile(e.target.files[0]);
+          el.fileInput.value = '';
         }
       });
 
-      async function loadPeopleList() {
-        try {
-          const response = await fetch(API_URL + '?action=people', {
-            method: 'GET',
-            credentials: 'omit'
-          });
-          const data = await response.json();
-          if (!data || !data.ok) {
-            throw new Error((data && data.error) || 'Không tải được danh sách.');
-          }
+      el.restartBtn.addEventListener('click', function () {
+        if (state.step === STEP.LOADING || state.step === STEP.UPLOADING) {
+          return;
+        }
+        restartChat();
+      });
 
+      // Drag & Drop anywhere on chat window
+      let dragCounter = 0;
+      ['dragenter', 'dragover'].forEach(function (evtName) {
+        el.appShell.addEventListener(evtName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (evtName === 'dragenter') {
+            dragCounter++;
+          }
+          el.dragOverlay.classList.add('visible');
+        });
+      });
+
+      el.appShell.addEventListener('dragleave', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragCounter = Math.max(0, dragCounter - 1);
+        if (dragCounter === 0) {
+          el.dragOverlay.classList.remove('visible');
+        }
+      });
+
+      el.appShell.addEventListener('drop', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragCounter = 0;
+        el.dragOverlay.classList.remove('visible');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleSelectedFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Clipboard image paste (Ctrl+V)
+      window.addEventListener('paste', function (e) {
+        const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+        const imgItem = items.find(function (item) {
+          return item.type && item.type.indexOf('image/') === 0;
+        });
+        if (imgItem) {
+          const blob = imgItem.getAsFile();
+          if (blob) {
+            const ext = blob.type === 'image/png' ? 'png' : (blob.type === 'image/webp' ? 'webp' : 'jpg');
+            const pastedFile = new File([blob], 'anh_dan_tu_clipboard.' + ext, { type: blob.type });
+            handleSelectedFile(pastedFile);
+          }
+        }
+      });
+
+      // Bootstrap
+      async function boot() {
+        setStep(STEP.LOADING);
+        const typing = showTypingBubble();
+        try {
+          const data = await apiInit();
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || 'Không tải được dữ liệu khởi tạo.');
+          }
+          state.competitions = data.competitions || [];
           state.people = (data.people || []).map(function (p) {
             return {
               stt: p.stt,
@@ -1060,19 +1799,34 @@
               normName: normalizeVietnamese(p.name)
             };
           });
-          state.listLoaded = true;
-          el.listStatus.textContent = 'Đã tải ' + state.people.length + ' người từ danh sách';
-          el.listStatus.classList.add('ready');
-          if (el.nameSearch.value.trim()) {
-            renderSearchResults();
-          }
+
+          typing.remove();
+          el.onlineDot.className = 'online-dot';
+          el.botStatus.textContent = 'Đang hoạt động • ' + state.competitions.length + ' cuộc thi • ' + state.people.length + ' học sinh';
+          askCompetition(true);
         } catch (err) {
-          el.listStatus.textContent = 'Lỗi tải danh sách: ' + (err && err.message ? err.message : 'Không xác định');
-          el.listStatus.classList.add('error');
+          typing.remove();
+          el.onlineDot.className = 'online-dot error';
+          el.botStatus.textContent = 'Lỗi kết nối máy chủ';
+          addBotMessage(
+            '<div class="info-card error">⚠️ Không thể kết nối với Google Drive / Sheet: ' +
+              escapeHtml(err && err.message ? err.message : 'Lỗi không xác định') +
+            '</div>',
+            [
+              {
+                label: '🔁 Thử kết nối lại',
+                variant: 'primary',
+                onClick: function () {
+                  el.chatMessages.innerHTML = '';
+                  boot();
+                }
+              }
+            ]
+          );
         }
       }
 
-      loadPeopleList();
+      boot();
     })();
   </script>
 </body>
