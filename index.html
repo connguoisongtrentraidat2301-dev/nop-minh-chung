@@ -2,38 +2,58 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Trợ lý 11A1" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <title>Trợ lý 11A1 — Nộp Minh Chứng &amp; Tra Cứu Đáp Án</title>
   <style>
     :root {
-      --bg-canvas: radial-gradient(circle at 12% 10%, #e0e7ff 0%, #f1f5f9 45%, #e8eef8 100%);
-      --bg-panel: #f7f9fc;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --bg-canvas:
+        radial-gradient(900px circle at 8% 6%, rgba(99, 102, 241, 0.14), transparent 55%),
+        radial-gradient(750px circle at 92% 14%, rgba(14, 165, 233, 0.11), transparent 50%),
+        radial-gradient(800px circle at 50% 100%, rgba(139, 92, 246, 0.10), transparent 55%),
+        #f2f4fa;
+      --bg-panel: #f7f8fc;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --surface-hover: #f1f5f9;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --surface-soft: #f1f4fa;
+      --surface-hover: #e9eef8;
+
       --text: #0f172a;
       --text-soft: #334155;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
 
-      --primary: #4338ca;
-      --primary-2: #3b5bdb;
-      --primary-dark: #3730a3;
-      --primary-grad: linear-gradient(135deg, #3b5bdb 0%, #4f46e5 100%);
-      --primary-soft: #eef2ff;
-      --primary-border: #c7d2fe;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --primary-soft: rgba(79, 70, 229, 0.09);
+      --primary-border: rgba(79, 70, 229, 0.24);
+      --primary-glow: 0 8px 22px -6px rgba(79, 70, 229, 0.42);
 
-      --success: #059669;
+      --success: #10b981;
+      --success-strong: #059669;
       --success-text: #065f46;
-      --success-bg: #ecfdf5;
+      --success-bg: linear-gradient(135deg, #ecfdf5 0%, #f0fdf9 100%);
+      --success-bg-solid: #ecfdf5;
       --success-border: #a7f3d0;
 
       --warn-text: #92400e;
       --warn-bg: #fffbeb;
       --warn-border: #fde68a;
 
-      --danger: #dc2626;
+      --danger: #ef4444;
       --danger-text: #991b1b;
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
@@ -42,52 +62,58 @@
       --mark-text: #0f172a;
 
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 12px 36px rgba(15, 23, 42, 0.11);
-      --shadow-float: 0 20px 55px rgba(15, 23, 42, 0.24);
-      --radius-shell: 22px;
+      --shadow-sm: 0 4px 14px -2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 22px 54px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.8);
+      --shadow-float: 0 24px 64px -10px rgba(15, 23, 42, 0.28);
     }
 
     [data-theme="dark"] {
-      --bg-canvas: radial-gradient(circle at 12% 10%, #171d2e 0%, #0d1117 55%, #111622 100%);
-      --bg-panel: #111620;
-      --surface: #181e2a;
-      --surface-soft: #1f2736;
-      --surface-hover: #263042;
-      --text: #f1f5f9;
+      --bg-canvas:
+        radial-gradient(900px circle at 10% 8%, rgba(99, 102, 241, 0.20), transparent 52%),
+        radial-gradient(700px circle at 92% 14%, rgba(6, 182, 212, 0.12), transparent 48%),
+        #080c14;
+      --bg-panel: #0d1320;
+      --surface: #141c2d;
+      --surface-glass: rgba(20, 28, 45, 0.88);
+      --surface-soft: #1b253a;
+      --surface-hover: #23304a;
+
+      --text: #f8fafc;
       --text-soft: #cbd5e1;
       --muted: #94a3b8;
-      --border: #273043;
-      --border-strong: #37435a;
+      --border: rgba(148, 163, 184, 0.13);
+      --border-strong: rgba(148, 163, 184, 0.22);
 
-      --primary: #6366f1;
-      --primary-2: #818cf8;
-      --primary-dark: #4f46e5;
-      --primary-grad: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-      --primary-soft: rgba(99, 102, 241, 0.16);
-      --primary-border: rgba(129, 140, 248, 0.36);
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --primary-soft: rgba(129, 140, 248, 0.15);
+      --primary-border: rgba(129, 140, 248, 0.34);
+      --primary-glow: 0 8px 24px -6px rgba(99, 102, 241, 0.45);
 
-      --success: #10b981;
+      --success: #34d399;
+      --success-strong: #10b981;
       --success-text: #6ee7b7;
-      --success-bg: rgba(16, 185, 129, 0.13);
-      --success-border: rgba(52, 211, 153, 0.34);
+      --success-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(5, 150, 105, 0.10) 100%);
+      --success-bg-solid: rgba(16, 185, 129, 0.13);
+      --success-border: rgba(52, 211, 153, 0.30);
 
       --warn-text: #fcd34d;
       --warn-bg: rgba(245, 158, 11, 0.13);
-      --warn-border: rgba(251, 191, 36, 0.34);
+      --warn-border: rgba(251, 191, 36, 0.30);
 
       --danger: #f87171;
       --danger-text: #fca5a5;
       --danger-bg: rgba(239, 68, 68, 0.14);
-      --danger-border: rgba(248, 113, 113, 0.34);
+      --danger-border: rgba(248, 113, 113, 0.30);
 
       --mark-bg: #ca8a04;
       --mark-text: #ffffff;
 
-      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.32);
-      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
-      --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(148, 163, 184, 0.12);
+      --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.72);
     }
 
     * {
@@ -99,38 +125,48 @@
       height: 100%;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg-canvas);
       color: var(--text);
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ===== MAIN SHELL ===== */
+    /* ===== MAIN APP SHELL ===== */
     .app-shell {
       height: 100dvh;
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       background: var(--bg-panel);
       display: flex;
       flex-direction: column;
       position: relative;
       box-shadow: var(--shadow-md);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.24s ease;
     }
 
-    @media (min-width: 800px) {
-      body:not(.pip-mode) {
-        padding: 14px;
+    @media (min-width: 840px) {
+      body:not(.pip-mode):not(.yt-popup-mode) {
+        padding: 16px;
       }
-      body:not(.pip-mode) .app-shell {
-        height: calc(100dvh - 28px);
-        border-radius: var(--radius-shell);
+      body:not(.pip-mode):not(.yt-popup-mode) .app-shell {
+        height: calc(100dvh - 32px);
+        border-radius: 26px;
         overflow: hidden;
         border: 1px solid var(--border);
       }
     }
 
-    /* ===== PLACEHOLDER TRÊN TAB GỐC KHI CỬA SỔ NỔI 1/4 ĐANG BẬT ===== */
+    /* Dải sáng trang trí 2.5px trên đỉnh header */
+    .accent-ribbon {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+      flex-shrink: 0;
+    }
+
+    /* ===== DESKTOP DOCUMENT PIP PLACEHOLDER ===== */
     .pip-placeholder {
       display: none;
       position: fixed;
@@ -141,15 +177,13 @@
       z-index: 10;
     }
 
-    body.pip-active-host .pip-placeholder {
-      display: flex;
-    }
+    body.pip-active-host .pip-placeholder { display: flex; }
 
     .pip-placeholder-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 28px;
+      border-radius: 24px;
+      padding: 28px;
       max-width: 440px;
       width: 100%;
       text-align: center;
@@ -157,32 +191,201 @@
     }
 
     .pip-placeholder-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
       background: var(--primary-grad);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(67, 56, 202, 0.28);
+      margin-bottom: 14px;
+      box-shadow: var(--primary-glow);
     }
 
     .pip-placeholder-card h2 {
       margin: 0 0 8px;
-      font-size: 1.06rem;
-      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 750;
     }
 
     .pip-placeholder-card p {
-      margin: 0 0 16px;
-      font-size: 0.88rem;
-      line-height: 1.55;
+      margin: 0 0 18px;
+      font-size: 0.87rem;
+      line-height: 1.6;
       color: var(--text-soft);
     }
 
-    /* ===== CHẾ ĐỘ CỬA SỔ NỔI 1/4 MÀN HÌNH (DOCUMENT PIP / POPUP) ===== */
+    /* ===== YOUTUBE-STYLE FLOATING MINI-POPUP (MOBILE + QUICK MINI) ===== */
+    .yt-backdrop-info {
+      display: none;
+      position: fixed;
+      inset: 0;
+      padding: 20px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: max(28px, env(safe-area-inset-top));
+      z-index: 1;
+      overflow-y: auto;
+    }
+
+    body.yt-popup-mode .yt-backdrop-info { display: flex; }
+
+    .yt-mobile-tip-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .yt-tip-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 750;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .yt-tip-desc {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--text-soft);
+      margin: 0 0 12px;
+    }
+
+    .yt-tip-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Khi ở chế độ YouTube Popup trên mobile/web */
+    body.yt-popup-mode {
+      padding: 0 !important;
+    }
+
+    body.yt-popup-mode .app-shell {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(calc(100vw - 20px), 460px);
+      height: min(56dvh, 480px);
+      max-height: calc(100dvh - 24px);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid var(--primary-border);
+      box-shadow: var(--shadow-float);
+      z-index: 60;
+    }
+
+    /* Thanh nắm kéo giống YouTube / iOS Sheet khi ở popup */
+    .yt-drag-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px 2px;
+      background: var(--surface);
+      flex-shrink: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    body.yt-popup-mode .yt-drag-bar { display: flex; }
+
+    .yt-handle-pill {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto;
+    }
+
+    .yt-bar-btn {
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-soft);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .yt-bar-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Thu gọn thành thanh Mini-Player YouTube ở đáy màn hình */
+    .yt-mini-dock {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(calc(100vw - 24px), 440px);
+      background: var(--surface);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-float);
+      z-index: 70;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: msgIn 0.2s ease-out;
+    }
+
+    body.yt-docked .app-shell { display: none !important; }
+    body.yt-docked .yt-mini-dock { display: flex; }
+
+    .yt-dock-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .yt-dock-meta { min-width: 0; }
+
+    .yt-dock-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-dock-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ===== COMPACT STYLES FOR PIP & YOUTUBE POPUP ===== */
     body.pip-mode {
       padding: 0 !important;
       background: var(--bg-panel);
@@ -198,133 +401,83 @@
       box-shadow: none;
     }
 
-    body.pip-mode .app-header {
-      padding: 7px 10px 6px;
+    body.pip-mode .app-header,
+    body.yt-popup-mode .app-header {
+      padding: 7px 10px 7px;
       gap: 6px;
     }
 
-    body.pip-mode .brand-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
+    body.pip-mode .brand-avatar,
+    body.yt-popup-mode .brand-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
     }
 
-    body.pip-mode .brand-avatar svg {
-      width: 15px;
-      height: 15px;
+    body.pip-mode .brand-avatar svg,
+    body.yt-popup-mode .brand-avatar svg {
+      width: 16px;
+      height: 16px;
     }
 
-    body.pip-mode .brand-name {
-      font-size: 0.85rem;
-    }
+    body.pip-mode .brand-name,
+    body.yt-popup-mode .brand-name { font-size: 0.86rem; }
 
-    body.pip-mode .brand-status {
-      display: none;
-    }
+    body.pip-mode .brand-status,
+    body.yt-popup-mode .brand-status { display: none; }
 
-    body.pip-mode .tab-btn {
-      padding: 5px 8px;
-      font-size: 0.78rem;
-    }
+    body.pip-mode .tab-btn,
+    body.yt-popup-mode .tab-btn { padding: 6px 8px; font-size: 0.78rem; }
 
-    body.pip-mode .stepper-bar {
-      padding: 5px 10px;
-    }
+    body.pip-mode .stepper-bar,
+    body.yt-popup-mode .stepper-bar { padding: 5px 10px; }
 
-    body.pip-mode .step-pill {
-      padding: 2px 7px;
-      font-size: 0.7rem;
-    }
+    body.pip-mode .step-pill,
+    body.yt-popup-mode .step-pill { padding: 3px 7px; font-size: 0.7rem; }
 
-    body.pip-mode .chat-messages {
-      padding: 10px 10px 12px;
-      gap: 8px;
-    }
+    body.pip-mode .chat-messages,
+    body.yt-popup-mode .chat-messages { padding: 10px 10px 12px; gap: 8px; }
 
-    body.pip-mode .bubble {
-      padding: 8px 11px;
-      font-size: 0.84rem;
-    }
+    body.pip-mode .bubble,
+    body.yt-popup-mode .bubble { padding: 8px 11px; font-size: 0.85rem; }
 
-    body.pip-mode .quick-cmd-bar {
-      padding: 5px 10px;
-    }
+    body.pip-mode .quick-cmd-bar,
+    body.yt-popup-mode .quick-cmd-bar { padding: 5px 10px; }
 
-    body.pip-mode .composer {
-      padding: 6px 8px;
-    }
+    body.pip-mode .composer,
+    body.yt-popup-mode .composer { padding: 7px 9px; }
 
-    body.pip-mode .qa-controls {
-      padding: 7px 10px 6px;
-      gap: 6px;
-    }
+    body.pip-mode .qa-controls,
+    body.yt-popup-mode .qa-controls { padding: 8px 10px 7px; gap: 6px; }
 
-    body.pip-mode .qa-search-input {
-      padding: 6px 4px;
-      font-size: 0.87rem;
-    }
+    body.pip-mode .qa-chips-row,
+    body.yt-popup-mode .qa-chips-row { display: none; }
 
-    body.pip-mode .qa-chips-row {
-      display: none;
-    }
+    body.pip-mode .qa-list,
+    body.yt-popup-mode .qa-list { padding: 8px 10px 14px; gap: 8px; }
 
-    body.pip-mode .qa-list {
-      padding: 8px 10px 14px;
-      gap: 8px;
-    }
+    body.pip-mode .qa-card,
+    body.yt-popup-mode .qa-card { padding: 10px 12px; border-radius: 14px; }
 
-    body.pip-mode .qa-card {
-      padding: 10px 12px;
-      border-radius: 12px;
-    }
+    body.pip-mode .qa-question,
+    body.yt-popup-mode .qa-question { font-size: 0.87rem; margin-bottom: 6px; }
 
-    body.pip-mode .qa-question {
-      font-size: 0.86rem;
-      margin-bottom: 6px;
-    }
+    body.pip-mode .qa-answer-box,
+    body.yt-popup-mode .qa-answer-box { padding: 8px 10px; }
 
-    body.pip-mode .qa-answer-box {
-      padding: 7px 10px;
-    }
+    body.pip-mode .qa-answer-text,
+    body.yt-popup-mode .qa-answer-text { font-size: 0.88rem; }
 
-    body.pip-mode .qa-answer-text {
-      font-size: 0.88rem;
-    }
-
-    /* Toast thông báo nhẹ */
-    .toast {
-      position: absolute;
-      left: 50%;
-      bottom: 72px;
-      transform: translateX(-50%) translateY(10px);
-      background: var(--text);
-      color: var(--surface);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-md);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 90;
-      max-width: 90%;
-      text-align: center;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ===== UNIFIED HEADER ===== */
+    /* ===== UNIFIED GLASS HEADER ===== */
     .app-header {
-      background: var(--surface);
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      padding: 11px 14px 9px;
+      padding: 12px 16px 10px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       flex-shrink: 0;
       z-index: 15;
     }
@@ -333,20 +486,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .brand-identity {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .brand-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: var(--primary-grad);
       color: #ffffff;
       display: flex;
@@ -354,7 +507,7 @@
       justify-content: center;
       position: relative;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.28);
+      box-shadow: var(--primary-glow);
     }
 
     .online-dot {
@@ -374,20 +527,22 @@
     .brand-meta { min-width: 0; }
 
     .brand-name {
-      font-size: 0.96rem;
-      font-weight: 750;
-      letter-spacing: -0.01em;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .brand-status {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
+      font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 1px;
     }
 
     .header-actions {
@@ -399,46 +554,49 @@
 
     .header-btn {
       border: 1px solid var(--border);
-      background: var(--surface-soft);
+      background: var(--surface);
       color: var(--text-soft);
-      border-radius: 10px;
-      padding: 6px 10px;
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-family: inherit;
       font-size: 0.78rem;
       font-weight: 650;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: all 0.14s ease;
+      transition: all 0.16s ease;
       white-space: nowrap;
+      box-shadow: var(--shadow-xs);
     }
 
     .header-btn:hover {
       background: var(--primary-soft);
       border-color: var(--primary-border);
       color: var(--primary);
+      transform: translateY(-0.5px);
     }
 
     .header-btn.pip-cta {
-      background: var(--primary-soft);
-      border-color: var(--primary-border);
-      color: var(--primary);
+      background: var(--primary-grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: var(--primary-glow);
     }
 
     .header-btn.pip-cta:hover {
-      background: var(--primary);
-      border-color: var(--primary);
+      filter: brightness(1.07);
       color: #ffffff;
     }
 
     .header-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
+      background: var(--text);
+      border-color: transparent;
+      color: var(--surface);
     }
 
     .header-btn.icon-only {
-      padding: 6px 8px;
+      padding: 7px 9px;
     }
 
     /* Segmented 2-Tab Navigation */
@@ -448,24 +606,25 @@
       gap: 4px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
+      border-radius: 14px;
+      padding: 4px;
     }
 
     .tab-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      border-radius: 9px;
-      padding: 7px 10px;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
       font-size: 0.84rem;
       font-weight: 650;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: all 0.16s ease;
+      gap: 7px;
+      transition: all 0.18s ease;
     }
 
     .tab-btn:hover:not(.active) {
@@ -476,13 +635,13 @@
     .tab-btn.active {
       background: var(--surface);
       color: var(--primary);
-      box-shadow: var(--shadow-xs);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
     }
 
     .tab-pill {
-      font-size: 0.7rem;
-      font-weight: 750;
-      padding: 1px 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 7px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -508,7 +667,7 @@
     .stepper-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 7px 14px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -524,15 +683,29 @@
       background: var(--surface-soft);
       color: var(--muted);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.75rem;
+      padding: 4px 10px 4px 6px;
+      font-family: inherit;
+      font-size: 0.74rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       white-space: nowrap;
       cursor: default;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
+    }
+
+    .step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--border);
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .step-pill.current {
@@ -542,102 +715,114 @@
       font-weight: 700;
     }
 
+    .step-pill.current .step-num {
+      background: var(--primary-grad);
+      color: #ffffff;
+    }
+
     .step-pill.done {
-      background: var(--success-bg);
+      background: var(--success-bg-solid);
       border-color: var(--success-border);
       color: var(--success-text);
       cursor: pointer;
     }
 
-    .step-pill.done:hover { filter: brightness(0.96); }
+    .step-pill.done .step-num {
+      background: var(--success-strong);
+      color: #ffffff;
+    }
 
     .step-sep {
-      color: var(--border-strong);
-      font-size: 0.75rem;
-      user-select: none;
+      width: 12px;
+      height: 1.5px;
+      background: var(--border-strong);
+      flex-shrink: 0;
     }
 
     .chat-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 14px 18px;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 14px 20px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
       scroll-behavior: smooth;
     }
 
     .msg-row {
       display: flex;
       align-items: flex-end;
-      gap: 8px;
+      gap: 9px;
       max-width: 100%;
-      animation: msgIn 0.2s ease-out;
+      animation: msgIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes msgIn {
-      from { opacity: 0; transform: translateY(7px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .msg-row.bot { justify-content: flex-start; }
     .msg-row.user { justify-content: flex-end; }
 
     .msg-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 11px;
       background: var(--primary-grad);
-      color: #fff;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       margin-bottom: 2px;
+      box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.35);
     }
 
     .msg-col {
       display: flex;
       flex-direction: column;
-      max-width: min(86%, 540px);
+      max-width: min(86%, 560px);
       gap: 6px;
     }
 
     .msg-row.user .msg-col { align-items: flex-end; }
 
     .bubble {
-      padding: 11px 14px;
-      font-size: 0.92rem;
-      line-height: 1.52;
+      padding: 12px 15px;
+      font-size: 0.91rem;
+      line-height: 1.56;
       word-break: break-word;
-      box-shadow: var(--shadow-xs);
     }
 
     .msg-row.bot .bubble {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 18px 18px 18px 6px;
+      border-radius: 20px 20px 20px 6px;
+      box-shadow: var(--shadow-sm);
     }
 
     .msg-row.user .bubble {
       background: var(--primary-grad);
       color: #ffffff;
-      border-radius: 18px 18px 6px 18px;
+      border-radius: 20px 20px 6px 20px;
+      box-shadow: var(--primary-glow);
     }
 
     .bubble strong { font-weight: 700; }
 
     .msg-time {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--muted);
-      padding: 0 4px;
+      padding: 0 5px;
     }
 
     .typing-dots {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       padding: 4px 2px;
     }
 
@@ -645,7 +830,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--muted);
+      background: var(--primary);
+      opacity: 0.55;
       animation: bounce 1.2s infinite ease-in-out;
     }
 
@@ -653,7 +839,7 @@
     .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
 
     @keyframes bounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
       40% { transform: translateY(-4px); opacity: 1; }
     }
 
@@ -665,15 +851,15 @@
       max-height: 240px;
       width: auto;
       height: auto;
-      border-radius: 12px;
+      border-radius: 14px;
       object-fit: cover;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .photo-fallback-box {
       width: 190px;
       padding: 16px 12px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.16);
       text-align: center;
       font-weight: 700;
@@ -681,8 +867,8 @@
     }
 
     .photo-caption {
-      padding: 6px 6px 2px;
-      font-size: 0.76rem;
+      padding: 6px 7px 2px;
+      font-size: 0.75rem;
       opacity: 0.92;
       display: flex;
       justify-content: space-between;
@@ -690,12 +876,12 @@
     }
 
     .info-card {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
+      margin-top: 9px;
+      padding: 11px 13px;
+      border-radius: 14px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .info-card.success {
@@ -713,25 +899,28 @@
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      padding: 3px 0;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
     }
 
+    .info-row:last-of-type { border-bottom: none; }
     .info-label { color: var(--muted); flex-shrink: 0; }
-    .info-val { font-weight: 650; text-align: right; color: var(--text); }
+    .info-val { font-weight: 700; text-align: right; color: var(--text); }
 
     .drive-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 8px;
-      padding: 7px 12px;
-      border-radius: 9px;
+      margin-top: 9px;
+      padding: 8px 13px;
+      border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--success-border);
       color: var(--success-text);
-      font-weight: 650;
-      font-size: 0.82rem;
+      font-weight: 700;
+      font-size: 0.81rem;
       text-decoration: none;
+      box-shadow: var(--shadow-xs);
     }
 
     .drive-link:hover { filter: brightness(0.97); }
@@ -739,7 +928,7 @@
     .quick-replies {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
       margin-top: 2px;
     }
 
@@ -749,16 +938,17 @@
       border: 1.5px solid var(--primary-border);
       background: var(--surface);
       color: var(--primary);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      border-radius: 13px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 650;
       cursor: pointer;
       text-align: left;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: all 0.14s ease;
+      gap: 8px;
+      transition: all 0.15s ease;
       box-shadow: var(--shadow-xs);
     }
 
@@ -772,42 +962,42 @@
       background: var(--primary-grad);
       border-color: transparent;
       color: #ffffff;
+      box-shadow: var(--primary-glow);
     }
 
     .chip-btn.primary:hover:not(:disabled) { filter: brightness(1.06); color: #ffffff; }
 
     .chip-btn.success {
-      background: var(--success);
-      border-color: var(--success);
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: transparent;
       color: #ffffff;
     }
 
-    .chip-btn.success:hover:not(:disabled) { filter: brightness(0.94); color: #ffffff; }
+    .chip-btn.success:hover:not(:disabled) { filter: brightness(1.04); color: #ffffff; }
 
     .chip-btn.neutral {
-      border-color: var(--border);
+      border-color: var(--border-strong);
       color: var(--text-soft);
     }
 
     .chip-btn.neutral:hover:not(:disabled) {
       background: var(--surface-hover);
-      border-color: var(--border-strong);
       color: var(--text);
     }
 
     .chip-btn:disabled {
-      opacity: 0.48;
+      opacity: 0.45;
       cursor: default;
       pointer-events: none;
     }
 
     .comp-index {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
       background: var(--primary-soft);
       color: var(--primary);
-      font-weight: 750;
+      font-weight: 800;
       font-size: 0.78rem;
       display: inline-flex;
       align-items: center;
@@ -817,17 +1007,17 @@
 
     .stt-pill {
       padding: 2px 7px;
-      border-radius: 6px;
+      border-radius: 7px;
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 750;
     }
 
     .quick-cmd-bar {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 7px 14px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -839,7 +1029,8 @@
     .quick-cmd-bar::-webkit-scrollbar { display: none; }
 
     .cmd-label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
+      font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
       flex-shrink: 0;
@@ -850,12 +1041,13 @@
       background: var(--surface-soft);
       color: var(--text-soft);
       border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 0.74rem;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.73rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.12s ease;
+      transition: all 0.14s ease;
     }
 
     .cmd-pill:hover {
@@ -868,8 +1060,8 @@
       display: none;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 8px 12px;
-      max-height: 150px;
+      padding: 8px 14px;
+      max-height: 155px;
       overflow-y: auto;
       gap: 6px;
       flex-wrap: wrap;
@@ -880,15 +1072,16 @@
 
     .suggest-header {
       width: 100%;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
       margin-bottom: 2px;
     }
 
+    /* Floating Pill Composer */
     .composer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
       display: flex;
       align-items: center;
       gap: 8px;
@@ -896,9 +1089,9 @@
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text-soft);
@@ -907,7 +1100,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: all 0.14s ease;
+      transition: all 0.15s ease;
     }
 
     .icon-btn:hover:not(:disabled) {
@@ -924,33 +1117,39 @@
     }
 
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(67, 56, 202, 0.32); }
-      70% { box-shadow: 0 0 0 8px rgba(67, 56, 202, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(67, 56, 202, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.32); }
+      70% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
     }
 
     .chat-input {
       flex: 1;
       border: 1.5px solid var(--border);
       background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 9px 13px;
-      font-size: 0.91rem;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 16px; /* Tránh tự động zoom trên iOS Safari */
       color: var(--text);
       outline: none;
-      transition: border-color 0.14s, background-color 0.14s;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
       min-width: 0;
+    }
+
+    @media (min-width: 760px) {
+      .chat-input { font-size: 0.91rem; }
     }
 
     .chat-input:focus {
       border-color: var(--primary);
       background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     .send-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       border: none;
       background: var(--primary-grad);
       color: #ffffff;
@@ -959,23 +1158,25 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: filter 0.14s, opacity 0.14s;
+      box-shadow: var(--primary-glow);
+      transition: filter 0.14s, opacity 0.14s, transform 0.14s;
     }
 
-    .send-btn:hover:not(:disabled) { filter: brightness(1.07); }
+    .send-btn:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-0.5px); }
 
     .send-btn:disabled,
     .icon-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
     .drag-overlay {
       display: none;
       position: absolute;
       inset: 0;
-      background: rgba(67, 56, 202, 0.14);
-      backdrop-filter: blur(4px);
+      background: rgba(79, 70, 229, 0.14);
+      backdrop-filter: blur(5px);
       z-index: 30;
       align-items: center;
       justify-content: center;
@@ -987,11 +1188,11 @@
     .drag-box {
       background: var(--surface);
       border: 2.5px dashed var(--primary);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 24px 30px;
       text-align: center;
       color: var(--primary);
-      font-weight: 700;
+      font-weight: 750;
       font-size: 0.96rem;
       box-shadow: var(--shadow-md);
     }
@@ -1002,10 +1203,10 @@
     .qa-controls {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 11px 14px 10px;
+      padding: 12px 16px 11px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
@@ -1015,21 +1216,21 @@
       gap: 4px;
       background: var(--surface-soft);
       border: 1.5px solid var(--border-strong);
-      border-radius: 13px;
-      padding: 3px 6px 3px 4px;
+      border-radius: 15px;
+      padding: 4px 7px 4px 5px;
       transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
     }
 
     .qa-search-box:focus-within {
       background: var(--surface);
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      box-shadow: 0 0 0 3.5px var(--primary-soft);
     }
 
     .qa-back-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       border: none;
       background: transparent;
       color: var(--text-soft);
@@ -1052,24 +1253,27 @@
       outline: none;
       background: transparent;
       color: var(--text);
-      font-size: 0.94rem;
-      padding: 8px 4px;
+      font-family: inherit;
+      font-size: 16px; /* Tránh tự zoom trên iPhone */
+      padding: 7px 4px;
       min-width: 0;
+    }
+
+    @media (min-width: 760px) {
+      .qa-search-input { font-size: 0.94rem; }
     }
 
     .qa-search-input::placeholder { color: var(--muted); }
 
     .qa-clear-btn {
       display: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       border: none;
       background: var(--surface-hover);
       color: var(--muted);
       cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 700;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
@@ -1081,12 +1285,12 @@
     }
 
     .qa-kbd {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--muted);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2px 6px;
+      border-radius: 7px;
+      padding: 2px 7px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       user-select: none;
     }
@@ -1101,7 +1305,7 @@
 
     .qa-week-tabs {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -1110,11 +1314,12 @@
       background: var(--surface-soft);
       color: var(--text-soft);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.77rem;
-      font-weight: 600;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 650;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: all 0.15s ease;
     }
 
     .qa-filter-pill:hover {
@@ -1123,16 +1328,18 @@
     }
 
     .qa-filter-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--primary-grad);
+      border-color: transparent;
       color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.5);
     }
 
     .qa-meta-right {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--muted);
     }
 
@@ -1149,10 +1356,10 @@
     .qa-chips-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--muted);
     }
 
@@ -1163,15 +1370,17 @@
       background: var(--surface-soft);
       color: var(--text-soft);
       border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.74rem;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.12s;
+      transition: all 0.13s;
     }
 
     .qa-chip:hover {
-      border-color: var(--primary);
+      border-color: var(--primary-border);
       color: var(--primary);
       background: var(--primary-soft);
     }
@@ -1179,17 +1388,18 @@
     .qa-list {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 14px 20px;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .qa-status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       padding: 0 2px;
     }
@@ -1197,15 +1407,15 @@
     .qa-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 13px 15px;
-      box-shadow: var(--shadow-xs);
-      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
     }
 
     .qa-card.top-hit {
-      border-color: var(--success);
-      box-shadow: 0 0 0 1px var(--success), var(--shadow-sm);
+      border-color: var(--success-strong);
+      box-shadow: 0 0 0 1.5px var(--success-strong), var(--shadow-sm);
     }
 
     .qa-card-head {
@@ -1213,32 +1423,33 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
     .qa-badges {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .qa-badge {
-      font-size: 0.71rem;
-      font-weight: 700;
-      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 750;
+      padding: 3px 9px;
       border-radius: 999px;
+      letter-spacing: 0.01em;
     }
 
     .qa-badge-w1 { background: var(--primary-soft); color: var(--primary); }
-    .qa-badge-w2 { background: #fce7f3; color: #be185d; }
-    [data-theme="dark"] .qa-badge-w2 { background: rgba(236, 72, 153, 0.18); color: #f472b6; }
-    .qa-badge-custom { background: #f3e8ff; color: #7e22ce; }
-    [data-theme="dark"] .qa-badge-custom { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .qa-badge-w2 { background: rgba(219, 39, 119, 0.10); color: #be185d; }
+    [data-theme="dark"] .qa-badge-w2 { background: rgba(244, 114, 182, 0.16); color: #f472b6; }
+    .qa-badge-custom { background: rgba(147, 51, 234, 0.12); color: #7e22ce; }
+    [data-theme="dark"] .qa-badge-custom { background: rgba(192, 132, 252, 0.18); color: #d8b4fe; }
     .qa-badge-fixed { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
     .qa-badge-score {
-      background: var(--success-bg);
+      background: var(--success-bg-solid);
       border: 1px solid var(--success-border);
       color: var(--success-text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -1247,17 +1458,16 @@
     .qa-question {
       font-size: 0.93rem;
       font-weight: 650;
-      line-height: 1.48;
+      line-height: 1.52;
       color: var(--text);
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
 
     .qa-answer-box {
       background: var(--success-bg);
       border: 1px solid var(--success-border);
-      border-left: 4px solid var(--success);
-      border-radius: 11px;
-      padding: 9px 12px;
+      border-radius: 13px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1267,17 +1477,20 @@
     .qa-answer-main { flex: 1; min-width: 0; }
 
     .qa-answer-label {
-      font-size: 0.69rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--success);
-      margin-bottom: 1px;
+      color: var(--success-strong);
+      margin-bottom: 2px;
     }
 
     .qa-answer-text {
       font-size: 0.94rem;
-      font-weight: 700;
+      font-weight: 750;
       color: var(--success-text);
       word-break: break-word;
     }
@@ -1289,58 +1502,90 @@
       border: 1px solid var(--success-border);
       background: var(--surface);
       color: var(--success-text);
-      border-radius: 8px;
-      padding: 5px 9px;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-family: inherit;
       font-size: 0.74rem;
-      font-weight: 650;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: all 0.14s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+      box-shadow: var(--shadow-xs);
     }
 
-    .qa-copy-btn:hover {
-      background: var(--success);
-      border-color: var(--success);
+    .qa-copy-btn:hover,
+    .qa-copy-btn.copied {
+      background: var(--success-strong);
+      border-color: var(--success-strong);
       color: #ffffff;
     }
 
     .qa-note {
       margin-top: 8px;
-      padding: 7px 10px;
-      border-radius: 9px;
+      padding: 8px 11px;
+      border-radius: 11px;
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
       color: var(--warn-text);
-      font-size: 0.79rem;
-      line-height: 1.45;
+      font-size: 0.78rem;
+      line-height: 1.48;
     }
 
     .qa-empty {
       text-align: center;
-      padding: 36px 16px;
+      padding: 38px 18px;
       background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: 15px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 18px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
 
-    .qa-empty strong { color: var(--text); display: block; margin-bottom: 4px; }
+    .qa-empty strong { color: var(--text); display: block; margin-bottom: 5px; font-size: 0.94rem; }
 
     mark {
       background: var(--mark-bg);
       color: var(--mark-text);
-      padding: 0 2px;
-      border-radius: 4px;
+      padding: 0 3px;
+      border-radius: 5px;
     }
 
-    /* ===== MODAL DÁN DỮ LIỆU (NẰM BÊN TRONG APP-SHELL ĐỂ DÙNG ĐƯỢC CẢ TRONG CỬA SỔ NỔI PIP) ===== */
+    /* Toast */
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.79rem;
+      font-weight: 650;
+      padding: 9px 15px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 95;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== MODALS (BÊN TRONG #appShell ĐỂ CHẠY ĐƯỢC CẢ TRONG PIP & POPUP) ===== */
     .modal-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(3px);
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1353,12 +1598,12 @@
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 540px;
+      border-radius: 20px;
+      max-width: 520px;
       width: 100%;
       max-height: 90%;
       overflow-y: auto;
-      padding: 16px 18px;
+      padding: 18px 20px;
       box-shadow: var(--shadow-float);
     }
 
@@ -1366,17 +1611,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
-    .modal-head h3 { margin: 0; font-size: 0.96rem; }
+    .modal-head h3 { margin: 0; font-size: 0.96rem; font-weight: 750; }
 
     .modal label {
       display: block;
-      font-size: 0.79rem;
-      font-weight: 650;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--text-soft);
-      margin: 9px 0 4px;
+      margin: 10px 0 4px;
     }
 
     .modal input[type="text"],
@@ -1385,11 +1631,16 @@
       border: 1.5px solid var(--border-strong);
       background: var(--surface-soft);
       color: var(--text);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 12px;
+      padding: 9px 11px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 16px;
       outline: none;
+    }
+
+    @media (min-width: 760px) {
+      .modal input[type="text"],
+      .modal textarea { font-size: 0.85rem; }
     }
 
     .modal input[type="text"]:focus,
@@ -1402,52 +1653,138 @@
       min-height: 110px;
       resize: vertical;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
     }
 
     .modal-hint {
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin: 4px 0;
-      line-height: 1.45;
+      margin: 5px 0;
+      line-height: 1.55;
     }
+
+    .guide-step {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 0.81rem;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+
+    .guide-step strong { color: var(--text); }
 
     .modal-actions {
       display: flex;
       gap: 8px;
       justify-content: flex-end;
-      margin-top: 12px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
 
     @media (max-width: 540px) {
       .qa-kbd { display: none; }
       .header-btn:not(.keep-label) .btn-label { display: none; }
-      .header-btn { padding: 6px 8px; }
+      .header-btn { padding: 7px 9px; }
+      .app-header { padding: 10px 12px 9px; }
+      .qa-controls { padding: 10px 12px 9px; }
+      .qa-list { padding: 10px 12px calc(18px + env(safe-area-inset-bottom, 0px)); }
     }
   </style>
 </head>
 <body>
-  <!-- Màn hình chờ ở tab gốc khi cửa sổ nổi 1/4 màn hình đang mở trên các tab khác -->
+  <!-- Màn hình chờ ở tab gốc khi cửa sổ nổi 1/4 trên máy tính (Document PiP) đang bật -->
   <div id="pipPlaceholder" class="pip-placeholder">
     <div class="pip-placeholder-card">
       <div class="pip-placeholder-icon" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="3" width="20" height="14" rx="3"></rect>
-          <rect x="11" y="9" width="9" height="6" rx="1.5" fill="currentColor" stroke="none"></rect>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="15" rx="3"></rect>
+          <rect x="11" y="9" width="9" height="7" rx="1.5" fill="currentColor" stroke="none"></rect>
           <path d="M8 21h8"></path>
         </svg>
       </div>
-      <h2>Cửa sổ nổi 1/4 màn hình đang bật</h2>
+      <h2>Popup nổi 1/4 màn hình đang bật</h2>
       <p>
-        Bạn có thể chuyển sang bất kỳ <strong>tab hoặc trang web nào khác</strong> — cửa sổ nhỏ vẫn luôn nổi phía trên để tra cứu hoặc nộp minh chứng.<br />
+        Bạn có thể chuyển sang bất kỳ <strong>tab hoặc trang web nào khác</strong> — cửa sổ nhỏ vẫn luôn nổi phía trên để gõ tìm kiếm, Copy hoặc nộp minh chứng.<br />
         <em>(Giữ tab gốc này mở để cửa sổ nổi tiếp tục hoạt động.)</em>
       </p>
       <button id="restoreFromPipBtn" type="button" class="chip-btn primary">↩ Đưa cửa sổ về lại tab này</button>
     </div>
   </div>
 
+  <!-- Nền hướng dẫn khi mở chế độ YouTube Mini-Popup trên điện thoại -->
+  <div id="ytBackdropInfo" class="yt-backdrop-info">
+    <div class="yt-mobile-tip-card">
+      <div class="yt-tip-title">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        Muốn nổi đè lên web khác trên điện thoại?
+      </div>
+      <p class="yt-tip-desc">
+        Trình duyệt điện thoại chặn trang web tự nổi ô gõ chữ lên app/tab khác (PiP video kiểu YouTube không gõ hay Copy được).
+        Trên <strong>Android</strong>, cài web làm App nổi (1 chạm) rồi bật <strong>Cửa sổ nổi / Chia đôi màn hình</strong> để nổi đè lên mọi web mà vẫn gõ &amp; Copy bình thường!
+      </p>
+      <div class="yt-tip-actions">
+        <button id="ytInstallBtn" type="button" class="chip-btn primary" style="padding:7px 11px;font-size:0.78rem;">📲 Cách mở nổi trên ĐT</button>
+        <button id="ytExpandBtn" type="button" class="chip-btn neutral" style="padding:7px 11px;font-size:0.78rem;">⤢ Toàn màn hình</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh Mini-Player kiểu YouTube khi bấm thu gọn -->
+  <div id="ytMiniDock" class="yt-mini-dock">
+    <div id="ytDockExpand" class="yt-dock-left">
+      <div class="brand-avatar" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="12" rx="4"></rect>
+          <path d="M12 2v6"></path>
+          <circle cx="9" cy="14" r="1.2" fill="currentColor"></circle>
+          <circle cx="15" cy="14" r="1.2" fill="currentColor"></circle>
+        </svg>
+      </div>
+      <div class="yt-dock-meta">
+        <div id="ytDockTitle" class="yt-dock-title">Trợ lý Lớp 11A1</div>
+        <div id="ytDockSub" class="yt-dock-sub">Bấm để mở lại popup tra cứu / nộp minh chứng</div>
+      </div>
+    </div>
+    <div class="yt-dock-actions">
+      <button id="ytDockOpenBtn" type="button" class="header-btn pip-cta keep-label" style="padding:6px 10px;">Mở</button>
+      <button id="ytDockFullBtn" type="button" class="header-btn icon-only" title="Phóng to toàn màn hình">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
   <div id="appShell" class="app-shell">
+    <div class="accent-ribbon"></div>
+
+    <!-- Thanh điều khiển trên cùng khi mở YouTube Mini-Popup -->
+    <div id="ytDragBar" class="yt-drag-bar">
+      <button id="ytCollapseBtn" type="button" class="yt-bar-btn" title="Thu gọn xuống thanh nhỏ kiểu YouTube">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+        Thu gọn
+      </button>
+      <div class="yt-handle-pill"></div>
+      <button id="ytClosePopupBtn" type="button" class="yt-bar-btn" title="Phóng to lại toàn màn hình">
+        Phóng to
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+        </svg>
+      </button>
+    </div>
+
     <!-- Unified Header -->
     <header id="appHeader" class="app-header">
       <div class="header-top">
@@ -1468,21 +1805,21 @@
         </div>
 
         <div class="header-actions">
-          <!-- Nút CHÍNH: Thu nhỏ thành cửa sổ nổi 1/4 màn hình hiện đè lên mọi tab / web khác -->
-          <button id="pipToggleBtn" type="button" class="header-btn pip-cta keep-label" title="Thu nhỏ thành cửa sổ nổi 1/4 màn hình hiện trên mọi tab/web khác">
+          <!-- Nút CHÍNH: Desktop -> Cửa sổ nổi 1/4 luôn trên cùng (PiP); Điện thoại -> Popup mini kiểu YouTube + Hướng dẫn nổi Android -->
+          <button id="pipToggleBtn" type="button" class="header-btn pip-cta keep-label" title="Mở popup nổi 1/4 màn hình">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="3"></rect>
               <rect x="11" y="10" width="8" height="7" rx="1.5" fill="currentColor" stroke="none"></rect>
             </svg>
-            <span id="pipToggleLabel" class="btn-label">Nổi 1/4</span>
+            <span id="pipToggleLabel" class="btn-label">Popup nổi</span>
           </button>
 
-          <!-- Đổi giao diện Sáng/Tối -->
-          <button id="themeBtn" type="button" class="header-btn icon-only" title="Đổi giao diện Sáng / Tối">🌙</button>
+          <!-- Đổi giao diện Sáng / Tối (SVG sắc nét) -->
+          <button id="themeBtn" type="button" class="header-btn icon-only" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện"></button>
 
           <!-- Hành động theo tab -->
           <button id="restartBtn" type="button" class="header-btn" title="Bắt đầu cuộc trò chuyện mới">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
               <path d="M3 3v5h5"></path>
             </svg>
@@ -1490,7 +1827,7 @@
           </button>
 
           <button id="openImportBtn" type="button" class="header-btn" style="display:none;" title="Dán thêm câu hỏi Tuần 3, Tuần 4...">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
@@ -1499,13 +1836,22 @@
         </div>
       </div>
 
-      <!-- Segmented Tab Switcher -->
+      <!-- Segmented Tab Switcher (SVG icons đồng nhất) -->
       <nav class="tab-switcher" role="tablist" aria-label="Chuyển chức năng">
         <button id="tabBtnSubmit" type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="submit">
-          <span>📤 Nộp minh chứng</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Nộp minh chứng</span>
         </button>
         <button id="tabBtnSearch" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="search">
-          <span>🔎 Tra cứu đáp án</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tra cứu đáp án</span>
           <span id="qaCountPill" class="tab-pill">49</span>
         </button>
       </nav>
@@ -1514,13 +1860,13 @@
     <!-- ============ TAB 1: NỘP MINH CHỨNG ============ -->
     <section id="panelSubmit" class="tab-panel active" role="tabpanel">
       <div id="stepperBar" class="stepper-bar" aria-label="Tiến trình nộp minh chứng">
-        <button type="button" class="step-pill current" data-jump="competition">1. Cuộc thi</button>
-        <span class="step-sep">›</span>
-        <button type="button" class="step-pill" data-jump="image">2. Ảnh</button>
-        <span class="step-sep">›</span>
-        <button type="button" class="step-pill" data-jump="name">3. Họ tên</button>
-        <span class="step-sep">›</span>
-        <button type="button" class="step-pill" data-jump="week">4. Tuần &amp; Nộp</button>
+        <button type="button" class="step-pill current" data-jump="competition"><span class="step-num">1</span>Cuộc thi</button>
+        <span class="step-sep"></span>
+        <button type="button" class="step-pill" data-jump="image"><span class="step-num">2</span>Ảnh</button>
+        <span class="step-sep"></span>
+        <button type="button" class="step-pill" data-jump="name"><span class="step-num">3</span>Họ tên</button>
+        <span class="step-sep"></span>
+        <button type="button" class="step-pill" data-jump="week"><span class="step-num">4</span>Tuần &amp; Nộp</button>
       </div>
 
       <main id="chatMessages" class="chat-messages" aria-live="polite"></main>
@@ -1561,7 +1907,7 @@
       </form>
 
       <div id="dragOverlay" class="drag-overlay">
-        <div class="drag-box">📸 Thả ảnh minh chứng vào đây để gửi cho Bot</div>
+        <div class="drag-box">Thả ảnh minh chứng vào đây để gửi cho Bot</div>
       </div>
     </section>
 
@@ -1569,6 +1915,7 @@
     <section id="panelSearch" class="tab-panel" role="tabpanel">
       <div class="qa-controls">
         <div class="qa-search-box">
+          <!-- Mũi tên quay trở lại trên thanh tìm kiếm -->
           <button id="qaBackBtn" type="button" class="qa-back-btn" title="Quay lại tab Nộp minh chứng" aria-label="Quay lại">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -1581,9 +1928,14 @@
             class="qa-search-input"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Gõ gần đúng, không dấu, sai chính tả... VD: to heu, 85 hai hung, 5903, b52"
+            placeholder="Gõ gần đúng, không dấu... VD: to heu, 85 hai hung, 5903, b52"
           />
-          <button id="qaClearBtn" type="button" class="qa-clear-btn" title="Xóa nhanh (Esc)">✕</button>
+          <button id="qaClearBtn" type="button" class="qa-clear-btn" title="Xóa nhanh (Esc)" aria-label="Xóa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
           <span class="qa-kbd">/</span>
         </div>
 
@@ -1598,7 +1950,7 @@
         </div>
 
         <div class="qa-chips-row">
-          <span>Thử:</span>
+          <span>Thử nhanh:</span>
           <button type="button" class="qa-chip" data-q="trung doan to heu">trung doan to heu</button>
           <button type="button" class="qa-chip" data-q="ngyen thi chen">ngyen thi chen</button>
           <button type="button" class="qa-chip" data-q="85 hai hung">85 hai hung</button>
@@ -1611,10 +1963,9 @@
       <div id="qaList" class="qa-list"></div>
     </section>
 
-    <!-- Toast nhỏ -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- Modal Dán dữ liệu Tuần mới (đặt bên trong #appShell để hoạt động mượt trong cả cửa sổ nổi PiP) -->
+    <!-- Modal Dán dữ liệu Tuần mới -->
     <div id="importModal" class="modal-backdrop" aria-hidden="true">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
         <div class="modal-head">
@@ -1622,7 +1973,7 @@
           <button id="closeImportBtn" type="button" class="header-btn">Đóng</button>
         </div>
         <p class="modal-hint">
-          Bôi đen trực tiếp các dòng từ <strong>Google Sheets</strong> rồi <strong>Ctrl+C → Ctrl+V</strong> vào ô bên dưới
+          Bôi đen trực tiếp các dòng từ <strong>Google Sheets</strong> rồi <strong>Copy → Dán</strong> vào ô bên dưới
           (hỗ trợ cả dạng 7 cột hoặc 2 cột <code>Câu hỏi | Đáp án đúng</code>).
         </p>
         <label for="importWeekInput">Tên tuần / bộ câu hỏi</label>
@@ -1633,6 +1984,38 @@
         <div class="modal-actions">
           <button id="resetQaBtn" type="button" class="chip-btn neutral">Khôi phục gốc (49 câu)</button>
           <button id="saveImportBtn" type="button" class="chip-btn primary">Lưu vào Tra cứu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Hướng dẫn nổi đè trên web khác bằng Điện thoại (PWA / Cửa sổ nổi Android / Chia đôi màn hình) -->
+    <div id="mobileFloatModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mobileFloatTitle">
+        <div class="modal-head">
+          <h3 id="mobileFloatTitle">Mở nổi đè lên web khác trên điện thoại</h3>
+          <button id="closeMobileFloatBtn" type="button" class="header-btn">Đóng</button>
+        </div>
+        <p class="modal-hint">
+          Trên điện thoại, trình duyệt không cho phép trang web tự mở khung nổi có thể <strong>gõ chữ &amp; Copy</strong> đè lên tab khác (khung PiP kiểu YouTube chỉ là khung video, không nhập chữ hay bấm nút được).
+          Nhưng bạn có thể dùng cách cực nhanh sau để <strong>vừa nổi đè lên web khác, vừa gõ &amp; Copy bình thường</strong>:
+        </p>
+
+        <div class="guide-step">
+          <strong>🤖 Android (Samsung, Xiaomi, Oppo, Vivo, Pixel...):</strong><br />
+          1. Bấm nút <strong>Cài làm App nổi</strong> bên dưới (hoặc dấu <strong>⋮</strong> góc trên Chrome → <em>Thêm vào màn hình chính / Cài đặt ứng dụng</em>).<br />
+          2. Mở app <strong>Trợ lý 11A1</strong> vừa cài → mở màn hình <strong>Đa nhiệm</strong> → nhấn giữ icon <strong>Trợ lý 11A1</strong> → chọn <strong>Mở dạng cửa sổ nổi (Pop-up View)</strong> hoặc <strong>Chia đôi màn hình</strong>.<br />
+          → Khung nhỏ <strong>nổi đè lên Chrome / mọi trang web khác</strong>, gõ tìm kiếm và bấm Copy mượt 100%!
+        </div>
+
+        <div class="guide-step">
+          <strong>🍎 iPhone (iOS):</strong><br />
+          iOS khóa hoàn toàn cửa sổ nổi gõ chữ đè lên app khác. Mẹo nhanh nhất: mở trang này ở tab kế bên trên Safari/Chrome rồi <strong>vuốt ngang thanh địa chỉ phía dưới</strong> để lật qua lại trong 0.2 giây (hoặc trên iPad bật <em>Slide Over</em>).
+        </div>
+
+        <div class="modal-actions">
+          <button id="pwaInstallNowBtn" type="button" class="chip-btn primary" style="display:none;">📲 Cài làm App nổi ngay</button>
+          <button id="copyPageLinkBtn" type="button" class="chip-btn neutral">📋 Copy link web</button>
+          <button id="okMobileFloatBtn" type="button" class="chip-btn neutral">Đã hiểu</button>
         </div>
       </div>
     </div>
@@ -2090,12 +2473,53 @@
       const QA_STORAGE_KEY = 'troly11a1_custom_qa_v1';
       const THEME_STORAGE_KEY = 'troly11a1_theme_v1';
 
+      const SUN_SVG =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="12" cy="12" r="5"></circle>' +
+        '<line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>' +
+        '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
+        '<line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>' +
+        '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>' +
+        '</svg>';
+
+      const MOON_SVG =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>' +
+        '</svg>';
+
+      const COPY_SVG =
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+        '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+        '</svg>';
+
+      const CHECK_SVG =
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+        '<polyline points="20 6 9 17 4 12"></polyline>' +
+        '</svg>';
+
+      const CHECK_CIRCLE_SVG =
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>' +
+        '<polyline points="22 4 12 14.01 9 11.01"></polyline>' +
+        '</svg>';
+
       /* =====================================================================
-       * 2. QUẢN LÝ CỬA SỔ NỔI 1/4 MÀN HÌNH (DOCUMENT PIP LUÔN NỔI TRÊN MỌI TAB)
+       * 2. QUẢN LÝ TAB, PWA, DOCUMENT PIP (DESKTOP) & YOUTUBE POPUP (MOBILE)
        * ===================================================================== */
       let activeTab = 'submit';
       let activePipWindow = null;
+      let deferredInstallPrompt = null;
       let toastTimer = null;
+
+      const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+      const SUPPORTS_DOC_PIP = Boolean('documentPictureInPicture' in window && window.documentPictureInPicture && typeof window.documentPictureInPicture.requestWindow === 'function');
+      const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+      // Đăng ký Service Worker để bật cài PWA (App nổi) trên Android Chrome
+      if (!IS_GAS && 'serviceWorker' in navigator && window.location.protocol === 'https:') {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      }
 
       const ui = {
         appShell: document.getElementById('appShell'),
@@ -2111,18 +2535,34 @@
         themeBtn: document.getElementById('themeBtn'),
         qaCountPill: document.getElementById('qaCountPill'),
         qaSearchInput: document.getElementById('qaSearchInput'),
-        toast: document.getElementById('toast')
+        toast: document.getElementById('toast'),
+        // YouTube-style Mobile Popup controls
+        ytCollapseBtn: document.getElementById('ytCollapseBtn'),
+        ytClosePopupBtn: document.getElementById('ytClosePopupBtn'),
+        ytInstallBtn: document.getElementById('ytInstallBtn'),
+        ytExpandBtn: document.getElementById('ytExpandBtn'),
+        ytDockExpand: document.getElementById('ytDockExpand'),
+        ytDockOpenBtn: document.getElementById('ytDockOpenBtn'),
+        ytDockFullBtn: document.getElementById('ytDockFullBtn'),
+        ytDockTitle: document.getElementById('ytDockTitle'),
+        ytDockSub: document.getElementById('ytDockSub'),
+        // Mobile Float Guide Modal
+        mobileFloatModal: document.getElementById('mobileFloatModal'),
+        closeMobileFloatBtn: document.getElementById('closeMobileFloatBtn'),
+        okMobileFloatBtn: document.getElementById('okMobileFloatBtn'),
+        pwaInstallNowBtn: document.getElementById('pwaInstallNowBtn'),
+        copyPageLinkBtn: document.getElementById('copyPageLinkBtn')
       };
 
-      // Trả về window/document đang chứa appShell (tab gốc hoặc cửa sổ nổi PiP)
-      // để timer, rAF, clipboard, focus không bị Chrome throttle khi tab gốc ở nền!
-      function getHostDoc() {
-        return ui.appShell.ownerDocument || document;
-      }
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        ui.pwaInstallNowBtn.style.display = 'inline-flex';
+        ui.ytInstallBtn.textContent = '📲 Cài làm App nổi (Android)';
+      });
 
-      function getHostWin() {
-        return (ui.appShell.ownerDocument && ui.appShell.ownerDocument.defaultView) || window;
-      }
+      function getHostDoc() { return ui.appShell.ownerDocument || document; }
+      function getHostWin() { return (ui.appShell.ownerDocument && ui.appShell.ownerDocument.defaultView) || window; }
 
       function showToast(msg) {
         ui.toast.textContent = msg;
@@ -2162,6 +2602,17 @@
         }
       }
 
+      function updateDockSummary() {
+        if (activeTab === 'search') {
+          const q = ui.qaSearchInput.value.trim();
+          ui.ytDockTitle.textContent = q ? ('Đang tra: "' + q + '"') : 'Tra cứu đáp án (49 câu)';
+          ui.ytDockSub.textContent = 'Bấm Mở để gõ tìm kiếm hoặc Copy đáp án';
+        } else {
+          ui.ytDockTitle.textContent = 'Nộp minh chứng 11A1';
+          ui.ytDockSub.textContent = 'Bấm Mở để tiếp tục nộp ảnh minh chứng';
+        }
+      }
+
       function switchTab(tabName) {
         activeTab = tabName === 'search' ? 'search' : 'submit';
         const isSearch = activeTab === 'search';
@@ -2176,24 +2627,23 @@
 
         ui.restartBtn.style.display = isSearch ? 'none' : 'inline-flex';
         ui.openImportBtn.style.display = isSearch ? 'inline-flex' : 'none';
+        updateDockSummary();
 
         if (isSearch) {
-          getHostWin().setTimeout(function () {
-            ui.qaSearchInput.focus();
-          }, 30);
+          getHostWin().setTimeout(function () { ui.qaSearchInput.focus(); }, 30);
         }
       }
 
       ui.tabBtnSubmit.addEventListener('click', function () { switchTab('submit'); });
       ui.tabBtnSearch.addEventListener('click', function () { switchTab('search'); });
 
-      // Theme Sáng / Tối đồng nhất giữa tab gốc & cửa sổ nổi PiP
+      // Theme Sáng / Tối đồng nhất
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         if (activePipWindow && !activePipWindow.closed) {
           activePipWindow.document.documentElement.setAttribute('data-theme', theme);
         }
-        ui.themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        ui.themeBtn.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
         try { localStorage.setItem(THEME_STORAGE_KEY, theme); } catch (e) {}
       }
 
@@ -2207,32 +2657,87 @@
         applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
 
-      // Mở / đóng cửa sổ nổi 1/4 màn hình hiện đè lên mọi tab & web khác!
-      async function toggleFloatingQuarterWindow() {
-        // Nếu đang ở trong cửa sổ Document PiP -> đóng PiP để đưa về tab gốc
+      // Bật/tắt chế độ YouTube Mini-Popup (dùng cho điện thoại & trình duyệt không có Document PiP)
+      function setYtPopupMode(enabled) {
+        document.body.classList.toggle('yt-popup-mode', enabled);
+        if (!enabled) document.body.classList.remove('yt-docked');
+        ui.pipToggleBtn.classList.toggle('active', enabled);
+        ui.pipToggleLabel.textContent = enabled ? 'Phóng to' : 'Popup nổi';
+        updateDockSummary();
+      }
+
+      function openMobileFloatModal() {
+        ui.mobileFloatModal.classList.add('open');
+        ui.mobileFloatModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeMobileFloatModal() {
+        ui.mobileFloatModal.classList.remove('open');
+        ui.mobileFloatModal.setAttribute('aria-hidden', 'true');
+      }
+
+      ui.closeMobileFloatBtn.addEventListener('click', closeMobileFloatModal);
+      ui.okMobileFloatBtn.addEventListener('click', closeMobileFloatModal);
+      ui.mobileFloatModal.addEventListener('click', function (e) {
+        if (e.target === ui.mobileFloatModal) closeMobileFloatModal();
+      });
+
+      ui.pwaInstallNowBtn.addEventListener('click', async function () {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        ui.pwaInstallNowBtn.style.display = 'none';
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Đã cài App! Mở Đa nhiệm để bật Cửa sổ nổi nhé.');
+          closeMobileFloatModal();
+        }
+      });
+
+      ui.copyPageLinkBtn.addEventListener('click', function () {
+        copyTextSafe(window.location.href).then(function () {
+          showToast('Đã copy link web!');
+        });
+      });
+
+      ui.ytCollapseBtn.addEventListener('click', function () {
+        updateDockSummary();
+        document.body.classList.add('yt-docked');
+      });
+
+      function expandFromDock() {
+        document.body.classList.remove('yt-docked');
+      }
+      ui.ytDockExpand.addEventListener('click', expandFromDock);
+      ui.ytDockOpenBtn.addEventListener('click', expandFromDock);
+      ui.ytDockFullBtn.addEventListener('click', function () { setYtPopupMode(false); });
+      ui.ytClosePopupBtn.addEventListener('click', function () { setYtPopupMode(false); });
+      ui.ytExpandBtn.addEventListener('click', function () { setYtPopupMode(false); });
+      ui.ytInstallBtn.addEventListener('click', function () {
+        if (deferredInstallPrompt) {
+          ui.pwaInstallNowBtn.style.display = 'inline-flex';
+        }
+        openMobileFloatModal();
+      });
+
+      // Nút chính: Popup nổi
+      // - Trên máy tính Chrome/Edge: mở cửa sổ Document PiP 1/4 màn hình luôn nổi trên mọi tab/web khác!
+      // - Trên điện thoại: bật ngay YouTube Mini-Popup (gõ & Copy mượt, thu gọn thành thanh nhỏ ở đáy) + hướng dẫn Cửa sổ nổi Android!
+      async function handlePopupButtonClick() {
         if (activePipWindow && !activePipWindow.closed) {
           activePipWindow.close();
           return;
         }
 
-        // Nếu đang mở trong popup fallback (?mini=1) -> đóng hoặc phóng to
-        if (document.body.classList.contains('pip-mode')) {
-          try {
-            window.resizeTo(Math.min(920, screen.availWidth), Math.min(820, screen.availHeight));
-            document.body.classList.remove('pip-mode');
-            ui.pipToggleBtn.classList.remove('active');
-            ui.pipToggleLabel.textContent = 'Nổi 1/4';
-          } catch (e) {}
+        if (document.body.classList.contains('yt-popup-mode')) {
+          setYtPopupMode(false);
           return;
         }
 
-        // Tính kích thước đúng 1/4 diện tích màn hình (1/2 chiều rộng × 1/2 chiều cao)
-        const w = Math.max(380, Math.min(720, Math.round(screen.availWidth / 2)));
-        const h = Math.max(380, Math.min(540, Math.round(screen.availHeight / 2)));
-
-        // 1. Ưu tiên Document Picture-in-Picture API (Chrome / Edge desktop)
-        // -> Tạo cửa sổ nổi LUÔN NẰM TRÊN CÙNG (Always-on-Top) đè lên mọi tab & web khác!
-        if ('documentPictureInPicture' in window && window.documentPictureInPicture && typeof window.documentPictureInPicture.requestWindow === 'function') {
+        // 1. Trên máy tính hỗ trợ Document PiP -> mở cửa sổ nổi luôn ở trên cùng 1/4 màn hình
+        if (SUPPORTS_DOC_PIP && !IS_MOBILE) {
+          const w = Math.max(380, Math.min(700, Math.round(screen.availWidth / 2)));
+          const h = Math.max(400, Math.min(560, Math.round(screen.availHeight / 2)));
           try {
             const pipWin = await window.documentPictureInPicture.requestWindow({
               width: w,
@@ -2241,96 +2746,59 @@
             });
 
             activePipWindow = pipWin;
-            pipWin.document.title = 'Trợ lý 11A1 (Nổi 1/4)';
+            pipWin.document.title = 'Trợ lý 11A1 (Popup nổi 1/4)';
             const curTheme = document.documentElement.getAttribute('data-theme') || 'light';
             pipWin.document.documentElement.setAttribute('data-theme', curTheme);
 
-            // Copy toàn bộ <style> sang cửa sổ nổi PiP
-            document.querySelectorAll('style').forEach(function (styleNode) {
-              pipWin.document.head.appendChild(styleNode.cloneNode(true));
+            // Copy cả link Google Font & toàn bộ <style> sang cửa sổ PiP
+            document.querySelectorAll('link[rel="stylesheet"], style').forEach(function (node) {
+              pipWin.document.head.appendChild(node.cloneNode(true));
             });
 
             pipWin.document.body.classList.add('pip-mode');
             document.body.classList.add('pip-active-host');
-
-            // Chuyển trực tiếp toàn bộ #appShell (giữ nguyên toàn bộ trạng thái chat & tìm kiếm!)
             pipWin.document.body.appendChild(ui.appShell);
 
             ui.pipToggleBtn.classList.add('active');
             ui.pipToggleLabel.textContent = 'Về tab gốc';
-            ui.pipToggleBtn.title = 'Đóng cửa sổ nổi và đưa ứng dụng về lại tab trình duyệt chính';
+            ui.pipToggleBtn.title = 'Đóng cửa sổ nổi và đưa ứng dụng về lại tab chính';
 
-            // Gắn sự kiện phím tắt & dán ảnh (Ctrl+V) trực tiếp trên cửa sổ PiP
             pipWin.document.addEventListener('keydown', handleGlobalKeydown);
             pipWin.addEventListener('paste', handleGlobalPaste);
 
-            // Khi đóng cửa sổ PiP -> tự động đưa #appShell trở về tab gốc nguyên vẹn
             pipWin.addEventListener('pagehide', function () {
               document.body.classList.remove('pip-active-host');
               document.body.appendChild(ui.appShell);
               activePipWindow = null;
               ui.pipToggleBtn.classList.remove('active');
-              ui.pipToggleLabel.textContent = 'Nổi 1/4';
-              ui.pipToggleBtn.title = 'Thu nhỏ thành cửa sổ nổi 1/4 màn hình hiện trên mọi tab/web khác';
+              ui.pipToggleLabel.textContent = 'Popup nổi';
+              ui.pipToggleBtn.title = 'Mở popup nổi 1/4 màn hình hiện trên mọi tab/web khác';
             });
 
-            // Focus ô tìm kiếm ngay nếu đang ở tab Tra cứu
             if (activeTab === 'search') {
               pipWin.setTimeout(function () { ui.qaSearchInput.focus(); }, 60);
             }
             return;
           } catch (err) {
-            // Nếu PiP không khả dụng trong môi trường hiện tại (vd iframe GAS) -> fallback mở cửa sổ popup 1/4
+            // Nếu bị chặn PiP -> chuyển sang chế độ YouTube Popup
           }
         }
 
-        // 2. Fallback: mở cửa sổ trình duyệt riêng kích thước 1/4 màn hình ở góc dưới phải
-        try {
-          const left = Math.max(0, screen.availWidth - w - 16);
-          const top = Math.max(0, screen.availHeight - h - 16);
-          const url = new URL(window.location.href);
-          url.searchParams.set('mini', '1');
-          url.searchParams.set('tab', activeTab);
-          const pop = window.open(
-            url.toString(),
-            'tro_ly_11a1_quarter',
-            'popup=yes,width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes'
-          );
-          if (!pop) {
-            showToast('Trình duyệt đang chặn cửa sổ bật lên — hãy cho phép Pop-up hoặc mở trực tiếp trên Chrome/Edge.');
-          }
-        } catch (e) {
-          showToast('Hãy mở link trực tiếp bằng Chrome hoặc Edge trên máy tính để dùng cửa sổ nổi 1/4 màn hình.');
-        }
+        // 2. Trên điện thoại (hoặc trình duyệt không hỗ trợ Document PiP):
+        // Mở YouTube-style Mini-Popup mượt mà + cho gõ & Copy thoải mái!
+        setYtPopupMode(true);
+        showToast('Đã bật Popup mini kiểu YouTube — bấm Thu gọn để hạ xuống đáy');
       }
 
-      ui.pipToggleBtn.addEventListener('click', toggleFloatingQuarterWindow);
+      ui.pipToggleBtn.addEventListener('click', handlePopupButtonClick);
       ui.restoreFromPipBtn.addEventListener('click', function () {
-        if (activePipWindow && !activePipWindow.closed) {
-          activePipWindow.close();
-        }
+        if (activePipWindow && !activePipWindow.closed) activePipWindow.close();
       });
-
-      // Hỗ trợ query ?mini=1 & ?tab=search khi mở bằng popup fallback
-      (function checkUrlParams() {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          if (params.get('mini') === '1') {
-            document.body.classList.add('pip-mode');
-            ui.pipToggleBtn.classList.add('active');
-            ui.pipToggleLabel.textContent = 'Phóng to';
-          }
-          if (params.get('tab') === 'search') {
-            switchTab('search');
-          }
-        } catch (e) {}
-      })();
 
       /* =====================================================================
        * 3. MODULE TAB 1: BOT NỘP MINH CHỨNG 11A1 (NÂNG CẤP + LỆNH NHANH)
        * ===================================================================== */
       const API_URL = 'https://script.google.com/macros/s/AKfycbx-MsVR_VPemBEfZUBbjwM8X4xBQzBmjpCe_XjShjiPorFgAb7WglEDdVbTWoLlH-F9/exec';
-      const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
       const ALLOWED_EXTS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'heif', 'bmp', 'tif', 'tiff']);
       const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
@@ -2377,7 +2845,7 @@
       };
 
       const BOT_MINI_SVG =
-        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
         '<rect x="3" y="8" width="18" height="12" rx="4"></rect>' +
         '<path d="M12 2v6"></path>' +
         '<circle cx="9" cy="14" r="1.2" fill="currentColor"></circle>' +
@@ -2436,9 +2904,7 @@
 
       function lockPreviousQuickReplies() {
         if (state.activeQuickReplyContainer) {
-          state.activeQuickReplyContainer.querySelectorAll('button').forEach(function (b) {
-            b.disabled = true;
-          });
+          state.activeQuickReplyContainer.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
           state.activeQuickReplyContainer = null;
         }
       }
@@ -2456,6 +2922,7 @@
           name: Boolean(state.person),
           week: Boolean(state.step === STEP.DONE || (state.step === STEP.CONFIRM_SUBMIT && (state.subfolder || (state.competition && (!state.competition.subfolders || state.competition.subfolders.length === 0)))))
         };
+        const nums = { competition: '1', image: '2', name: '3', week: '4' };
 
         let curKey = 'competition';
         if (state.step === STEP.IMAGE) curKey = 'image';
@@ -2464,9 +2931,17 @@
 
         pills.forEach(function (pill) {
           const key = pill.dataset.jump;
+          const numBadge = pill.querySelector('.step-num');
           pill.classList.remove('current', 'done');
-          if (key === curKey && state.step !== STEP.DONE) pill.classList.add('current');
-          else if (map[key]) pill.classList.add('done');
+          if (key === curKey && state.step !== STEP.DONE) {
+            pill.classList.add('current');
+            if (numBadge) numBadge.textContent = nums[key];
+          } else if (map[key]) {
+            pill.classList.add('done');
+            if (numBadge) numBadge.textContent = '✓';
+          } else {
+            if (numBadge) numBadge.textContent = nums[key];
+          }
         });
       }
 
@@ -2479,11 +2954,11 @@
 
         const placeholders = {
           [STEP.LOADING]: 'Đang kết nối trợ lý...',
-          [STEP.COMPETITION]: 'Nhập 1 hoặc 2, hoặc bấm chọn cuộc thi ở trên...',
+          [STEP.COMPETITION]: 'Nhập 1 hoặc 2, hoặc bấm chọn cuộc thi...',
           [STEP.IMAGE]: 'Chọn ảnh, kéo thả, Ctrl+V — hoặc gõ "đổi cuộc thi"...',
-          [STEP.NAME]: 'Gõ tên / TT1 — hoặc gõ "đổi ảnh", "đổi cuộc thi", "quay lại"...',
-          [STEP.CONFIRM_NAME]: 'Gõ "ok" để xác nhận, "quay lại", hoặc tên khác...',
-          [STEP.WEEK]: 'Nhập số tuần (1-4) — hoặc gõ "đổi cuộc thi", "đổi tên"...',
+          [STEP.NAME]: 'Gõ tên / TT1 — hoặc "đổi ảnh", "đổi cuộc thi"...',
+          [STEP.CONFIRM_NAME]: 'Gõ "ok" xác nhận, "quay lại", hoặc tên khác...',
+          [STEP.WEEK]: 'Nhập số tuần (1-4) — hoặc "đổi cuộc thi", "đổi tên"...',
           [STEP.CONFIRM_SUBMIT]: 'Gõ "nop", "đổi tuần", "đổi cuộc thi", "đổi ảnh"...',
           [STEP.UPLOADING]: 'Đang tải minh chứng lên Google Drive...',
           [STEP.DONE]: 'Gõ "tiep", "đổi tuần", "đổi cuộc thi" hoặc "làm lại"...'
@@ -2527,7 +3002,7 @@
         const fallback = doc.createElement('div');
         fallback.className = 'photo-fallback-box';
         fallback.style.display = 'none';
-        fallback.textContent = '📎 Ảnh .' + ext.toUpperCase();
+        fallback.textContent = 'Ảnh .' + ext.toUpperCase();
 
         img.onerror = function () {
           img.style.display = 'none';
@@ -2618,7 +3093,7 @@
       }
 
       function botReply(htmlContent, options, stackButtons, delayMs) {
-        const wait = delayMs === undefined ? 210 : delayMs;
+        const wait = delayMs === undefined ? 200 : delayMs;
         if (wait <= 0) return Promise.resolve(addBotMessage(htmlContent, options, stackButtons));
         const typing = showTypingBubble();
         return new Promise(function (resolve) {
@@ -2762,14 +3237,14 @@
           msg =
             'Chào bạn! 👋 Mình là trợ lý nộp minh chứng lớp <strong>11A1</strong>.<br />' +
             'Bạn muốn nộp minh chứng cho <strong>cuộc thi nào</strong>?' +
-            '<div style="margin-top:6px;font-size:0.78rem;color:var(--muted);">💡 Mẹo: Gõ <strong>đổi tuần</strong>, <strong>đổi cuộc thi</strong>, <strong>đổi ảnh</strong>, <strong>đổi tên</strong> hoặc <strong>quay lại</strong> bất cứ lúc nào. Bấm <strong>Nổi 1/4</strong> ở góc trên để hiện đè lên các tab khác.</div>';
+            '<div style="margin-top:7px;font-size:0.78rem;color:var(--muted);">💡 Có thể gõ <strong>đổi tuần</strong>, <strong>đổi cuộc thi</strong>, <strong>đổi ảnh</strong>, <strong>đổi tên</strong> hoặc <strong>quay lại</strong> ở mọi bước.</div>';
         } else if (keepProgress && state.file) {
           msg = 'Ok bạn! Chọn lại <strong>cuộc thi</strong> muốn nộp (mình vẫn giữ ảnh' + (state.person ? ' &amp; tên <strong>' + escapeHtml(state.person.name) + '</strong>' : '') + ' giúp bạn nha):';
         } else {
           msg = 'Bạn chọn <strong>cuộc thi</strong> muốn nộp minh chứng nhé:';
         }
 
-        botReply(msg, options, true, greeting ? 160 : 200);
+        botReply(msg, options, true, greeting ? 160 : 190);
       }
 
       function selectCompetition(comp, silentUserMsg, keepProgress) {
@@ -2791,7 +3266,7 @@
           customPrompt ||
           'Ok nha! 📸 Giờ bạn gửi <strong>ảnh minh chứng</strong> cho cuộc thi <em>' +
           escapeHtml(state.competition.name) +
-          '</em>.<br />Bấm nút bên dưới, kéo thả ảnh vào khung chat, hoặc nhấn <strong>Ctrl+V</strong> để dán ảnh trực tiếp.';
+          '</em>.<br />Bấm chọn ảnh bên dưới, kéo thả, hoặc dán trực tiếp bằng <strong>Ctrl+V</strong>.';
 
         botReply(
           msg,
@@ -2815,7 +3290,7 @@
           return;
         }
         if (file.size > MAX_FILE_BYTES) {
-          botReply('⚠️ Ảnh nặng <strong>' + formatSize(file.size) + '</strong> (vượt mức tối đa 25 MB). Bạn chọn ảnh nhẹ hơn giúp mình nhé!', [
+          botReply('⚠️ Ảnh nặng <strong>' + formatSize(file.size) + '</strong> (vượt tối đa 25 MB). Bạn chọn ảnh nhẹ hơn giúp mình nhé!', [
             { label: '📷 Chọn lại ảnh', variant: 'primary', onClick: function () { el.fileInput.click(); } }
           ]);
           return;
@@ -2887,9 +3362,7 @@
         botReply(text, [
           { label: '📷 Đổi ảnh', variant: 'neutral', onClick: function () { addUserMessage('Đổi ảnh'); askImage(); } },
           { label: '🏆 Đổi cuộc thi', variant: 'neutral', onClick: function () { addUserMessage('Đổi cuộc thi'); askCompetition(false, { keepProgress: true }); } }
-        ], false).then(function () {
-          el.chatInput.focus();
-        });
+        ], false).then(function () { el.chatInput.focus(); });
       }
 
       function chooseCandidatePerson(person) {
@@ -2901,14 +3374,7 @@
           'Xác nhận lại cho chắc nha ✅:<br />Bạn là <strong>' + escapeHtml(person.stt + '. ' + person.name) + '</strong> đúng không?',
           [
             { label: '✅ Đúng, là mình', variant: 'success', onClick: confirmPerson },
-            {
-              label: '🔍 Tìm lại tên',
-              variant: 'neutral',
-              onClick: function () {
-                addUserMessage('Không phải, tìm lại');
-                askName('Ok bạn, nhập lại vài ký tự tên hoặc số TT1 để mình dò lại nhé!');
-              }
-            }
+            { label: '🔍 Tìm lại tên', variant: 'neutral', onClick: function () { addUserMessage('Không phải, tìm lại'); askName('Ok bạn, nhập lại vài ký tự tên hoặc số TT1 để mình dò lại nhé!'); } }
           ],
           false
         );
@@ -2943,7 +3409,7 @@
           if (state.file && state.person) {
             askFinalConfirm();
           } else {
-            botReply('Cuộc thi <em>' + escapeHtml(state.competition.name) + '</em> lưu thẳng vào thư mục chính (không chia theo tuần). Bạn muốn tiếp tục hay đổi sang cuộc thi khác?', [
+            botReply('Cuộc thi <em>' + escapeHtml(state.competition.name) + '</em> lưu thẳng vào thư mục chính (không chia theo tuần). Bạn muốn đổi sang cuộc thi khác không?', [
               { label: '🏆 Đổi cuộc thi', variant: 'neutral', onClick: function () { addUserMessage('Đổi cuộc thi'); askCompetition(false, { keepProgress: true }); } }
             ]);
           }
@@ -2985,13 +3451,13 @@
         const folderLabel = state.subfolder ? state.subfolder.name : 'Thư mục chính';
 
         const cardHtml =
-          'Kiểm tra nhanh trước khi mình gửi lên Drive nhé 📋:' +
+          'Kiểm tra nhanh trước khi gửi lên Drive nhé 📋:' +
           '<div class="info-card">' +
             '<div class="info-row"><span class="info-label">Cuộc thi</span><span class="info-val">' + escapeHtml(state.competition.name) + '</span></div>' +
             '<div class="info-row"><span class="info-label">Thư mục</span><span class="info-val">' + escapeHtml(folderLabel) + '</span></div>' +
             '<div class="info-row"><span class="info-label">Tên file lưu</span><span class="info-val">' + escapeHtml(targetFileName) + '</span></div>' +
           '</div>' +
-          '<div style="margin-top:6px;font-size:0.78rem;color:var(--muted);">Nếu tuần này bạn đã nộp trước đó, bản cũ sẽ tự động được thay thế.</div>';
+          '<div style="margin-top:6px;font-size:0.77rem;color:var(--muted);">Nếu tuần này đã nộp trước đó, bản cũ sẽ tự động được thay thế.</div>';
 
         const options = [
           { label: '🚀 Nộp minh chứng ngay', variant: 'primary', onClick: performSubmit },
@@ -3047,7 +3513,7 @@
           setStep(STEP.DONE);
 
           const replacedNote = res.replacedCount > 0
-            ? '<div style="margin-top:6px;font-size:0.8rem;color:var(--success-text);">♻️ Đã tự động thay thế ' + res.replacedCount + ' bản nộp cũ trước đó.</div>'
+            ? '<div style="margin-top:6px;font-size:0.79rem;color:var(--success-text);">♻️ Đã tự động thay thế ' + res.replacedCount + ' bản nộp cũ trước đó.</div>'
             : '';
 
           const successHtml =
@@ -3452,7 +3918,7 @@
 
           typing.remove();
           el.onlineDot.className = 'online-dot';
-          el.botStatus.textContent = 'Đang hoạt động • ' + state.competitions.length + ' cuộc thi • ' + state.people.length + ' học sinh';
+          el.botStatus.textContent = 'Sẵn sàng • ' + state.competitions.length + ' cuộc thi • ' + state.people.length + ' học sinh';
           askCompetition(true, { keepProgress: false });
         } catch (err) {
           typing.remove();
@@ -3463,11 +3929,7 @@
               escapeHtml(err && err.message ? err.message : 'Lỗi không xác định') +
             '</div>',
             [
-              {
-                label: '🔁 Thử kết nối lại',
-                variant: 'primary',
-                onClick: function () { el.chatMessages.innerHTML = ''; bootBot(); }
-              }
+              { label: '🔁 Thử kết nối lại', variant: 'primary', onClick: function () { el.chatMessages.innerHTML = ''; bootBot(); } }
             ]
           );
         }
@@ -3837,6 +4299,7 @@
         const rawQuery = qaEl.input.value.trim();
         qaEl.clearBtn.style.display = rawQuery ? 'inline-flex' : 'none';
         updateBackBtnTooltip();
+        updateDockSummary();
 
         const pool = getQaPool();
         const studyMode = qaEl.studyToggle.checked;
@@ -3893,7 +4356,7 @@
           const weekCls = it.week === 'Tuần 1' ? 'qa-badge-w1' : (it.week === 'Tuần 2' ? 'qa-badge-w2' : 'qa-badge-custom');
           const fixedBadge = it.corrected ? '<span class="qa-badge qa-badge-fixed">Đã sửa đáp án</span>' : '';
           const scoreBadge = entry.score !== null ? '<span class="qa-badge qa-badge-score">' + entry.score + '% khớp</span>' : '';
-          const noteHtml = it.note ? '<div class="qa-note">⚠️ ' + escapeHtml(it.note) + '</div>' : '';
+          const noteHtml = it.note ? '<div class="qa-note">' + escapeHtml(it.note) + '</div>' : '';
 
           return (
             '<article class="qa-card ' + (isTop ? 'top-hit' : '') + '">' +
@@ -3907,10 +4370,10 @@
               '<div class="qa-question">' + highlightText(it.question, queryTokens) + '</div>' +
               '<div class="qa-answer-box ' + (studyMode ? 'blurred' : '') + '"' + (studyMode ? ' title="Bấm để xem đáp án"' : '') + '>' +
                 '<div class="qa-answer-main">' +
-                  '<div class="qa-answer-label">✓ Đáp án đúng</div>' +
+                  '<div class="qa-answer-label">' + CHECK_CIRCLE_SVG + '<span>Đáp án đúng</span></div>' +
                   '<div class="qa-answer-text">' + highlightText(it.answer, queryTokens) + '</div>' +
                 '</div>' +
-                '<button type="button" class="qa-copy-btn" data-copy="' + escapeHtml(it.answer) + '">Copy</button>' +
+                '<button type="button" class="qa-copy-btn" data-copy="' + escapeHtml(it.answer) + '">' + COPY_SVG + '<span>Copy</span></button>' +
               '</div>' +
               noteHtml +
             '</article>'
@@ -3924,9 +4387,12 @@
             e.stopPropagation();
             const val = btn.dataset.copy;
             copyTextSafe(val).then(function () {
-              const old = btn.textContent;
-              btn.textContent = 'Đã copy ✓';
-              getHostWin().setTimeout(function () { btn.textContent = old; }, 1100);
+              btn.classList.add('copied');
+              btn.innerHTML = CHECK_SVG + '<span>Đã copy</span>';
+              getHostWin().setTimeout(function () {
+                btn.classList.remove('copied');
+                btn.innerHTML = COPY_SVG + '<span>Copy</span>';
+              }, 1150);
             });
           });
         });
@@ -3965,7 +4431,6 @@
         });
       });
 
-      // Modal thêm tuần mới
       function closeImportModal() {
         qaEl.importModal.classList.remove('open');
         qaEl.importModal.setAttribute('aria-hidden', 'true');
@@ -4033,6 +4498,7 @@
         qaFilter = weekName;
         rebuildQa();
         closeImportModal();
+        showToast('Đã thêm ' + added.length + ' câu vào ' + weekName);
       });
 
       qaEl.resetQaBtn.addEventListener('click', function () {
@@ -4040,11 +4506,16 @@
         qaFilter = 'ALL';
         rebuildQa();
         closeImportModal();
+        showToast('Đã khôi phục bộ câu hỏi gốc (49 câu)');
       });
 
       function handleGlobalKeydown(e) {
         if (qaEl.importModal.classList.contains('open')) {
           if (e.key === 'Escape') closeImportModal();
+          return;
+        }
+        if (ui.mobileFloatModal.classList.contains('open')) {
+          if (e.key === 'Escape') closeMobileFloatModal();
           return;
         }
         if (activeTab === 'search') {
