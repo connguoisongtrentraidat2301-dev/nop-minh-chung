@@ -116,14 +116,13 @@
       flex-direction: column;
       position: relative;
       box-shadow: var(--shadow-md);
-      transition: width 0.22s ease, height 0.22s ease, border-radius 0.22s ease, box-shadow 0.22s ease;
     }
 
     @media (min-width: 800px) {
-      body:not(.mini-quarter):not(.pip-mode) {
+      body:not(.pip-mode) {
         padding: 14px;
       }
-      body:not(.mini-quarter):not(.pip-mode) .app-shell {
+      body:not(.pip-mode) .app-shell {
         height: calc(100dvh - 28px);
         border-radius: var(--radius-shell);
         overflow: hidden;
@@ -131,81 +130,59 @@
       }
     }
 
-    /* ===== CHẾ ĐỘ THU NHỎ 1/4 MÀN HÌNH ===== */
-    .mini-backdrop-hint {
+    /* ===== PLACEHOLDER TRÊN TAB GỐC KHI CỬA SỔ NỔI 1/4 ĐANG BẬT ===== */
+    .pip-placeholder {
       display: none;
       position: fixed;
       inset: 0;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
       padding: 24px;
-      z-index: 1;
+      z-index: 10;
     }
 
-    body.mini-quarter .mini-backdrop-hint {
+    body.pip-active-host .pip-placeholder {
       display: flex;
     }
 
-    .mini-hint-card {
-      pointer-events: auto;
+    .pip-placeholder-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 22px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 20px;
+      padding: 26px 28px;
+      max-width: 440px;
+      width: 100%;
       text-align: center;
-      max-width: 380px;
-      color: var(--text-soft);
-      font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
     }
 
-    .mini-hint-card strong {
-      color: var(--text);
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.96rem;
-    }
-
-    .mini-hint-actions {
-      display: flex;
-      gap: 8px;
+    .pip-placeholder-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--primary-grad);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      margin-top: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(67, 56, 202, 0.28);
     }
 
-    body.mini-quarter {
-      padding: 0 !important;
+    .pip-placeholder-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      color: var(--text);
     }
 
-    body.mini-quarter .app-shell {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      margin: 0;
-      width: clamp(340px, 50vw, 680px);
-      height: clamp(330px, 50vh, 560px);
-      max-width: calc(100vw - 20px);
-      max-height: calc(100vh - 20px);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1.5px solid var(--primary-border);
-      box-shadow: var(--shadow-float);
-      z-index: 50;
-      resize: both;
+    .pip-placeholder-card p {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-soft);
     }
 
-    body.mini-quarter .app-header {
-      cursor: grab;
-      user-select: none;
-    }
-
-    body.mini-quarter .app-header:active {
-      cursor: grabbing;
-    }
-
-    /* Chế độ Cửa sổ nổi PiP / Popup 1/4 */
+    /* ===== CHẾ ĐỘ CỬA SỔ NỔI 1/4 MÀN HÌNH (DOCUMENT PIP / POPUP) ===== */
     body.pip-mode {
       padding: 0 !important;
       background: var(--bg-panel);
@@ -221,117 +198,123 @@
       box-shadow: none;
     }
 
-    /* Tinh gọn khoảng cách khi ở chế độ 1/4 hoặc PiP */
-    body.mini-quarter .app-header,
     body.pip-mode .app-header {
-      padding: 8px 10px 6px;
+      padding: 7px 10px 6px;
       gap: 6px;
     }
 
-    body.mini-quarter .brand-avatar,
     body.pip-mode .brand-avatar {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 9px;
     }
 
-    body.mini-quarter .brand-avatar svg,
     body.pip-mode .brand-avatar svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
     }
 
-    body.mini-quarter .brand-name,
     body.pip-mode .brand-name {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
-    body.mini-quarter .brand-status,
     body.pip-mode .brand-status {
       display: none;
     }
 
-    body.mini-quarter .tab-btn,
     body.pip-mode .tab-btn {
-      padding: 6px 8px;
+      padding: 5px 8px;
       font-size: 0.78rem;
     }
 
-    body.mini-quarter .stepper-bar,
     body.pip-mode .stepper-bar {
       padding: 5px 10px;
     }
 
-    body.mini-quarter .step-pill,
     body.pip-mode .step-pill {
-      padding: 3px 7px;
-      font-size: 0.71rem;
+      padding: 2px 7px;
+      font-size: 0.7rem;
     }
 
-    body.mini-quarter .chat-messages,
     body.pip-mode .chat-messages {
       padding: 10px 10px 12px;
       gap: 8px;
     }
 
-    body.mini-quarter .bubble,
     body.pip-mode .bubble {
       padding: 8px 11px;
       font-size: 0.84rem;
     }
 
-    body.mini-quarter .composer,
-    body.pip-mode .composer {
-      padding: 7px 8px;
+    body.pip-mode .quick-cmd-bar {
+      padding: 5px 10px;
     }
 
-    body.mini-quarter .qa-controls,
+    body.pip-mode .composer {
+      padding: 6px 8px;
+    }
+
     body.pip-mode .qa-controls {
-      padding: 8px 10px 7px;
+      padding: 7px 10px 6px;
       gap: 6px;
     }
 
-    body.mini-quarter .qa-search-input,
     body.pip-mode .qa-search-input {
-      padding: 8px 4px;
-      font-size: 0.88rem;
+      padding: 6px 4px;
+      font-size: 0.87rem;
     }
 
-    body.mini-quarter .qa-chips-row,
     body.pip-mode .qa-chips-row {
       display: none;
     }
 
-    body.mini-quarter .qa-list,
     body.pip-mode .qa-list {
       padding: 8px 10px 14px;
       gap: 8px;
     }
 
-    body.mini-quarter .qa-card,
     body.pip-mode .qa-card {
       padding: 10px 12px;
+      border-radius: 12px;
     }
 
-    body.mini-quarter .qa-question,
     body.pip-mode .qa-question {
       font-size: 0.86rem;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
-    body.mini-quarter .qa-answer-box,
     body.pip-mode .qa-answer-box {
       padding: 7px 10px;
     }
 
-    body.mini-quarter .qa-answer-text,
     body.pip-mode .qa-answer-text {
       font-size: 0.88rem;
     }
 
-    body.mini-quarter .header-btn .btn-label,
-    body.pip-mode .header-btn .btn-label {
-      display: none;
+    /* Toast thông báo nhẹ */
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--text);
+      color: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* ===== UNIFIED HEADER ===== */
@@ -388,9 +371,7 @@
     .online-dot.loading { background: #f59e0b; }
     .online-dot.error { background: #ef4444; }
 
-    .brand-meta {
-      min-width: 0;
-    }
+    .brand-meta { min-width: 0; }
 
     .brand-name {
       font-size: 0.96rem;
@@ -436,6 +417,18 @@
       background: var(--primary-soft);
       border-color: var(--primary-border);
       color: var(--primary);
+    }
+
+    .header-btn.pip-cta {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .header-btn.pip-cta:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
     }
 
     .header-btn.active {
@@ -509,9 +502,7 @@
       position: relative;
     }
 
-    .tab-panel.active {
-      display: flex;
-    }
+    .tab-panel.active { display: flex; }
 
     /* ===== TAB 1: NỘP MINH CHỨNG ===== */
     .stepper-bar {
@@ -558,9 +549,7 @@
       cursor: pointer;
     }
 
-    .step-pill.done:hover {
-      filter: brightness(0.96);
-    }
+    .step-pill.done:hover { filter: brightness(0.96); }
 
     .step-sep {
       color: var(--border-strong);
@@ -645,7 +634,6 @@
       padding: 0 4px;
     }
 
-    /* Typing Indicator */
     .typing-dots {
       display: inline-flex;
       align-items: center;
@@ -669,11 +657,7 @@
       40% { transform: translateY(-4px); opacity: 1; }
     }
 
-    /* Photo Bubble */
-    .photo-bubble {
-      padding: 6px;
-      overflow: hidden;
-    }
+    .photo-bubble { padding: 6px; overflow: hidden; }
 
     .photo-preview-img {
       display: block;
@@ -705,7 +689,6 @@
       gap: 8px;
     }
 
-    /* Info / Receipt / Command Cards */
     .info-card {
       margin-top: 8px;
       padding: 10px 12px;
@@ -733,16 +716,8 @@
       padding: 3px 0;
     }
 
-    .info-label {
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .info-val {
-      font-weight: 650;
-      text-align: right;
-      color: var(--text);
-    }
+    .info-label { color: var(--muted); flex-shrink: 0; }
+    .info-val { font-weight: 650; text-align: right; color: var(--text); }
 
     .drive-link {
       display: inline-flex;
@@ -761,7 +736,6 @@
 
     .drive-link:hover { filter: brightness(0.97); }
 
-    /* Quick Replies */
     .quick-replies {
       display: flex;
       flex-wrap: wrap;
@@ -800,10 +774,7 @@
       color: #ffffff;
     }
 
-    .chip-btn.primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-      color: #ffffff;
-    }
+    .chip-btn.primary:hover:not(:disabled) { filter: brightness(1.06); color: #ffffff; }
 
     .chip-btn.success {
       background: var(--success);
@@ -811,10 +782,7 @@
       color: #ffffff;
     }
 
-    .chip-btn.success:hover:not(:disabled) {
-      filter: brightness(0.94);
-      color: #ffffff;
-    }
+    .chip-btn.success:hover:not(:disabled) { filter: brightness(0.94); color: #ffffff; }
 
     .chip-btn.neutral {
       border-color: var(--border);
@@ -856,7 +824,6 @@
       font-weight: 700;
     }
 
-    /* Quick Command Shortcut Bar above Composer */
     .quick-cmd-bar {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -897,7 +864,6 @@
       color: var(--primary);
     }
 
-    /* Live Name Autocomplete */
     .live-suggestions {
       display: none;
       background: var(--surface);
@@ -919,7 +885,6 @@
       margin-bottom: 2px;
     }
 
-    /* Composer */
     .composer {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -1033,7 +998,7 @@
 
     #fileInput { display: none; }
 
-    /* ===== TAB 2: TRA CỨU ĐÁP ÁN (ĐỒNG NHẤT GIAO DIỆN + CHỈ ĐÁP ÁN ĐÚNG) ===== */
+    /* ===== TAB 2: TRA CỨU ĐÁP ÁN (CHỈ ĐÁP ÁN ĐÚNG + MŨI TÊN QUAY LẠI) ===== */
     .qa-controls {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -1061,7 +1026,6 @@
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
-    /* Mũi tên quay trở lại trên thanh tìm kiếm */
     .qa-back-btn {
       width: 34px;
       height: 34px;
@@ -1180,10 +1144,7 @@
       user-select: none;
     }
 
-    .qa-toggle input {
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
+    .qa-toggle input { accent-color: var(--primary); cursor: pointer; }
 
     .qa-chips-row {
       display: flex;
@@ -1270,37 +1231,12 @@
       border-radius: 999px;
     }
 
-    .qa-badge-w1 {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .qa-badge-w2 {
-      background: #fce7f3;
-      color: #be185d;
-    }
-
-    [data-theme="dark"] .qa-badge-w2 {
-      background: rgba(236, 72, 153, 0.18);
-      color: #f472b6;
-    }
-
-    .qa-badge-custom {
-      background: #f3e8ff;
-      color: #7e22ce;
-    }
-
-    [data-theme="dark"] .qa-badge-custom {
-      background: rgba(168, 85, 247, 0.2);
-      color: #d8b4fe;
-    }
-
-    .qa-badge-fixed {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
-    }
-
+    .qa-badge-w1 { background: var(--primary-soft); color: var(--primary); }
+    .qa-badge-w2 { background: #fce7f3; color: #be185d; }
+    [data-theme="dark"] .qa-badge-w2 { background: rgba(236, 72, 153, 0.18); color: #f472b6; }
+    .qa-badge-custom { background: #f3e8ff; color: #7e22ce; }
+    [data-theme="dark"] .qa-badge-custom { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .qa-badge-fixed { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
     .qa-badge-score {
       background: var(--success-bg);
       border: 1px solid var(--success-border);
@@ -1328,10 +1264,7 @@
       gap: 10px;
     }
 
-    .qa-answer-main {
-      flex: 1;
-      min-width: 0;
-    }
+    .qa-answer-main { flex: 1; min-width: 0; }
 
     .qa-answer-label {
       font-size: 0.69rem;
@@ -1350,10 +1283,7 @@
     }
 
     .qa-answer-box.blurred { cursor: pointer; }
-    .qa-answer-box.blurred .qa-answer-text {
-      filter: blur(7px);
-      user-select: none;
-    }
+    .qa-answer-box.blurred .qa-answer-text { filter: blur(7px); user-select: none; }
 
     .qa-copy-btn {
       border: 1px solid var(--success-border);
@@ -1396,11 +1326,7 @@
       font-size: 0.88rem;
     }
 
-    .qa-empty strong {
-      color: var(--text);
-      display: block;
-      margin-bottom: 4px;
-    }
+    .qa-empty strong { color: var(--text); display: block; margin-bottom: 4px; }
 
     mark {
       background: var(--mark-bg);
@@ -1409,9 +1335,9 @@
       border-radius: 4px;
     }
 
-    /* ===== MODAL DÁN DỮ LIỆU TUẦN MỚI ===== */
+    /* ===== MODAL DÁN DỮ LIỆU (NẰM BÊN TRONG APP-SHELL ĐỂ DÙNG ĐƯỢC CẢ TRONG CỬA SỔ NỔI PIP) ===== */
     .modal-backdrop {
-      position: fixed;
+      position: absolute;
       inset: 0;
       background: rgba(15, 23, 42, 0.52);
       backdrop-filter: blur(3px);
@@ -1419,7 +1345,7 @@
       align-items: center;
       justify-content: center;
       z-index: 120;
-      padding: 16px;
+      padding: 14px;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -1427,12 +1353,12 @@
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      max-width: 560px;
+      border-radius: 16px;
+      max-width: 540px;
       width: 100%;
-      max-height: 86vh;
+      max-height: 90%;
       overflow-y: auto;
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-float);
     }
 
@@ -1443,17 +1369,14 @@
       margin-bottom: 10px;
     }
 
-    .modal-head h3 {
-      margin: 0;
-      font-size: 1rem;
-    }
+    .modal-head h3 { margin: 0; font-size: 0.96rem; }
 
     .modal label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 650;
       color: var(--text-soft);
-      margin: 10px 0 4px;
+      margin: 9px 0 4px;
     }
 
     .modal input[type="text"],
@@ -1463,9 +1386,9 @@
       background: var(--surface-soft);
       color: var(--text);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       outline: none;
     }
 
@@ -1476,14 +1399,14 @@
     }
 
     .modal textarea {
-      min-height: 130px;
+      min-height: 110px;
       resize: vertical;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .modal-hint {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
       margin: 4px 0;
       line-height: 1.45;
@@ -1493,27 +1416,34 @@
       display: flex;
       gap: 8px;
       justify-content: flex-end;
-      margin-top: 14px;
+      margin-top: 12px;
       flex-wrap: wrap;
     }
 
     @media (max-width: 540px) {
       .qa-kbd { display: none; }
-      .header-btn .btn-label { display: none; }
+      .header-btn:not(.keep-label) .btn-label { display: none; }
       .header-btn { padding: 6px 8px; }
     }
   </style>
 </head>
 <body>
-  <!-- Gợi ý khi đang thu nhỏ 1/4 màn hình -->
-  <div class="mini-backdrop-hint" aria-hidden="true">
-    <div class="mini-hint-card">
-      <strong>Đang ở chế độ thu nhỏ 1/4 màn hình</strong>
-      Khung ứng dụng đang nằm gọn ở góc màn hình (có thể kéo thanh tiêu đề để di chuyển hoặc kéo góc để chỉnh cỡ).
-      <div class="mini-hint-actions">
-        <button id="hintExpandBtn" type="button" class="chip-btn primary">⤢ Phóng to lại</button>
-        <button id="hintPopoutBtn" type="button" class="chip-btn neutral">⧉ Tách cửa sổ nổi 1/4</button>
+  <!-- Màn hình chờ ở tab gốc khi cửa sổ nổi 1/4 màn hình đang mở trên các tab khác -->
+  <div id="pipPlaceholder" class="pip-placeholder">
+    <div class="pip-placeholder-card">
+      <div class="pip-placeholder-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="3"></rect>
+          <rect x="11" y="9" width="9" height="6" rx="1.5" fill="currentColor" stroke="none"></rect>
+          <path d="M8 21h8"></path>
+        </svg>
       </div>
+      <h2>Cửa sổ nổi 1/4 màn hình đang bật</h2>
+      <p>
+        Bạn có thể chuyển sang bất kỳ <strong>tab hoặc trang web nào khác</strong> — cửa sổ nhỏ vẫn luôn nổi phía trên để tra cứu hoặc nộp minh chứng.<br />
+        <em>(Giữ tab gốc này mở để cửa sổ nổi tiếp tục hoạt động.)</em>
+      </p>
+      <button id="restoreFromPipBtn" type="button" class="chip-btn primary">↩ Đưa cửa sổ về lại tab này</button>
     </div>
   </div>
 
@@ -1538,28 +1468,19 @@
         </div>
 
         <div class="header-actions">
-          <!-- Nút thu nhỏ 1/4 màn hình -->
-          <button id="quarterBtn" type="button" class="header-btn" title="Thu nhỏ ứng dụng bằng 1/4 màn hình">
-            <svg id="quarterIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-              <rect x="12" y="12" width="6" height="6" rx="1" fill="currentColor" stroke="none"></rect>
+          <!-- Nút CHÍNH: Thu nhỏ thành cửa sổ nổi 1/4 màn hình hiện đè lên mọi tab / web khác -->
+          <button id="pipToggleBtn" type="button" class="header-btn pip-cta keep-label" title="Thu nhỏ thành cửa sổ nổi 1/4 màn hình hiện trên mọi tab/web khác">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+              <rect x="11" y="10" width="8" height="7" rx="1.5" fill="currentColor" stroke="none"></rect>
             </svg>
-            <span id="quarterLabel" class="btn-label">1/4 màn hình</span>
+            <span id="pipToggleLabel" class="btn-label">Nổi 1/4</span>
           </button>
 
-          <!-- Nút tách cửa sổ nổi 1/4 màn hình (PiP / Popup) -->
-          <button id="popoutBtn" type="button" class="header-btn icon-only" title="Tách thành cửa sổ nổi bằng 1/4 màn hình">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 3h6v6"></path>
-              <path d="M10 14L21 3"></path>
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            </svg>
-          </button>
-
-          <!-- Nút đổi theme Sáng/Tối -->
+          <!-- Đổi giao diện Sáng/Tối -->
           <button id="themeBtn" type="button" class="header-btn icon-only" title="Đổi giao diện Sáng / Tối">🌙</button>
 
-          <!-- Nút hành động theo tab (Làm lại / Thêm dữ liệu) -->
+          <!-- Hành động theo tab -->
           <button id="restartBtn" type="button" class="header-btn" title="Bắt đầu cuộc trò chuyện mới">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
@@ -1592,7 +1513,6 @@
 
     <!-- ============ TAB 1: NỘP MINH CHỨNG ============ -->
     <section id="panelSubmit" class="tab-panel active" role="tabpanel">
-      <!-- Live Progress Stepper (click bước đã qua để quay lại nhanh) -->
       <div id="stepperBar" class="stepper-bar" aria-label="Tiến trình nộp minh chứng">
         <button type="button" class="step-pill current" data-jump="competition">1. Cuộc thi</button>
         <span class="step-sep">›</span>
@@ -1603,13 +1523,9 @@
         <button type="button" class="step-pill" data-jump="week">4. Tuần &amp; Nộp</button>
       </div>
 
-      <!-- Chat History -->
       <main id="chatMessages" class="chat-messages" aria-live="polite"></main>
-
-      <!-- Live Autocomplete Bar (Step: NAME) -->
       <div id="liveSuggestions" class="live-suggestions"></div>
 
-      <!-- Quick Keywords Bar -->
       <div id="quickCmdBar" class="quick-cmd-bar">
         <span class="cmd-label">Lệnh nhanh:</span>
         <button type="button" class="cmd-pill" data-cmd="đổi tuần">đổi tuần</button>
@@ -1620,7 +1536,6 @@
         <button type="button" class="cmd-pill" data-cmd="trợ giúp">trợ giúp</button>
       </div>
 
-      <!-- Composer -->
       <form id="composerForm" class="composer" autocomplete="off">
         <input id="fileInput" type="file" accept="image/*,.heic,.heif" />
         <button id="attachBtn" type="button" class="icon-btn" title="Gửi ảnh minh chứng">
@@ -1645,7 +1560,6 @@
         </button>
       </form>
 
-      <!-- Drag Overlay -->
       <div id="dragOverlay" class="drag-overlay">
         <div class="drag-box">📸 Thả ảnh minh chứng vào đây để gửi cho Bot</div>
       </div>
@@ -1655,7 +1569,6 @@
     <section id="panelSearch" class="tab-panel" role="tabpanel">
       <div class="qa-controls">
         <div class="qa-search-box">
-          <!-- Mũi tên quay trở lại trên thanh tìm kiếm -->
           <button id="qaBackBtn" type="button" class="qa-back-btn" title="Quay lại tab Nộp minh chứng" aria-label="Quay lại">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -1697,27 +1610,30 @@
 
       <div id="qaList" class="qa-list"></div>
     </section>
-  </div>
 
-  <!-- Modal Dán dữ liệu Tuần mới -->
-  <div id="importModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
-      <div class="modal-head">
-        <h3 id="importTitle">Thêm đáp án tuần mới (chỉ lưu câu hỏi &amp; đáp án đúng)</h3>
-        <button id="closeImportBtn" type="button" class="header-btn">Đóng</button>
-      </div>
-      <p class="modal-hint">
-        Bôi đen trực tiếp các dòng từ <strong>Google Sheets</strong> rồi <strong>Ctrl+C → Ctrl+V</strong> vào ô bên dưới
-        (hỗ trợ cả dạng 7 cột hoặc 2 cột <code>Câu hỏi | Đáp án đúng</code> — hệ thống tự trích riêng đáp án đúng).
-      </p>
-      <label for="importWeekInput">Tên tuần / bộ câu hỏi</label>
-      <input id="importWeekInput" type="text" value="Tuần 3" placeholder="VD: Tuần 3" />
-      <label for="importTextArea">Dán nội dung từ Google Sheets</label>
-      <textarea id="importTextArea" placeholder="1	Nội dung câu hỏi...	Đáp án đúng"></textarea>
-      <p id="importFeedback" class="modal-hint"></p>
-      <div class="modal-actions">
-        <button id="resetQaBtn" type="button" class="chip-btn neutral">Khôi phục gốc (49 câu)</button>
-        <button id="saveImportBtn" type="button" class="chip-btn primary">Lưu vào Tra cứu</button>
+    <!-- Toast nhỏ -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Modal Dán dữ liệu Tuần mới (đặt bên trong #appShell để hoạt động mượt trong cả cửa sổ nổi PiP) -->
+    <div id="importModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+        <div class="modal-head">
+          <h3 id="importTitle">Thêm đáp án tuần mới (chỉ lưu câu hỏi &amp; đáp án đúng)</h3>
+          <button id="closeImportBtn" type="button" class="header-btn">Đóng</button>
+        </div>
+        <p class="modal-hint">
+          Bôi đen trực tiếp các dòng từ <strong>Google Sheets</strong> rồi <strong>Ctrl+C → Ctrl+V</strong> vào ô bên dưới
+          (hỗ trợ cả dạng 7 cột hoặc 2 cột <code>Câu hỏi | Đáp án đúng</code>).
+        </p>
+        <label for="importWeekInput">Tên tuần / bộ câu hỏi</label>
+        <input id="importWeekInput" type="text" value="Tuần 3" placeholder="VD: Tuần 3" />
+        <label for="importTextArea">Dán nội dung từ Google Sheets</label>
+        <textarea id="importTextArea" placeholder="1	Nội dung câu hỏi...	Đáp án đúng"></textarea>
+        <p id="importFeedback" class="modal-hint"></p>
+        <div class="modal-actions">
+          <button id="resetQaBtn" type="button" class="chip-btn neutral">Khôi phục gốc (49 câu)</button>
+          <button id="saveImportBtn" type="button" class="chip-btn primary">Lưu vào Tra cứu</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2175,29 +2091,76 @@
       const THEME_STORAGE_KEY = 'troly11a1_theme_v1';
 
       /* =====================================================================
-       * 2. QUẢN LÝ TAB, GIAO DIỆN SÁNG/TỐI & CHẾ ĐỘ THU NHỎ 1/4 MÀN HÌNH
+       * 2. QUẢN LÝ CỬA SỔ NỔI 1/4 MÀN HÌNH (DOCUMENT PIP LUÔN NỔI TRÊN MỌI TAB)
        * ===================================================================== */
       let activeTab = 'submit';
       let activePipWindow = null;
+      let toastTimer = null;
 
       const ui = {
         appShell: document.getElementById('appShell'),
-        appHeader: document.getElementById('appHeader'),
         tabBtnSubmit: document.getElementById('tabBtnSubmit'),
         tabBtnSearch: document.getElementById('tabBtnSearch'),
         panelSubmit: document.getElementById('panelSubmit'),
         panelSearch: document.getElementById('panelSearch'),
         restartBtn: document.getElementById('restartBtn'),
         openImportBtn: document.getElementById('openImportBtn'),
-        quarterBtn: document.getElementById('quarterBtn'),
-        quarterLabel: document.getElementById('quarterLabel'),
-        popoutBtn: document.getElementById('popoutBtn'),
-        hintExpandBtn: document.getElementById('hintExpandBtn'),
-        hintPopoutBtn: document.getElementById('hintPopoutBtn'),
+        pipToggleBtn: document.getElementById('pipToggleBtn'),
+        pipToggleLabel: document.getElementById('pipToggleLabel'),
+        restoreFromPipBtn: document.getElementById('restoreFromPipBtn'),
         themeBtn: document.getElementById('themeBtn'),
         qaCountPill: document.getElementById('qaCountPill'),
-        qaSearchInput: document.getElementById('qaSearchInput')
+        qaSearchInput: document.getElementById('qaSearchInput'),
+        toast: document.getElementById('toast')
       };
+
+      // Trả về window/document đang chứa appShell (tab gốc hoặc cửa sổ nổi PiP)
+      // để timer, rAF, clipboard, focus không bị Chrome throttle khi tab gốc ở nền!
+      function getHostDoc() {
+        return ui.appShell.ownerDocument || document;
+      }
+
+      function getHostWin() {
+        return (ui.appShell.ownerDocument && ui.appShell.ownerDocument.defaultView) || window;
+      }
+
+      function showToast(msg) {
+        ui.toast.textContent = msg;
+        ui.toast.classList.add('show');
+        const win = getHostWin();
+        if (toastTimer) win.clearTimeout(toastTimer);
+        toastTimer = win.setTimeout(function () {
+          ui.toast.classList.remove('show');
+        }, 2400);
+      }
+
+      function copyTextSafe(text) {
+        const doc = getHostDoc();
+        const win = getHostWin();
+        if (win.navigator && win.navigator.clipboard && win.navigator.clipboard.writeText) {
+          return win.navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(doc, text);
+          });
+        }
+        return fallbackCopy(doc, text);
+      }
+
+      function fallbackCopy(doc, text) {
+        try {
+          const ta = doc.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          doc.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          doc.execCommand('copy');
+          ta.remove();
+          return Promise.resolve();
+        } catch (e) {
+          return Promise.reject(e);
+        }
+      }
 
       function switchTab(tabName) {
         activeTab = tabName === 'search' ? 'search' : 'submit';
@@ -2215,16 +2178,16 @@
         ui.openImportBtn.style.display = isSearch ? 'inline-flex' : 'none';
 
         if (isSearch) {
-          setTimeout(function () {
+          getHostWin().setTimeout(function () {
             ui.qaSearchInput.focus();
-          }, 40);
+          }, 30);
         }
       }
 
       ui.tabBtnSubmit.addEventListener('click', function () { switchTab('submit'); });
       ui.tabBtnSearch.addEventListener('click', function () { switchTab('search'); });
 
-      // Theme Sáng / Tối đồng nhất cả 2 tab
+      // Theme Sáng / Tối đồng nhất giữa tab gốc & cửa sổ nổi PiP
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         if (activePipWindow && !activePipWindow.closed) {
@@ -2244,122 +2207,84 @@
         applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
 
-      // Chế độ Thu nhỏ 1/4 màn hình (50vw x 50vh = 1/4 diện tích màn hình) + Kéo thả vị trí
-      function setQuarterMode(enabled) {
-        document.body.classList.toggle('mini-quarter', enabled);
-        ui.quarterBtn.classList.toggle('active', enabled);
-        ui.quarterLabel.textContent = enabled ? 'Phóng to' : '1/4 màn hình';
-        ui.quarterBtn.title = enabled ? 'Phóng to lại kích thước đầy đủ' : 'Thu nhỏ ứng dụng bằng 1/4 màn hình';
-
-        if (!enabled) {
-          ui.appShell.style.left = '';
-          ui.appShell.style.top = '';
-          ui.appShell.style.right = '';
-          ui.appShell.style.bottom = '';
-          ui.appShell.style.width = '';
-          ui.appShell.style.height = '';
-        }
-      }
-
-      ui.quarterBtn.addEventListener('click', function () {
+      // Mở / đóng cửa sổ nổi 1/4 màn hình hiện đè lên mọi tab & web khác!
+      async function toggleFloatingQuarterWindow() {
+        // Nếu đang ở trong cửa sổ Document PiP -> đóng PiP để đưa về tab gốc
         if (activePipWindow && !activePipWindow.closed) {
           activePipWindow.close();
           return;
         }
+
+        // Nếu đang mở trong popup fallback (?mini=1) -> đóng hoặc phóng to
         if (document.body.classList.contains('pip-mode')) {
           try {
-            window.resizeTo(Math.min(900, screen.availWidth), Math.min(820, screen.availHeight));
+            window.resizeTo(Math.min(920, screen.availWidth), Math.min(820, screen.availHeight));
+            document.body.classList.remove('pip-mode');
+            ui.pipToggleBtn.classList.remove('active');
+            ui.pipToggleLabel.textContent = 'Nổi 1/4';
           } catch (e) {}
-          document.body.classList.remove('pip-mode');
-          setQuarterMode(false);
-          return;
-        }
-        setQuarterMode(!document.body.classList.contains('mini-quarter'));
-      });
-
-      ui.hintExpandBtn.addEventListener('click', function () {
-        setQuarterMode(false);
-      });
-
-      // Kéo thả khung 1/4 màn hình bằng thanh tiêu đề
-      (function enableQuarterDrag() {
-        let dragging = false;
-        let offsetX = 0;
-        let offsetY = 0;
-
-        ui.appHeader.addEventListener('pointerdown', function (e) {
-          if (!document.body.classList.contains('mini-quarter')) return;
-          if (e.target.closest('button')) return;
-          dragging = true;
-          const rect = ui.appShell.getBoundingClientRect();
-          offsetX = e.clientX - rect.left;
-          offsetY = e.clientY - rect.top;
-          ui.appShell.style.right = 'auto';
-          ui.appShell.style.bottom = 'auto';
-          ui.appShell.style.left = rect.left + 'px';
-          ui.appShell.style.top = rect.top + 'px';
-          ui.appHeader.setPointerCapture(e.pointerId);
-        });
-
-        ui.appHeader.addEventListener('pointermove', function (e) {
-          if (!dragging) return;
-          const w = ui.appShell.offsetWidth;
-          const h = ui.appShell.offsetHeight;
-          const nextLeft = Math.max(8, Math.min(window.innerWidth - w - 8, e.clientX - offsetX));
-          const nextTop = Math.max(8, Math.min(window.innerHeight - h - 8, e.clientY - offsetY));
-          ui.appShell.style.left = nextLeft + 'px';
-          ui.appShell.style.top = nextTop + 'px';
-        });
-
-        function stopDrag() { dragging = false; }
-        ui.appHeader.addEventListener('pointerup', stopDrag);
-        ui.appHeader.addEventListener('pointercancel', stopDrag);
-      })();
-
-      // Tách cửa sổ nổi bằng 1/4 màn hình (ưu tiên Document PiP luôn nổi trên mọi cửa sổ, fallback popup 1/4)
-      async function openQuarterPopout() {
-        const w = Math.max(360, Math.round(screen.availWidth / 2));
-        const h = Math.max(360, Math.round(screen.availHeight / 2));
-
-        // Nếu đang ở PiP thì đóng để đưa về tab chính
-        if (activePipWindow && !activePipWindow.closed) {
-          activePipWindow.close();
           return;
         }
 
-        // 1. Thử Document Picture-in-Picture (Chrome / Edge mới - luôn nổi trên cùng)
+        // Tính kích thước đúng 1/4 diện tích màn hình (1/2 chiều rộng × 1/2 chiều cao)
+        const w = Math.max(380, Math.min(720, Math.round(screen.availWidth / 2)));
+        const h = Math.max(380, Math.min(540, Math.round(screen.availHeight / 2)));
+
+        // 1. Ưu tiên Document Picture-in-Picture API (Chrome / Edge desktop)
+        // -> Tạo cửa sổ nổi LUÔN NẰM TRÊN CÙNG (Always-on-Top) đè lên mọi tab & web khác!
         if ('documentPictureInPicture' in window && window.documentPictureInPicture && typeof window.documentPictureInPicture.requestWindow === 'function') {
           try {
-            const pipWin = await window.documentPictureInPicture.requestWindow({ width: w, height: h });
+            const pipWin = await window.documentPictureInPicture.requestWindow({
+              width: w,
+              height: h,
+              disallowReturnToOpener: false
+            });
+
             activePipWindow = pipWin;
-            pipWin.document.title = document.title;
+            pipWin.document.title = 'Trợ lý 11A1 (Nổi 1/4)';
             const curTheme = document.documentElement.getAttribute('data-theme') || 'light';
             pipWin.document.documentElement.setAttribute('data-theme', curTheme);
 
-            // Copy toàn bộ CSS sang cửa sổ PiP
+            // Copy toàn bộ <style> sang cửa sổ nổi PiP
             document.querySelectorAll('style').forEach(function (styleNode) {
               pipWin.document.head.appendChild(styleNode.cloneNode(true));
             });
 
             pipWin.document.body.classList.add('pip-mode');
-            setQuarterMode(false);
-            pipWin.document.body.appendChild(ui.appShell);
-            ui.quarterLabel.textContent = 'Đưa về tab';
-            ui.quarterBtn.classList.add('active');
+            document.body.classList.add('pip-active-host');
 
+            // Chuyển trực tiếp toàn bộ #appShell (giữ nguyên toàn bộ trạng thái chat & tìm kiếm!)
+            pipWin.document.body.appendChild(ui.appShell);
+
+            ui.pipToggleBtn.classList.add('active');
+            ui.pipToggleLabel.textContent = 'Về tab gốc';
+            ui.pipToggleBtn.title = 'Đóng cửa sổ nổi và đưa ứng dụng về lại tab trình duyệt chính';
+
+            // Gắn sự kiện phím tắt & dán ảnh (Ctrl+V) trực tiếp trên cửa sổ PiP
+            pipWin.document.addEventListener('keydown', handleGlobalKeydown);
+            pipWin.addEventListener('paste', handleGlobalPaste);
+
+            // Khi đóng cửa sổ PiP -> tự động đưa #appShell trở về tab gốc nguyên vẹn
             pipWin.addEventListener('pagehide', function () {
+              document.body.classList.remove('pip-active-host');
               document.body.appendChild(ui.appShell);
               activePipWindow = null;
-              ui.quarterLabel.textContent = '1/4 màn hình';
-              ui.quarterBtn.classList.remove('active');
+              ui.pipToggleBtn.classList.remove('active');
+              ui.pipToggleLabel.textContent = 'Nổi 1/4';
+              ui.pipToggleBtn.title = 'Thu nhỏ thành cửa sổ nổi 1/4 màn hình hiện trên mọi tab/web khác';
             });
+
+            // Focus ô tìm kiếm ngay nếu đang ở tab Tra cứu
+            if (activeTab === 'search') {
+              pipWin.setTimeout(function () { ui.qaSearchInput.focus(); }, 60);
+            }
             return;
           } catch (err) {
-            // Fallback xuống popup 1/4 bên dưới
+            // Nếu PiP không khả dụng trong môi trường hiện tại (vd iframe GAS) -> fallback mở cửa sổ popup 1/4
           }
         }
 
-        // 2. Fallback: Mở popup đúng 1/4 diện tích màn hình ở góc dưới phải
+        // 2. Fallback: mở cửa sổ trình duyệt riêng kích thước 1/4 màn hình ở góc dưới phải
         try {
           const left = Math.max(0, screen.availWidth - w - 16);
           const top = Math.max(0, screen.availHeight - h - 16);
@@ -2372,25 +2297,28 @@
             'popup=yes,width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes'
           );
           if (!pop) {
-            // Nếu bị chặn popup -> dùng ngay chế độ 1/4 ngay trong trang
-            setQuarterMode(true);
+            showToast('Trình duyệt đang chặn cửa sổ bật lên — hãy cho phép Pop-up hoặc mở trực tiếp trên Chrome/Edge.');
           }
         } catch (e) {
-          setQuarterMode(true);
+          showToast('Hãy mở link trực tiếp bằng Chrome hoặc Edge trên máy tính để dùng cửa sổ nổi 1/4 màn hình.');
         }
       }
 
-      ui.popoutBtn.addEventListener('click', openQuarterPopout);
-      ui.hintPopoutBtn.addEventListener('click', openQuarterPopout);
+      ui.pipToggleBtn.addEventListener('click', toggleFloatingQuarterWindow);
+      ui.restoreFromPipBtn.addEventListener('click', function () {
+        if (activePipWindow && !activePipWindow.closed) {
+          activePipWindow.close();
+        }
+      });
 
-      // Hỗ trợ query ?mini=1 & ?tab=search khi mở cửa sổ popup 1/4
+      // Hỗ trợ query ?mini=1 & ?tab=search khi mở bằng popup fallback
       (function checkUrlParams() {
         try {
           const params = new URLSearchParams(window.location.search);
           if (params.get('mini') === '1') {
             document.body.classList.add('pip-mode');
-            ui.quarterBtn.classList.add('active');
-            ui.quarterLabel.textContent = 'Phóng to';
+            ui.pipToggleBtn.classList.add('active');
+            ui.pipToggleLabel.textContent = 'Phóng to';
           }
           if (params.get('tab') === 'search') {
             switchTab('search');
@@ -2501,7 +2429,7 @@
       }
 
       function scrollToBottom() {
-        requestAnimationFrame(function () {
+        getHostWin().requestAnimationFrame(function () {
           el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
         });
       }
@@ -2537,11 +2465,8 @@
         pills.forEach(function (pill) {
           const key = pill.dataset.jump;
           pill.classList.remove('current', 'done');
-          if (key === curKey && state.step !== STEP.DONE) {
-            pill.classList.add('current');
-          } else if (map[key]) {
-            pill.classList.add('done');
-          }
+          if (key === curKey && state.step !== STEP.DONE) pill.classList.add('current');
+          else if (map[key]) pill.classList.add('done');
         });
       }
 
@@ -2571,7 +2496,8 @@
       function addUserMessage(text) {
         lockPreviousQuickReplies();
         hideLiveSuggestions();
-        const row = document.createElement('div');
+        const doc = getHostDoc();
+        const row = doc.createElement('div');
         row.className = 'msg-row user';
         row.innerHTML =
           '<div class="msg-col">' +
@@ -2585,19 +2511,20 @@
       function addUserPhotoMessage(file, ext, dataUrl) {
         lockPreviousQuickReplies();
         hideLiveSuggestions();
-        const row = document.createElement('div');
+        const doc = getHostDoc();
+        const row = doc.createElement('div');
         row.className = 'msg-row user';
-        const col = document.createElement('div');
+        const col = doc.createElement('div');
         col.className = 'msg-col';
-        const bubble = document.createElement('div');
+        const bubble = doc.createElement('div');
         bubble.className = 'bubble photo-bubble';
 
-        const img = document.createElement('img');
+        const img = doc.createElement('img');
         img.className = 'photo-preview-img';
         img.alt = file.name;
         img.src = dataUrl;
 
-        const fallback = document.createElement('div');
+        const fallback = doc.createElement('div');
         fallback.className = 'photo-fallback-box';
         fallback.style.display = 'none';
         fallback.textContent = '📎 Ảnh .' + ext.toUpperCase();
@@ -2607,7 +2534,7 @@
           fallback.style.display = 'block';
         };
 
-        const caption = document.createElement('div');
+        const caption = doc.createElement('div');
         caption.className = 'photo-caption';
         caption.innerHTML =
           '<span>' + escapeHtml(file.name) + '</span>' +
@@ -2617,7 +2544,7 @@
         bubble.appendChild(fallback);
         bubble.appendChild(caption);
 
-        const time = document.createElement('div');
+        const time = doc.createElement('div');
         time.className = 'msg-time';
         time.textContent = nowTime();
 
@@ -2629,7 +2556,8 @@
       }
 
       function showTypingBubble() {
-        const row = document.createElement('div');
+        const doc = getHostDoc();
+        const row = doc.createElement('div');
         row.className = 'msg-row bot';
         row.innerHTML =
           '<div class="msg-avatar" aria-hidden="true">' + BOT_MINI_SVG + '</div>' +
@@ -2643,27 +2571,28 @@
 
       function addBotMessage(htmlContent, options, stackButtons) {
         lockPreviousQuickReplies();
-        const row = document.createElement('div');
+        const doc = getHostDoc();
+        const row = doc.createElement('div');
         row.className = 'msg-row bot';
 
-        const avatar = document.createElement('div');
+        const avatar = doc.createElement('div');
         avatar.className = 'msg-avatar';
         avatar.setAttribute('aria-hidden', 'true');
         avatar.innerHTML = BOT_MINI_SVG;
 
-        const col = document.createElement('div');
+        const col = doc.createElement('div');
         col.className = 'msg-col';
 
-        const bubble = document.createElement('div');
+        const bubble = doc.createElement('div');
         bubble.className = 'bubble';
         bubble.innerHTML = htmlContent;
         col.appendChild(bubble);
 
         if (options && options.length > 0) {
-          const qr = document.createElement('div');
+          const qr = doc.createElement('div');
           qr.className = 'quick-replies' + (stackButtons ? ' stack' : '');
           options.forEach(function (opt) {
-            const btn = document.createElement('button');
+            const btn = doc.createElement('button');
             btn.type = 'button';
             btn.className = 'chip-btn' + (opt.variant ? ' ' + opt.variant : '');
             btn.innerHTML = opt.html || escapeHtml(opt.label);
@@ -2676,7 +2605,7 @@
           state.activeQuickReplyContainer = qr;
         }
 
-        const time = document.createElement('div');
+        const time = doc.createElement('div');
         time.className = 'msg-time';
         time.textContent = nowTime();
         col.appendChild(time);
@@ -2693,14 +2622,13 @@
         if (wait <= 0) return Promise.resolve(addBotMessage(htmlContent, options, stackButtons));
         const typing = showTypingBubble();
         return new Promise(function (resolve) {
-          setTimeout(function () {
+          getHostWin().setTimeout(function () {
             typing.remove();
             resolve(addBotMessage(htmlContent, options, stackButtons));
           }, wait);
         });
       }
 
-      // API Calls (hỗ trợ cả Apps Script trực tiếp và static hosting)
       async function apiInit() {
         if (IS_GAS) {
           return new Promise(function (resolve, reject) {
@@ -2734,7 +2662,6 @@
         return resp.json();
       }
 
-      // Tìm kiếm học sinh
       function findMatchingPeople(query) {
         const normQuery = normalizeVietnamese(query);
         if (!normQuery) return [];
@@ -2769,16 +2696,12 @@
           return;
         }
         const q = el.chatInput.value.trim();
-        if (!q) {
-          hideLiveSuggestions();
-          return;
-        }
-        // Nếu người dùng đang gõ từ khóa lệnh nhanh thì không hiện gợi ý tên gây nhiễu
-        if (detectGlobalCommand(normalizeVietnamese(q))) {
+        if (!q || detectGlobalCommand(normalizeVietnamese(q))) {
           hideLiveSuggestions();
           return;
         }
 
+        const doc = getHostDoc();
         const matches = findMatchingPeople(q);
         el.liveSuggestions.innerHTML = '';
 
@@ -2789,13 +2712,13 @@
           return;
         }
 
-        const header = document.createElement('div');
+        const header = doc.createElement('div');
         header.className = 'suggest-header';
         header.textContent = 'Gợi ý nhanh (' + matches.length + ' kết quả — bấm chọn trực tiếp):';
         el.liveSuggestions.appendChild(header);
 
         matches.slice(0, 8).forEach(function (p) {
-          const btn = document.createElement('button');
+          const btn = doc.createElement('button');
           btn.type = 'button';
           btn.className = 'chip-btn';
           btn.innerHTML = '<span class="stt-pill">' + escapeHtml(p.stt) + '</span>' + escapeHtml(p.name);
@@ -2810,7 +2733,6 @@
         el.liveSuggestions.classList.add('visible');
       }
 
-      // Luồng hội thoại
       function setStep(nextStep) {
         state.step = nextStep;
         updateComposerUI();
@@ -2831,9 +2753,7 @@
         const options = state.competitions.map(function (comp, idx) {
           return {
             html: '<span class="comp-index">' + (idx + 1) + '</span><span>' + escapeHtml(comp.name) + '</span>',
-            onClick: function () {
-              selectCompetition(comp, false, keepProgress);
-            }
+            onClick: function () { selectCompetition(comp, false, keepProgress); }
           };
         });
 
@@ -2842,7 +2762,7 @@
           msg =
             'Chào bạn! 👋 Mình là trợ lý nộp minh chứng lớp <strong>11A1</strong>.<br />' +
             'Bạn muốn nộp minh chứng cho <strong>cuộc thi nào</strong>?' +
-            '<div style="margin-top:6px;font-size:0.78rem;color:var(--muted);">💡 Mẹo: Ở bất kỳ bước nào đều có thể gõ <strong>đổi tuần</strong>, <strong>đổi cuộc thi</strong>, <strong>đổi ảnh</strong>, <strong>đổi tên</strong> hoặc <strong>quay lại</strong>.</div>';
+            '<div style="margin-top:6px;font-size:0.78rem;color:var(--muted);">💡 Mẹo: Gõ <strong>đổi tuần</strong>, <strong>đổi cuộc thi</strong>, <strong>đổi ảnh</strong>, <strong>đổi tên</strong> hoặc <strong>quay lại</strong> bất cứ lúc nào. Bấm <strong>Nổi 1/4</strong> ở góc trên để hiện đè lên các tab khác.</div>';
         } else if (keepProgress && state.file) {
           msg = 'Ok bạn! Chọn lại <strong>cuộc thi</strong> muốn nộp (mình vẫn giữ ảnh' + (state.person ? ' &amp; tên <strong>' + escapeHtml(state.person.name) + '</strong>' : '') + ' giúp bạn nha):';
         } else {
@@ -2856,11 +2776,8 @@
         state.competition = comp;
         state.subfolder = null;
         if (!silentUserMsg) addUserMessage(comp.name);
-        if (keepProgress && state.file && state.base64Data) {
-          afterImageAndCompetitionReady();
-        } else {
-          askImage();
-        }
+        if (keepProgress && state.file && state.base64Data) afterImageAndCompetitionReady();
+        else askImage();
       }
 
       function askImage(customPrompt) {
@@ -2879,19 +2796,8 @@
         botReply(
           msg,
           [
-            {
-              label: '📷 Chọn ảnh từ thiết bị',
-              variant: 'primary',
-              onClick: function () { el.fileInput.click(); }
-            },
-            {
-              label: '↩ Đổi cuộc thi',
-              variant: 'neutral',
-              onClick: function () {
-                addUserMessage('Đổi cuộc thi');
-                askCompetition(false, { keepProgress: false });
-              }
-            }
+            { label: '📷 Chọn ảnh từ thiết bị', variant: 'primary', onClick: function () { el.fileInput.click(); } },
+            { label: '↩ Đổi cuộc thi', variant: 'neutral', onClick: function () { addUserMessage('Đổi cuộc thi'); askCompetition(false, { keepProgress: false }); } }
           ],
           false
         );
@@ -2956,7 +2862,6 @@
 
       function afterImageAndCompetitionReady() {
         if (state.person) {
-          // Nếu đã chọn sẵn tuần hợp lệ trong cuộc thi này -> xác nhận luôn
           const subs = (state.competition && state.competition.subfolders) || [];
           const hasValidSub = state.subfolder && subs.some(function (s) { return s.id === state.subfolder.id; });
           if (hasValidSub || subs.length === 0) {
@@ -2980,16 +2885,8 @@
           'Bạn <strong>tên là gì</strong>? Nhập vài ký tự tên (có dấu hoặc không dấu) hoặc số <strong>TT1</strong> ở ô chat bên dưới nhé!';
 
         botReply(text, [
-          {
-            label: '📷 Đổi ảnh',
-            variant: 'neutral',
-            onClick: function () { addUserMessage('Đổi ảnh'); askImage(); }
-          },
-          {
-            label: '🏆 Đổi cuộc thi',
-            variant: 'neutral',
-            onClick: function () { addUserMessage('Đổi cuộc thi'); askCompetition(false, { keepProgress: true }); }
-          }
+          { label: '📷 Đổi ảnh', variant: 'neutral', onClick: function () { addUserMessage('Đổi ảnh'); askImage(); } },
+          { label: '🏆 Đổi cuộc thi', variant: 'neutral', onClick: function () { addUserMessage('Đổi cuộc thi'); askCompetition(false, { keepProgress: true }); } }
         ], false).then(function () {
           el.chatInput.focus();
         });
@@ -3023,7 +2920,6 @@
         state.pendingPerson = null;
         addUserMessage('Đúng, là mình ✅');
 
-        // Nếu đã có tuần hợp lệ từ lệnh "đổi tuần" trước đó + đã có ảnh -> sang xác nhận nộp
         const subs = (state.competition && state.competition.subfolders) || [];
         const hasValidSub = state.subfolder && subs.some(function (s) { return s.id === state.subfolder.id; });
         if (!state.file || !state.base64Data) {
@@ -3056,27 +2952,19 @@
 
         setStep(STEP.WEEK);
         const options = subs.map(function (sub) {
-          return {
-            label: sub.name,
-            onClick: function () { selectSubfolder(sub); }
-          };
+          return { label: sub.name, onClick: function () { selectSubfolder(sub); } };
         });
         options.push({
           label: '🏆 Đổi cuộc thi',
           variant: 'neutral',
-          onClick: function () {
-            addUserMessage('Đổi cuộc thi');
-            askCompetition(false, { keepProgress: true });
-          }
+          onClick: function () { addUserMessage('Đổi cuộc thi'); askCompetition(false, { keepProgress: true }); }
         });
 
         const msg =
           (prefixMsg ? prefixMsg + '<br />' : '') +
           'Bạn muốn nộp vào <strong>tuần mấy</strong> của <em>' + escapeHtml(state.competition.name) + '</em>? Nhập số hoặc bấm nút bên dưới nha:';
 
-        botReply(msg, options, false).then(function () {
-          el.chatInput.focus();
-        });
+        botReply(msg, options, false).then(function () { el.chatInput.focus(); });
       }
 
       function selectSubfolder(sub) {
@@ -3107,11 +2995,7 @@
 
         const options = [
           { label: '🚀 Nộp minh chứng ngay', variant: 'primary', onClick: performSubmit },
-          {
-            label: '📷 Đổi ảnh',
-            variant: 'neutral',
-            onClick: function () { addUserMessage('Đổi ảnh'); askImage(); }
-          }
+          { label: '📷 Đổi ảnh', variant: 'neutral', onClick: function () { addUserMessage('Đổi ảnh'); askImage(); } }
         ];
 
         if (state.competition.subfolders && state.competition.subfolders.length > 0) {
@@ -3201,12 +3085,7 @@
             }
           });
 
-          nextActions.push({
-            label: '👤 Nộp cho người khác',
-            variant: 'neutral',
-            onClick: restartChat
-          });
-
+          nextActions.push({ label: '👤 Nộp cho người khác', variant: 'neutral', onClick: restartChat });
           addBotMessage(successHtml, nextActions, true);
         } catch (err) {
           progressMsg.row.remove();
@@ -3224,40 +3103,22 @@
         }
       }
 
-      /* ===== BỘ NHẬN DIỆN TỪ KHÓA TOÀN CỤC (HOẠT ĐỘNG Ở MỌI BƯỚC) ===== */
+      /* ===== BỘ NHẬN DIỆN TỪ KHÓA TOÀN CỤC ===== */
       function detectGlobalCommand(norm) {
         if (!norm) return null;
-        if (['lam lai', 'bat dau lai', 'reset', 'huy', '/start', 'xoa chat'].indexOf(norm) !== -1) {
-          return 'RESET';
-        }
-        if (['doi tuan', 'chon lai tuan', 'sua tuan', 'tuan khac', 'doi thu muc', 'chon tuan', 'nop tuan khac'].indexOf(norm) !== -1) {
-          return 'CHANGE_WEEK';
-        }
-        if (['doi cuoc thi', 'cuoc thi khac', 'chon lai cuoc thi', 'doi thi', 'thi khac', 'chon cuoc thi', 'cuoc thi'].indexOf(norm) !== -1) {
-          return 'CHANGE_COMP';
-        }
-        if (['doi anh', 'anh khac', 'gui lai anh', 'chon lai anh', 'sua anh', 'doi hinh'].indexOf(norm) !== -1) {
-          return 'CHANGE_IMAGE';
-        }
-        if (['doi ten', 'ten khac', 'tim lai ten', 'sua ten', 'doi nguoi', 'nguoi khac', 'chon lai ten'].indexOf(norm) !== -1) {
-          return 'CHANGE_NAME';
-        }
-        if (['quay lai', 'back', 'lui', 'tro lai', 'buoc truoc', 'quay ve'].indexOf(norm) !== -1) {
-          return 'GO_BACK';
-        }
-        if (['tro giup', 'help', 'lenh', 'huong dan', '?'].indexOf(norm) !== -1) {
-          return 'HELP';
-        }
+        if (['lam lai', 'bat dau lai', 'reset', 'huy', '/start', 'xoa chat'].indexOf(norm) !== -1) return 'RESET';
+        if (['doi tuan', 'chon lai tuan', 'sua tuan', 'tuan khac', 'doi thu muc', 'chon tuan', 'nop tuan khac'].indexOf(norm) !== -1) return 'CHANGE_WEEK';
+        if (['doi cuoc thi', 'cuoc thi khac', 'chon lai cuoc thi', 'doi thi', 'thi khac', 'chon cuoc thi', 'cuoc thi'].indexOf(norm) !== -1) return 'CHANGE_COMP';
+        if (['doi anh', 'anh khac', 'gui lai anh', 'chon lai anh', 'sua anh', 'doi hinh'].indexOf(norm) !== -1) return 'CHANGE_IMAGE';
+        if (['doi ten', 'ten khac', 'tim lai ten', 'sua ten', 'doi nguoi', 'nguoi khac', 'chon lai ten'].indexOf(norm) !== -1) return 'CHANGE_NAME';
+        if (['quay lai', 'back', 'lui', 'tro lai', 'buoc truoc', 'quay ve'].indexOf(norm) !== -1) return 'GO_BACK';
+        if (['tro giup', 'help', 'lenh', 'huong dan', '?'].indexOf(norm) !== -1) return 'HELP';
         return null;
       }
 
       function executeGlobalCommand(cmd, originalText) {
         if (state.step === STEP.LOADING || state.step === STEP.UPLOADING) return true;
-
-        if (cmd === 'RESET') {
-          restartChat();
-          return true;
-        }
+        if (cmd === 'RESET') { restartChat(); return true; }
 
         addUserMessage(originalText);
 
@@ -3265,60 +3126,41 @@
           askCompetition(false, { keepProgress: Boolean(state.file && state.base64Data) });
           return true;
         }
-
         if (cmd === 'CHANGE_WEEK') {
           if (!state.competition) {
             askCompetition(false, { keepProgress: Boolean(state.file && state.base64Data) });
           } else if (!state.competition.subfolders || state.competition.subfolders.length === 0) {
             botReply(
               'Cuộc thi <em>' + escapeHtml(state.competition.name) + '</em> không chia thư mục tuần. Bạn có muốn đổi sang cuộc thi khác không?',
-              [
-                { label: '🏆 Đổi cuộc thi', variant: 'primary', onClick: function () { addUserMessage('Đổi cuộc thi'); askCompetition(false, { keepProgress: Boolean(state.file) }); } }
-              ]
+              [{ label: '🏆 Đổi cuộc thi', variant: 'primary', onClick: function () { addUserMessage('Đổi cuộc thi'); askCompetition(false, { keepProgress: Boolean(state.file) }); } }]
             );
           } else {
             askWeek('Ok bạn, chọn lại <strong>tuần</strong> cần nộp nhé 📅:');
           }
           return true;
         }
-
         if (cmd === 'CHANGE_IMAGE') {
-          if (!state.competition) {
-            askCompetition(false, { keepProgress: false });
-          } else {
-            askImage('Ok bạn! Gửi lại <strong>ảnh minh chứng</strong> mới cho <em>' + escapeHtml(state.competition.name) + '</em> nhé 📸:');
-          }
+          if (!state.competition) askCompetition(false, { keepProgress: false });
+          else askImage('Ok bạn! Gửi lại <strong>ảnh minh chứng</strong> mới cho <em>' + escapeHtml(state.competition.name) + '</em> nhé 📸:');
           return true;
         }
-
         if (cmd === 'CHANGE_NAME') {
           askName('Ok bạn! Nhập lại vài ký tự tên hoặc số <strong>TT1</strong> để mình dò lại nhé:');
           return true;
         }
-
         if (cmd === 'GO_BACK') {
-          if (state.step === STEP.COMPETITION) {
-            askCompetition(false, { keepProgress: false });
-          } else if (state.step === STEP.IMAGE) {
+          if (state.step === STEP.COMPETITION || state.step === STEP.IMAGE || state.step === STEP.DONE) {
             askCompetition(false, { keepProgress: false });
           } else if (state.step === STEP.NAME) {
             askImage('Quay lại bước gửi ảnh 📸 — bạn chọn lại ảnh minh chứng nhé:');
-          } else if (state.step === STEP.CONFIRM_NAME) {
-            askName('Quay lại tìm tên — bạn nhập lại tên hoặc số TT1 nhé:');
-          } else if (state.step === STEP.WEEK) {
+          } else if (state.step === STEP.CONFIRM_NAME || state.step === STEP.WEEK) {
             askName('Quay lại bước chọn tên — bạn nhập tên hoặc số TT1 nhé:');
           } else if (state.step === STEP.CONFIRM_SUBMIT) {
-            if (state.competition && state.competition.subfolders && state.competition.subfolders.length > 0) {
-              askWeek('Quay lại bước chọn tuần 📅:');
-            } else {
-              askName('Quay lại bước chọn tên:');
-            }
-          } else if (state.step === STEP.DONE) {
-            askCompetition(false, { keepProgress: false });
+            if (state.competition && state.competition.subfolders && state.competition.subfolders.length > 0) askWeek('Quay lại bước chọn tuần 📅:');
+            else askName('Quay lại bước chọn tên:');
           }
           return true;
         }
-
         if (cmd === 'HELP') {
           botReply(
             'Các <strong>từ khóa điều khiển nhanh</strong> bạn có thể gõ bất cứ lúc nào:' +
@@ -3339,17 +3181,14 @@
           );
           return true;
         }
-
         return false;
       }
 
-      // Xử lý tin nhắn văn bản
       function handleUserText(rawText) {
         const text = String(rawText || '').trim();
         if (!text) return;
         const norm = normalizeVietnamese(text);
 
-        // Ưu tiên kiểm tra các từ khóa lệnh toàn cục ở mọi bước!
         const globalCmd = detectGlobalCommand(norm);
         if (globalCmd) {
           executeGlobalCommand(globalCmd, text);
@@ -3362,9 +3201,7 @@
             const idx = Number(norm) - 1;
             if (idx >= 0 && idx < state.competitions.length) matchedComp = state.competitions[idx];
           } else {
-            matchedComp = state.competitions.find(function (c) {
-              return normalizeVietnamese(c.name).indexOf(norm) !== -1;
-            });
+            matchedComp = state.competitions.find(function (c) { return normalizeVietnamese(c.name).indexOf(norm) !== -1; });
           }
 
           if (matchedComp) {
@@ -3406,14 +3243,7 @@
               'Tìm thấy 1 người khớp nhất! ✅<br />Xác nhận giúp mình: Bạn là <strong>' + escapeHtml(only.stt + '. ' + only.name) + '</strong> đúng không?',
               [
                 { label: '✅ Đúng, là mình', variant: 'success', onClick: confirmPerson },
-                {
-                  label: '🔍 Tìm lại',
-                  variant: 'neutral',
-                  onClick: function () {
-                    addUserMessage('Không phải, tìm lại');
-                    askName('Ok bạn, gõ lại tên khác để mình tìm nhé!');
-                  }
-                }
+                { label: '🔍 Tìm lại', variant: 'neutral', onClick: function () { addUserMessage('Không phải, tìm lại'); askName('Ok bạn, gõ lại tên khác để mình tìm nhé!'); } }
               ]
             );
             return;
@@ -3517,7 +3347,6 @@
         askCompetition(true, { keepProgress: false });
       }
 
-      // Click trên thanh Stepper để quay lại bước đã qua
       el.stepperBar.querySelectorAll('.step-pill').forEach(function (pill) {
         pill.addEventListener('click', function () {
           if (!pill.classList.contains('done')) return;
@@ -3529,7 +3358,6 @@
         });
       });
 
-      // Click nút lệnh nhanh trên thanh Quick Command
       el.quickCmdBar.querySelectorAll('.cmd-pill').forEach(function (btn) {
         btn.addEventListener('click', function () {
           if (state.step === STEP.LOADING || state.step === STEP.UPLOADING) return;
@@ -3539,7 +3367,6 @@
         });
       });
 
-      // Events Tab 1
       el.composerForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const val = el.chatInput.value;
@@ -3562,7 +3389,6 @@
         restartChat();
       });
 
-      // Drag & Drop chỉ hoạt động trên Tab Nộp minh chứng
       let dragCounter = 0;
       ['dragenter', 'dragover'].forEach(function (evtName) {
         ui.panelSubmit.addEventListener(evtName, function (e) {
@@ -3593,8 +3419,7 @@
         }
       });
 
-      // Paste ảnh (Ctrl+V) khi đang ở Tab Nộp minh chứng
-      window.addEventListener('paste', function (e) {
+      function handleGlobalPaste(e) {
         if (activeTab !== 'submit') return;
         const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
         const imgItem = items.find(function (item) { return item.type && item.type.indexOf('image/') === 0; });
@@ -3605,9 +3430,9 @@
             handleSelectedFile(new File([blob], 'anh_dan_tu_clipboard.' + ext, { type: blob.type }));
           }
         }
-      });
+      }
+      window.addEventListener('paste', handleGlobalPaste);
 
-      // Bootstrap Bot
       async function bootBot() {
         setStep(STEP.LOADING);
         const typing = showTypingBubble();
@@ -3641,10 +3466,7 @@
               {
                 label: '🔁 Thử kết nối lại',
                 variant: 'primary',
-                onClick: function () {
-                  el.chatMessages.innerHTML = '';
-                  bootBot();
-                }
+                onClick: function () { el.chatMessages.innerHTML = ''; bootBot(); }
               }
             ]
           );
@@ -3913,9 +3735,7 @@
               }
             }
           }
-          if (hit) {
-            ranges.push([origStart[m.index], origEnd[m.index + w.length - 1]]);
-          }
+          if (hit) ranges.push([origStart[m.index], origEnd[m.index + w.length - 1]]);
         }
 
         if (!ranges.length) return escapeHtml(original);
@@ -4103,13 +3923,11 @@
           btn.addEventListener('click', function (e) {
             e.stopPropagation();
             const val = btn.dataset.copy;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(val).then(function () {
-                const old = btn.textContent;
-                btn.textContent = 'Đã copy ✓';
-                setTimeout(function () { btn.textContent = old; }, 1100);
-              });
-            }
+            copyTextSafe(val).then(function () {
+              const old = btn.textContent;
+              btn.textContent = 'Đã copy ✓';
+              getHostWin().setTimeout(function () { btn.textContent = old; }, 1100);
+            });
           });
         });
 
@@ -4120,9 +3938,6 @@
         }
       }
 
-      // Mũi tên quay trở lại trên thanh tìm kiếm:
-      // - Nếu đang có từ khóa -> xóa và quay về danh sách đầy đủ
-      // - Nếu ô tìm kiếm đã trống -> quay trở lại tab Nộp minh chứng
       qaEl.backBtn.addEventListener('click', function () {
         if (qaEl.input.value.trim()) {
           qaEl.input.value = '';
@@ -4213,9 +4028,7 @@
           return;
         }
         const existing = loadCustomQa();
-        try {
-          localStorage.setItem(QA_STORAGE_KEY, JSON.stringify(existing.concat(added)));
-        } catch (e) {}
+        try { localStorage.setItem(QA_STORAGE_KEY, JSON.stringify(existing.concat(added))); } catch (e) {}
         qaEl.importTextArea.value = '';
         qaFilter = weekName;
         rebuildQa();
@@ -4229,14 +4042,14 @@
         closeImportModal();
       });
 
-      // Phím tắt toàn cục
-      document.addEventListener('keydown', function (e) {
+      function handleGlobalKeydown(e) {
         if (qaEl.importModal.classList.contains('open')) {
           if (e.key === 'Escape') closeImportModal();
           return;
         }
         if (activeTab === 'search') {
-          if (e.key === '/' && document.activeElement !== qaEl.input) {
+          const activeEl = getHostDoc().activeElement;
+          if (e.key === '/' && activeEl !== qaEl.input) {
             e.preventDefault();
             qaEl.input.focus();
             qaEl.input.select();
@@ -4246,9 +4059,9 @@
             qaEl.input.focus();
           }
         }
-      });
+      }
+      document.addEventListener('keydown', handleGlobalKeydown);
 
-      // Khởi tạo cả 2 module
       rebuildQa();
       bootBot();
     })();
