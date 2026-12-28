@@ -162,8 +162,15 @@
     .accent-ribbon {
       height: 3px;
       width: 100%;
-      background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+      background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 33%, #06b6d4 66%, #4f46e5 100%);
+      background-size: 220% 100%;
+      animation: ribbonShift 7s ease-in-out infinite;
       flex-shrink: 0;
+    }
+
+    @keyframes ribbonShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
 
     /* ===== DESKTOP DOCUMENT PIP PLACEHOLDER ===== */
@@ -1445,6 +1452,8 @@
     .qa-badge-w1 { background: var(--primary-soft); color: var(--primary); }
     .qa-badge-w2 { background: rgba(219, 39, 119, 0.10); color: #be185d; }
     [data-theme="dark"] .qa-badge-w2 { background: rgba(244, 114, 182, 0.16); color: #f472b6; }
+    .qa-badge-w3 { background: rgba(14, 165, 233, 0.12); color: #0369a1; }
+    [data-theme="dark"] .qa-badge-w3 { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
     .qa-badge-custom { background: rgba(147, 51, 234, 0.12); color: #7e22ce; }
     [data-theme="dark"] .qa-badge-custom { background: rgba(192, 132, 252, 0.18); color: #d8b4fe; }
     .qa-badge-fixed { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
@@ -1496,7 +1505,16 @@
     }
 
     .qa-answer-box.blurred { cursor: pointer; }
-    .qa-answer-box.blurred .qa-answer-text { filter: blur(7px); user-select: none; }
+    .qa-answer-text {
+      transition: filter 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: filter, transform;
+    }
+    .qa-answer-box.blurred .qa-answer-text {
+      filter: blur(7px);
+      opacity: 0.78;
+      transform: scale(0.99);
+      user-select: none;
+    }
 
     .qa-copy-btn {
       border: 1px solid var(--success-border);
@@ -1586,14 +1604,23 @@
       inset: 0;
       background: rgba(15, 23, 42, 0.56);
       backdrop-filter: blur(4px);
-      display: none;
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
       align-items: center;
       justify-content: center;
       z-index: 120;
       padding: 14px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .modal {
       background: var(--surface);
@@ -1605,6 +1632,14 @@
       overflow-y: auto;
       padding: 18px 20px;
       box-shadow: var(--shadow-float);
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open .modal {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .modal-head {
@@ -1691,6 +1726,162 @@
       .app-header { padding: 10px 12px 9px; }
       .qa-controls { padding: 10px 12px 9px; }
       .qa-list { padding: 10px 12px calc(18px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+    /* ===== SMOOTH MOTION SYSTEM (GPU-ACCELERATED) ===== */
+    :root {
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body, .app-shell, .app-header, .bubble, .qa-card, .qa-controls, .composer, .stepper-bar, .quick-cmd-bar {
+      transition: background-color 0.24s ease, border-color 0.24s ease, color 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    /* Tab panel smooth slide & fade */
+    .tab-panel.active {
+      animation: panelFadeIn 0.28s var(--ease-spring) both;
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Staggered QA cards + smooth hover lift + top-hit pulse */
+    .qa-card {
+      animation: qaCardIn 0.26s var(--ease-spring) backwards;
+      animation-delay: calc(var(--i, 0) * 18ms);
+      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    @keyframes qaCardIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .qa-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .qa-card.top-hit {
+      animation: qaCardIn 0.26s var(--ease-spring) backwards, topHitGlow 2.4s ease-in-out 0.3s 2;
+    }
+
+    @keyframes topHitGlow {
+      0%, 100% { box-shadow: 0 0 0 1.5px var(--success-strong), var(--shadow-sm); }
+      50% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28), 0 8px 24px -6px rgba(16, 185, 129, 0.22); }
+    }
+
+    .qa-empty {
+      animation: panelFadeIn 0.26s var(--ease-spring) both;
+    }
+
+    /* Quick replies staggered pop-in & live suggestions slide-up */
+    .quick-replies .chip-btn {
+      animation: chipPopIn 0.24s var(--ease-spring) backwards;
+      animation-delay: calc(var(--i, 0) * 32ms);
+    }
+
+    @keyframes chipPopIn {
+      from { opacity: 0; transform: translateY(7px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .live-suggestions.visible {
+      animation: slideUpSoft 0.2s var(--ease-spring) both;
+    }
+
+    @keyframes slideUpSoft {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Online indicator breathing glow */
+    .online-dot:not(.loading):not(.error) {
+      animation: onlineBreathe 2.6s ease-in-out infinite;
+    }
+
+    @keyframes onlineBreathe {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      60% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
+
+    /* Stepper done micro-pop */
+    .step-pill {
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .step-pill.done:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Tactile spring press on all interactive buttons */
+    .header-btn:active:not(:disabled),
+    .tab-btn:active:not(:disabled),
+    .qa-filter-pill:active:not(:disabled),
+    .qa-chip:active:not(:disabled),
+    .qa-copy-btn:active:not(:disabled),
+    .chip-btn:active:not(:disabled),
+    .cmd-pill:active:not(:disabled),
+    .send-btn:active:not(:disabled),
+    .icon-btn:active:not(:disabled),
+    .qa-back-btn:active:not(:disabled),
+    .qa-clear-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .qa-filter-pill:hover:not(.active) {
+      transform: translateY(-1px);
+    }
+
+    .qa-chip:hover {
+      transform: translateY(-1px);
+    }
+
+    .qa-copy-btn.copied {
+      animation: copyPop 0.34s var(--ease-spring);
+    }
+
+    @keyframes copyPop {
+      0% { transform: scale(0.9); }
+      55% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    /* Theme button smooth icon rotate */
+    #themeBtn svg {
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    #themeBtn.spin-once svg {
+      animation: themeSpin 0.42s var(--ease-spring);
+    }
+
+    @keyframes themeSpin {
+      from { transform: rotate(-90deg) scale(0.75); opacity: 0.5; }
+      to { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    /* Toast spring entrance */
+    .toast {
+      transform: translateX(-50%) translateY(14px) scale(0.94);
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -1826,7 +2017,7 @@
             <span class="btn-label">Làm lại</span>
           </button>
 
-          <button id="openImportBtn" type="button" class="header-btn" style="display:none;" title="Dán thêm câu hỏi Tuần 3, Tuần 4...">
+          <button id="openImportBtn" type="button" class="header-btn" style="display:none;" title="Dán thêm câu hỏi Tuần 4...">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1852,7 +2043,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <span>Tra cứu đáp án</span>
-          <span id="qaCountPill" class="tab-pill">49</span>
+          <span id="qaCountPill" class="tab-pill">64</span>
         </button>
       </nav>
     </header>
@@ -1954,6 +2145,8 @@
           <button type="button" class="qa-chip" data-q="trung doan to heu">trung doan to heu</button>
           <button type="button" class="qa-chip" data-q="ngyen thi chen">ngyen thi chen</button>
           <button type="button" class="qa-chip" data-q="85 hai hung">85 hai hung</button>
+          <button type="button" class="qa-chip" data-q="de vong phan">de vong phan</button>
+          <button type="button" class="qa-chip" data-q="the tran long dan">the tran long dan</button>
           <button type="button" class="qa-chip" data-q="5903">5903</button>
           <button type="button" class="qa-chip" data-q="ban yen nhna">ban yen nhna</button>
           <button type="button" class="qa-chip" data-q="de cat dbp">de cat dbp</button>
@@ -1977,12 +2170,12 @@
           (hỗ trợ cả dạng 7 cột hoặc 2 cột <code>Câu hỏi | Đáp án đúng</code>).
         </p>
         <label for="importWeekInput">Tên tuần / bộ câu hỏi</label>
-        <input id="importWeekInput" type="text" value="Tuần 3" placeholder="VD: Tuần 3" />
+        <input id="importWeekInput" type="text" value="Tuần 4" placeholder="VD: Tuần 4" />
         <label for="importTextArea">Dán nội dung từ Google Sheets</label>
         <textarea id="importTextArea" placeholder="1	Nội dung câu hỏi...	Đáp án đúng"></textarea>
         <p id="importFeedback" class="modal-hint"></p>
         <div class="modal-actions">
-          <button id="resetQaBtn" type="button" class="chip-btn neutral">Khôi phục gốc (49 câu)</button>
+          <button id="resetQaBtn" type="button" class="chip-btn neutral">Khôi phục gốc (64 câu)</button>
           <button id="saveImportBtn" type="button" class="chip-btn primary">Lưu vào Tra cứu</button>
         </div>
       </div>
@@ -2467,6 +2660,141 @@
     "answer": "Bùi Thị Cúc",
     "corrected": false,
     "note": ""
+  },
+  {
+    "id": "T3-C1",
+    "week": "Tuần 3",
+    "num": 1,
+    "question": "Những phẩm chất quý báu nào đã trở thành bản sắc văn hóa tiêu biểu của nhân dân Hưng Yên cũ và Thái Bình (trước kia) qua các thời kỳ lịch sử?",
+    "answer": "Cần cù, sáng tạo trong lao động; trung dũng, kiên cường, bất khuất trong chống giặc ngoại xâm",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C2",
+    "week": "Tuần 3",
+    "num": 2,
+    "question": "Công trường Chiến thắng tại Tuần Mây do Bộ CHQS tỉnh Hải Hưng (trước kia) thành lập có hai tác dụng lớn nào?",
+    "answer": "Vừa có nhà máy sản xuất gạch công nghệ mới (20 triệu viên/năm), vừa nắn dòng sông Kinh Môn để lấy đất làm gạch và tiêu úng, chống ngập",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C3",
+    "week": "Tuần 3",
+    "num": 3,
+    "question": "Trong giá trị truyền thống vẻ vang của LLVT tỉnh Hưng Yên, phương diện về mối quan hệ với Nhân dân được xác định như thế nào?",
+    "answer": "Đoàn kết, gắn bó mật thiết với Nhân dân; dựa vào nhân dân, gắn bó với nhân dân để xây dựng lực lượng, tổ chức chiến đấu, bảo vệ địa bàn, hoàn thành nhiệm vụ và phát huy sức mạnh của đoàn kết quân dân",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C4",
+    "week": "Tuần 3",
+    "num": 4,
+    "question": "Đêm 17 và 25/1/1952 (dịp Tết Nhâm Thìn), nhân dân Vũ Tiên (Thái Bình trước kia) đã huy động hơn 300 chiếc thuyền nan và thuyền trải Chùa Keo để làm nhiệm vụ gì?",
+    "answer": "Đưa Đại đoàn 320 cùng pháo binh vượt sông Hồng an toàn",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C5",
+    "week": "Tuần 3",
+    "num": 5,
+    "question": "Với tinh thần \"Thái Bình dốc lòng chi viện cho tiền tuyến\", mặc dù chỉ chiếm 5% diện tích canh tác của miền Bắc, Thái Bình (trước kia) luôn đóng góp cho Nhà nước bao nhiêu phần trăm tổng lượng lương thực huy động của miền Bắc?",
+    "answer": "10 - 12%",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C6",
+    "week": "Tuần 3",
+    "num": 6,
+    "question": "LLVT Hải Hưng đã tham gia hoàn thành các công trình thủy lợi cuối cùng nào của hệ thống Bắc - Hưng - Hải?",
+    "answer": "Xây lắp cống An Thổ (Ninh Giang), làm mới cống Cầu Xe (Tứ Kỳ)",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C7",
+    "week": "Tuần 3",
+    "num": 7,
+    "question": "Hai trận chống lụt lịch sử mãi mãi đi vào tâm thức nhân dân về vai trò của LLVT Hải Hưng (trước kia) trong giúp dân phòng chống thiên tai diễn ra vào những năm nào?",
+    "answer": "Năm 1968 và năm 1971",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C8",
+    "week": "Tuần 3",
+    "num": 8,
+    "question": "Sau kháng chiến chống Mỹ, toàn tỉnh Thái Bình (trước kia) có bao nhiêu bà mẹ được phong tặng danh hiệu Bà mẹ Việt Nam anh hùng và bao nhiêu gia đình quân nhân được tặng Bảng vàng danh dự?",
+    "answer": "Trên 5.500 Bà mẹ Việt Nam anh hùng và 12.896 gia đình quân nhân",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C9",
+    "week": "Tuần 3",
+    "num": 9,
+    "question": "Trong công tác lao động, sản xuất thời kỳ chống Mỹ, LLVT Hải Hưng đã xung phong đắp đoạn đê nào đang có nguy cơ bị vỡ giữa mùa lũ lớn?",
+    "answer": "Đê Võng Phan",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C10",
+    "week": "Tuần 3",
+    "num": 10,
+    "question": "Việc LLVT tỉnh tích cực tham gia xây dựng nông thôn mới, đô thị văn minh, xóa đói giảm nghèo, chăm lo chính sách hậu phương quân đội, đền ơn đáp nghĩa nhằm mục tiêu xây dựng thế trận nào ngày càng vững chắc?",
+    "answer": "“Thế trận lòng dân”",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C11",
+    "week": "Tuần 3",
+    "num": 11,
+    "question": "Một trong những nội dung công tác dân vận thiết thực thường xuyên của LLVT tỉnh trong giai đoạn hiện nay là gì?",
+    "answer": "Xây nhà tình nghĩa, nhà đồng đội, tặng quà gia đình chính sách, tìm kiếm quy tập hài cốt liệt sĩ, khám bệnh, cấp thuốc miễn phí, hỗ trợ người nghèo, chăm lo học sinh vượt khó",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C12",
+    "week": "Tuần 3",
+    "num": 12,
+    "question": "Trong giai đoạn xây dựng và bảo vệ Tổ quốc, LLVT tỉnh thường xuyên duy trì nghiêm túc chế độ sẵn sàng chiến đấu gắn liền với nhiệm vụ nào để bảo vệ tính mạng, tài sản của Nhân dân?",
+    "answer": "Phòng chống thiên tai, tìm kiếm cứu nạn",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C13",
+    "week": "Tuần 3",
+    "num": 13,
+    "question": "Trong nhiệm vụ trọng tâm thứ năm xây dựng LLVT tỉnh trong tình hình mới, LLVT tỉnh phát huy vai trò nòng cốt trong các lĩnh vực nào sau đây?",
+    "answer": "Phòng chống thiên tai, tìm kiếm, cứu nạn, phòng thủ dân sự, phòng chống dịch bệnh, bảo vệ môi trường",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C14",
+    "week": "Tuần 3",
+    "num": 14,
+    "question": "Trong thời bình, các hoạt động dân vận, chính sách hậu phương quân đội của LLVT tỉnh (xây nhà tình nghĩa, phụng dưỡng Mẹ Việt Nam anh hùng, giúp dân xây dựng nông thôn mới, khắc phục bão lũ, chống dịch bệnh...) góp phần làm sâu sắc hơn bản chất nào của LLVT nhân dân?",
+    "answer": "“Từ Nhân dân mà ra, vì Nhân dân mà chiến đấu”",
+    "corrected": false,
+    "note": ""
+  },
+  {
+    "id": "T3-C15",
+    "week": "Tuần 3",
+    "num": 15,
+    "question": "Trong kháng chiến chống Pháp, khẩu hiệu lịch sử nào đã thể hiện tinh thần đoàn kết toàn dân đánh giặc của quân và dân Thái Bình (trước kia) giai đoạn 1947 - 1949?",
+    "answer": "“Mỗi người dân là một chiến sĩ, mỗi thôn xóm là một pháo đài”",
+    "corrected": false,
+    "note": ""
   }
 ];
 
@@ -2655,6 +2983,9 @@
       ui.themeBtn.addEventListener('click', function () {
         const cur = document.documentElement.getAttribute('data-theme');
         applyTheme(cur === 'dark' ? 'light' : 'dark');
+        ui.themeBtn.classList.remove('spin-once');
+        void ui.themeBtn.offsetWidth;
+        ui.themeBtn.classList.add('spin-once');
       });
 
       // Bật/tắt chế độ YouTube Mini-Popup (dùng cho điện thoại & trình duyệt không có Document PiP)
@@ -3066,10 +3397,11 @@
         if (options && options.length > 0) {
           const qr = doc.createElement('div');
           qr.className = 'quick-replies' + (stackButtons ? ' stack' : '');
-          options.forEach(function (opt) {
+          options.forEach(function (opt, optIdx) {
             const btn = doc.createElement('button');
             btn.type = 'button';
             btn.className = 'chip-btn' + (opt.variant ? ' ' + opt.variant : '');
+            btn.style.setProperty('--i', String(Math.min(optIdx, 8)));
             btn.innerHTML = opt.html || escapeHtml(opt.label);
             btn.addEventListener('click', function () {
               if (opt.onClick) opt.onClick();
@@ -3960,7 +4292,11 @@
         'trd': 'trung doan',
         'decat': 'do cat xto ri',
         'docat': 'do cat xto ri',
-        'catxtori': 'do cat xto ri'
+        'catxtori': 'do cat xto ri',
+        'ntm': 'nong thon moi',
+        'pctt': 'phong chong thien tai',
+        'tkcn': 'tim kiem cuu nan',
+        'bhh': 'bac hung hai'
       };
 
       function stripDiacritics(str) {
@@ -4353,13 +4689,13 @@
         const cardsHtml = displayList.map(function (entry, idx) {
           const it = entry.item;
           const isTop = Boolean(rawQuery && idx === 0 && entry.score >= 55 && !entry.isFallback);
-          const weekCls = it.week === 'Tuần 1' ? 'qa-badge-w1' : (it.week === 'Tuần 2' ? 'qa-badge-w2' : 'qa-badge-custom');
+          const weekCls = it.week === 'Tuần 1' ? 'qa-badge-w1' : (it.week === 'Tuần 2' ? 'qa-badge-w2' : (it.week === 'Tuần 3' ? 'qa-badge-w3' : 'qa-badge-custom'));
           const fixedBadge = it.corrected ? '<span class="qa-badge qa-badge-fixed">Đã sửa đáp án</span>' : '';
           const scoreBadge = entry.score !== null ? '<span class="qa-badge qa-badge-score">' + entry.score + '% khớp</span>' : '';
           const noteHtml = it.note ? '<div class="qa-note">' + escapeHtml(it.note) + '</div>' : '';
 
           return (
-            '<article class="qa-card ' + (isTop ? 'top-hit' : '') + '">' +
+            '<article class="qa-card ' + (isTop ? 'top-hit' : '') + '" style="--i:' + Math.min(idx, 8) + '">' +
               '<div class="qa-card-head">' +
                 '<div class="qa-badges">' +
                   '<span class="qa-badge ' + weekCls + '">' + escapeHtml(it.week) + ' • Câu ' + it.num + '</span>' +
@@ -4506,7 +4842,7 @@
         qaFilter = 'ALL';
         rebuildQa();
         closeImportModal();
-        showToast('Đã khôi phục bộ câu hỏi gốc (49 câu)');
+        showToast('Đã khôi phục bộ câu hỏi gốc (64 câu)');
       });
 
       function handleGlobalKeydown(e) {
